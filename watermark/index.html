@@ -721,6 +721,27 @@
       }
     }
 
+    .adv-details {
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--paper);
+      padding: 10px 12px;
+    }
+    .adv-details summary {
+      cursor: pointer;
+      list-style: none;
+      font: 600 12px/1.2 var(--f-body);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .adv-details summary::-webkit-details-marker { display: none; }
+    .adv-details summary::after { content: "＋"; font-family: var(--f-mono); }
+    .adv-details[open] summary::after { content: "−"; color: var(--ruby); }
+    .adv-details[open] summary { margin-bottom: 12px; color: var(--ink); }
+    .adv-body { display: flex; flex-direction: column; gap: 12px; }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
@@ -750,17 +771,16 @@
   <main class="app" id="viewSingle">
     <aside class="side">
       <section class="group">
-        <h2>Image</h2>
+        <h2>1. Open image</h2>
         <div class="row">
-          <button class="btn" id="btnOpen">Open image…</button>
+          <button class="btn" id="btnOpen" style="flex:1">Open image…</button>
           <button class="btn" id="btnSample">Sample</button>
           <button class="btn" id="btnRevert" disabled title="Back to the image as opened">Revert</button>
         </div>
-        <p class="note">Drop a file on the canvas, or paste with <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p>
       </section>
 
       <section class="group">
-        <h2>Mark the watermark</h2>
+        <h2>2. Mark watermark</h2>
         <div class="seg" role="toolbar" aria-label="Tools">
           <button data-tool="brush" aria-pressed="true">Brush<kbd>B</kbd></button>
           <button data-tool="erase" aria-pressed="false">Erase<kbd>E</kbd></button>
@@ -772,41 +792,43 @@
           <button class="btn" id="btnDetect">Auto-detect</button>
           <button class="btn" id="btnUndo" disabled title="Ctrl+Z">Undo</button>
           <button class="btn" id="btnRedo" disabled title="Ctrl+Shift+Z">Redo</button>
-          <button class="btn" id="btnClear">Clear mask</button>
-        </div>
-        <label class="slider">Detection sensitivity <output id="sensOut">50</output><input type="range" id="sens" min="0" max="100" value="50"></label>
-        <label class="slider">Grow mask <output id="growOut">3 px</output><input type="range" id="grow" min="0" max="12" value="3"></label>
-        <p class="note">Box tool: drag around a mark and only its strokes are selected.</p>
-      </section>
-
-      <section class="group">
-        <h2>Fill engine</h2>
-        <select id="engine" aria-label="Fill engine">
-          <option value="auto">Auto (AI when loaded)</option>
-          <option value="ai">AI inpainting (LaMa)</option>
-          <option value="pm">PatchMatch (instant, no download)</option>
-        </select>
-        <div class="engine">
-          <span class="chip" id="aiChip" data-state="idle">AI model not loaded</span>
-          <div class="bar" id="aiBar" hidden><div></div></div>
-          <div class="row">
-            <button class="btn" id="btnLoadAI">Load AI model</button>
-            <button class="linkish" id="btnModelFile">use local .onnx file</button>
-          </div>
-          <p class="note" id="aiNote">First AI use downloads ~208 MB and caches it in your browser. Uses WebGPU when available.</p>
+          <button class="btn" id="btnClear">Clear</button>
         </div>
       </section>
 
       <section class="group">
+        <h2>3. Remove &amp; save</h2>
         <button class="btn primary" id="btnRemove">Remove watermark</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
         <div class="row">
           <button class="btn" id="btnCompare" disabled title="Hold C">Compare</button>
-          <button class="btn" id="btnDownload" disabled>Download PNG</button>
+          <button class="btn" id="btnDownload" disabled>PNG</button>
           <button class="btn" id="btnDownloadJpg" disabled>JPEG</button>
         </div>
         <button class="linkish" id="btnShowResult" hidden>Download blocked? Open image to save</button>
       </section>
+
+      <details class="adv-details">
+        <summary>Advanced settings</summary>
+        <div class="adv-body">
+          <label class="slider">Detection sensitivity <output id="sensOut">50</output><input type="range" id="sens" min="0" max="100" value="50"></label>
+          <label class="slider">Grow mask <output id="growOut">3 px</output><input type="range" id="grow" min="0" max="12" value="3"></label>
+          <select id="engine" aria-label="Fill engine">
+            <option value="auto">Auto (AI when loaded)</option>
+            <option value="ai">AI inpainting (LaMa)</option>
+            <option value="pm">PatchMatch (instant, no download)</option>
+          </select>
+          <div class="engine">
+            <span class="chip" id="aiChip" data-state="idle">AI model not loaded</span>
+            <div class="bar" id="aiBar" hidden><div></div></div>
+            <div class="row">
+              <button class="btn" id="btnLoadAI">Load AI model</button>
+              <button class="linkish" id="btnModelFile">use local .onnx file</button>
+            </div>
+            <p class="note" id="aiNote">First AI use downloads ~208 MB and caches locally.</p>
+          </div>
+        </div>
+      </details>
     </aside>
 
     <section class="stage" id="stage" data-tool="brush" aria-label="Image canvas">
