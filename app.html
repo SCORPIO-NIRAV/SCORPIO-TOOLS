@@ -11,6 +11,29 @@ label{display:block;margin:14px 0 6px;font-size:12px;color:#d5e5ef}input[type=fi
 @media(max-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){header{padding:11px 15px}main{padding:20px 14px 50px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.tool{padding:13px 11px;min-height:88px}.workspace{padding:19px 15px}.row{grid-template-columns:1fr}h1{font-size:37px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* SCORPIO workspace refinement */
+body{background:radial-gradient(ellipse at 50% -10%,#17465c55,transparent 50%),#050e18}
+header{box-shadow:0 8px 30px #0003}
+main{max-width:1240px!important}
+h1{letter-spacing:-1.2px}
+.grid{gap:14px;margin:24px 0}
+.tool{position:relative;overflow:hidden;min-height:116px;padding:18px;border-radius:17px;background:linear-gradient(145deg,#132b40,#0a1b2b);border-color:#2b4d63;box-shadow:0 12px 30px #0002}
+.tool:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-42px;bottom:-52px;background:#35dfaa12;pointer-events:none}
+.tool:hover{transform:translateY(-3px);border-color:#35dfaa;box-shadow:0 16px 36px #0004}
+.tool.active{border-color:#35dfaa;background:linear-gradient(145deg,#15413e,#10283b);box-shadow:0 0 0 1px #35dfaa33,0 12px 30px #0003}
+.workspace{padding:clamp(18px,3vw,30px);border-radius:22px;border-color:#31546a;background:linear-gradient(145deg,#10263a,#091a29);box-shadow:0 22px 60px #0004;min-height:320px}
+.workspace h2{font-size:clamp(23px,4vw,30px);letter-spacing:-.6px}
+.workspace .hint{font-size:13px}
+.workspace label{font-weight:600;color:#d9e8f0}
+.workspace input,.workspace select{border-radius:12px;border-color:#36576c;background:#081a29}
+.workspace button{border-radius:12px;transition:transform .18s,filter .18s}
+.workspace button.secondary{background:#17344a;color:#eaf5fb;border-color:#3a5b70}
+.preview{max-height:340px;object-fit:contain;background:#081724;padding:5px}
+.notice{border-radius:13px;border-color:#78643b;background:#292719}
+.result{border-radius:13px;background:#0a1d2c;border-color:#34536a}
+@media(max-width:560px){.grid{gap:10px}.tool{min-height:100px;padding:14px}.workspace{padding:17px 14px;margin-top:12px}main{padding-top:20px!important}}
+
 </style></head><body><header><div class="brand">SCORPIO TOOLS</div><a href="index.html">← Home</a></header><main><a class="back" href="index.html">← Back to homepage</a><h1>Your <span style="color:#32d6a0">SCORPIO</span> workspace.</h1><p class="hint">Select a utility below. Simple controls, smooth workflow and browser-based processing where supported.</p><div style="height:5px;width:100%;max-width:180px;border-radius:9px;background:linear-gradient(90deg,#32d6a0,#51d8e8);margin:17px 0 20px;box-shadow:0 0 18px #32d6a055"></div><div class="grid"><div class="tool" data-tool="metadata">✦ <b>AI Metadata Remover</b><small>Clean standard metadata</small></div><div class="tool" data-tool="enhance">✧ <b>Photo Quality Enhancer</b><small>Improve image clarity</small></div><div class="tool" data-tool="maker">▤ <b>PDF Maker</b><small>Images to PDF</small></div><div class="tool" data-tool="unlock">🔓 <b>PDF Unlock</b><small>Authorized PDFs</small></div><div class="tool" data-tool="compress">▧ <b>Photo Reduction</b><small>Compress images</small></div><div class="tool" data-tool="fingerprint">◉ <b>Image Fingerprint</b><small>Inspect hashes</small></div><div class="tool" data-tool="watermark">✂ <b>Watermark Remover</b><small>Repair your authorized images</small></div></div><section class="workspace" id="workspace"></section></main>
 <script>
 const ws=document.getElementById('workspace');
