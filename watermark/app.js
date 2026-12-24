@@ -613,8 +613,16 @@
     $("engine").onchange = () => { store.set("engine", $("engine").value); if ($("engine").value === "ai") loadLama().catch(() => {}); };
     if (!window.ort) { aiState("error", "AI runtime blocked here"); $("aiNote").textContent = "This page cannot load the AI runtime, so the PatchMatch engine is used. The deployed site runs the AI model."; $("btnLoadAI").disabled = true; }
     else {
-      // load silently if the model is already cached
-      try { const c = await caches.open(MODEL_CACHE); if (await c.match(MODEL_URL)) loadLama().catch(() => {}); } catch { /* no Cache API */ }
+      // AI is the default engine: load automatically on opening Watermark Studio.
+      // fetchModel reuses the Cache API copy on later visits, so the 208 MB transfer is first-use only.
+      aiState("busy", "Preparing AI model");
+      $("aiNote").textContent = "AI loads automatically. First use downloads about 208 MB; later visits use the browser cache.";
+      loadLama().catch(() => {
+        // Keep the manual retry available if the network or device blocks automatic loading.
+        $("btnLoadAI").hidden = false;
+        $("btnLoadAI").disabled = false;
+        $("btnLoadAI").textContent = "Retry AI model";
+      });
     }
     if (location.hash === "#batch") showTab(true);
     await loadSample(false);
