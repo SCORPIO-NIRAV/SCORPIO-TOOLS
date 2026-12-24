@@ -961,6 +961,185 @@
       .footer-brand { grid-column: 1 / -1; }
       .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
+
+    /* 3D SCORPIO Box Stage */
+    .cube-stage {
+      height: 430px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      perspective: 1000px;
+      transition: transform 0.2s var(--ease);
+    }
+    .cube-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 160, 0.22), transparent 68%);
+      filter: blur(16px);
+      pointer-events: none;
+    }
+    html.light-theme .cube-glow {
+      background: radial-gradient(circle, rgba(10, 143, 104, 0.16), transparent 68%);
+    }
+    .cube-orbit {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(45, 212, 160, 0.38);
+      border-radius: 50%;
+      transform: rotateX(68deg) rotateZ(-25deg);
+      animation: orbitSpin 18s linear infinite;
+      pointer-events: none;
+    }
+    .cube-orbit::before,
+    .cube-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 26px;
+      border: 1px solid rgba(226, 184, 87, 0.35);
+      border-radius: 50%;
+    }
+    .cube-orbit::after {
+      inset: 54px;
+      border-color: rgba(81, 216, 232, 0.35);
+    }
+    @keyframes orbitSpin {
+      to { transform: rotateX(68deg) rotateZ(335deg); }
+    }
+    .cube-wrap {
+      width: 196px;
+      height: 196px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: cubeFloat 6s ease-in-out infinite;
+      z-index: 2;
+    }
+    .cube {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform: rotateX(-24deg) rotateY(35deg);
+      animation: cubeTurn 18s linear infinite;
+    }
+    @keyframes cubeFloat {
+      50% { translate: 0 -14px; }
+    }
+    @keyframes cubeTurn {
+      to { transform: rotateX(336deg) rotateY(395deg); }
+    }
+    .face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(103, 228, 197, 0.65);
+      background: linear-gradient(145deg, rgba(22, 82, 74, 0.88), rgba(13, 30, 44, 0.94));
+      box-shadow: inset 0 0 32px rgba(45, 212, 160, 0.2), 0 0 24px rgba(45, 212, 160, 0.18);
+      backface-visibility: visible;
+    }
+    html.light-theme .face {
+      border-color: rgba(10, 143, 104, 0.45);
+      background: linear-gradient(145deg, rgba(232, 248, 242, 0.92), rgba(206, 237, 227, 0.95));
+      box-shadow: inset 0 0 28px rgba(10, 143, 104, 0.12), 0 12px 30px rgba(15, 27, 38, 0.08);
+    }
+    .face span {
+      font-family: Georgia, serif;
+      font-size: 84px;
+      font-weight: 700;
+      color: #d8fff2;
+      text-shadow: 0 0 22px rgba(45, 212, 160, 0.85);
+      user-select: none;
+    }
+    html.light-theme .face span {
+      color: #087a58;
+      text-shadow: 0 0 18px rgba(10, 143, 104, 0.22);
+    }
+    .face.front  { transform: translateZ(98px); }
+    .face.back   { transform: rotateY(180deg) translateZ(98px); }
+    .face.right  { transform: rotateY(90deg) translateZ(98px); }
+    .face.left   { transform: rotateY(-90deg) translateZ(98px); }
+    .face.top    { transform: rotateX(90deg) translateZ(98px); }
+    .face.bottom { transform: rotateX(-90deg) translateZ(98px); }
+
+    .float-card {
+      position: absolute;
+      z-index: 4;
+      min-width: 148px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      animation: cardFloat 5s ease-in-out infinite;
+    }
+    .float-card b {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .float-card i {
+      font-style: normal;
+      color: var(--accent);
+      font-size: 14px;
+    }
+    .float-card small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .fc1 { top: 44px; left: 0; }
+    .fc2 { top: 82px; right: 0; animation-delay: -1.4s; }
+    .fc3 { bottom: 52px; left: 4px; animation-delay: -2.4s; }
+    .fc4 { bottom: 30px; right: 0; animation-delay: -3.2s; }
+    @keyframes cardFloat {
+      50% { translate: 0 -8px; }
+    }
+
+    @media (max-width: 640px) {
+      .cube-stage {
+        height: 310px;
+        margin: 4px 0 0;
+        overflow: visible;
+      }
+      .cube-glow {
+        width: 240px;
+        height: 240px;
+      }
+      .cube-orbit {
+        width: 240px;
+        height: 240px;
+      }
+      .cube-wrap {
+        width: 140px;
+        height: 140px;
+      }
+      .face span {
+        font-size: 58px;
+      }
+      .face.front  { transform: translateZ(70px); }
+      .face.back   { transform: rotateY(180deg) translateZ(70px); }
+      .face.right  { transform: rotateY(90deg) translateZ(70px); }
+      .face.left   { transform: rotateY(-90deg) translateZ(70px); }
+      .face.top    { transform: rotateX(90deg) translateZ(70px); }
+      .face.bottom { transform: rotateX(-90deg) translateZ(70px); }
+      .float-card {
+        min-width: 120px;
+        padding: 8px 10px;
+      }
+      .float-card b { font-size: 10.5px; }
+      .float-card small { font-size: 9.5px; }
+      .fc1 { top: 14px; left: 0; }
+      .fc2 { top: 44px; right: 0; }
+      .fc3 { bottom: 26px; left: 0; }
+      .fc4 { bottom: 8px; right: 0; }
+    }
   </style>
 </head>
 <body>
@@ -1040,44 +1219,24 @@
         </div>
       </div>
 
-      <!-- Interactive Tool Preview Widget -->
-      <div class="hero-preview" aria-label="Interactive workspace preview">
-        <div class="preview-bar">
-          <div class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-          <span class="preview-title">scorpio-workspace.local</span>
-        </div>
-        <div class="preview-tabs" role="tablist" aria-label="Preview tools">
-          <button class="preview-tab" role="tab" aria-selected="true" data-preview="compress">Compress</button>
-          <button class="preview-tab" role="tab" aria-selected="false" data-preview="enhance">Enhance</button>
-          <button class="preview-tab" role="tab" aria-selected="false" data-preview="metadata">Metadata</button>
-          <button class="preview-tab" role="tab" aria-selected="false" data-preview="maker">PDF Maker</button>
-          <button class="preview-tab" role="tab" aria-selected="false" data-preview="fingerprint">Fingerprint</button>
-        </div>
-        <div class="preview-body" id="previewBody">
-          <div>
-            <div class="preview-head">
-              <div>
-                <h3 id="pvTitle">Photo Size Reduction</h3>
-                <p id="pvDesc">Resize and recompress JPG, WebP, or PNG with live savings metrics.</p>
-              </div>
-              <span class="badge badge-accent" id="pvBadge">Local</span>
-            </div>
-          </div>
-          <div class="preview-metrics" id="pvMetrics">
-            <div class="metric-box"><small>Original</small><strong>4.2 MB</strong></div>
-            <div class="metric-box highlight"><small>Output</small><strong>860 KB</strong></div>
-            <div class="metric-box highlight"><small>Saved</small><strong>−79%</strong></div>
-          </div>
-          <div class="preview-visual">
-            <span id="pvBarLabel">Compression target</span>
-            <div class="preview-progress"><span id="pvBarFill" style="width:79%"></span></div>
-            <strong id="pvBarPct">79%</strong>
-          </div>
-          <div class="preview-footer">
-            <span class="badge" id="pvEngine">Canvas API</span>
-            <a class="btn btn-primary btn-sm" id="pvLink" href="app.html#compress">Try this tool →</a>
+      <!-- 3D SCORPIO Box -->
+      <div class="cube-stage" id="cubeStage" aria-label="3D SCORPIO emblem">
+        <div class="cube-glow" aria-hidden="true"></div>
+        <div class="cube-orbit" aria-hidden="true"></div>
+        <div class="cube-wrap">
+          <div class="cube">
+            <div class="face front"><span>♏</span></div>
+            <div class="face back"><span>♏</span></div>
+            <div class="face right"><span>♏</span></div>
+            <div class="face left"><span>♏</span></div>
+            <div class="face top"><span>♏</span></div>
+            <div class="face bottom"><span>♏</span></div>
           </div>
         </div>
+        <div class="float-card fc1"><b><i>✦</i> Metadata Cleaner</b><small>Image details, simplified</small></div>
+        <div class="float-card fc2"><b><i>▤</i> PDF Maker</b><small>Photos into one PDF</small></div>
+        <div class="float-card fc3"><b><i>▧</i> Photo Compressor</b><small>Smaller image files</small></div>
+        <div class="float-card fc4"><b><i>◉</i> Fingerprint Check</b><small>Hash &amp; image analysis</small></div>
       </div>
     </section>
 
@@ -1769,6 +1928,19 @@
         s.className = 'modal-status err';
       }
     });
+    // 3D cube pointer tilt (desktop only)
+    const cubeStage = document.getElementById('cubeStage');
+    if (cubeStage && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cubeStage.addEventListener('pointermove', e => {
+        const r = cubeStage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        cubeStage.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 7}deg)`;
+      });
+      cubeStage.addEventListener('pointerleave', () => {
+        cubeStage.style.transform = '';
+      });
+    }
   </script>
 </body>
 </html>
