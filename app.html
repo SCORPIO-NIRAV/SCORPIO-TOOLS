@@ -37,6 +37,40 @@ html.light-theme .workspace .result{background:#f6f9fb!important;border-color:#d
 html.light-theme .workspace .status{color:#40566a!important}
 html.light-theme .preview{background:#f1f5f8;border-color:#cbd7e1}
 @media(max-width:560px){.header-actions{gap:10px}.theme-toggle{padding:8px 9px;font-size:10px}}
+
+/* Light theme polish: clean workspace surfaces and clear controls */
+html.light-theme{color-scheme:light}
+html.light-theme body{background:linear-gradient(180deg,#f8fbfc,#eef4f6)!important;color:#172b3b!important}
+html.light-theme body:before{background-image:radial-gradient(1px 1px at 20px 30px,#9ccfc0 99%,transparent),radial-gradient(1px 1px at 90px 140px,#b9c9d8 99%,transparent)!important;opacity:.18}
+html.light-theme header{background:rgba(255,255,255,.94)!important;box-shadow:0 5px 22px #1c34400d;border-color:#dce6e9!important}
+html.light-theme .brand:before{box-shadow:0 5px 15px #087b6918,inset 0 1px #fff}
+html.light-theme .theme-toggle{background:#f2f7f7!important;border-color:#c8d9d8!important;color:#176b60!important;box-shadow:0 3px 10px #1c34400a}
+html.light-theme main{color:#172b3b}
+html.light-theme h1{color:#172d3e}
+html.light-theme h1 span{color:#087f69!important}
+html.light-theme .back{color:#718293}
+html.light-theme .hint{color:#607487}
+html.light-theme .grid .tool{background:linear-gradient(145deg,#fff,#f1f6f7)!important;border-color:#dbe6e9!important;box-shadow:0 8px 22px #1b34400c!important}
+html.light-theme .grid .tool:hover{transform:translateY(-3px);box-shadow:0 14px 28px #1b554518!important;border-color:#8ccbbb!important}
+html.light-theme .grid .tool.active{background:linear-gradient(145deg,#e4f4ee,#f4f8fa)!important;border-color:#56b39c!important;box-shadow:0 0 0 2px #56b39c22,0 10px 24px #1b554514!important}
+html.light-theme .tool b{color:#1d3548}
+html.light-theme .tool small{color:#65798a!important}
+html.light-theme .workspace{background:linear-gradient(145deg,#fff,#f1f6f7)!important;border-color:#d8e4e8!important;box-shadow:0 18px 46px #1b344012!important}
+html.light-theme .workspace:before{background:radial-gradient(circle,#9ed8c622,transparent 70%)!important}
+html.light-theme .workspace h2{color:#172f42!important}
+html.light-theme .workspace .hint{color:#607487!important}
+html.light-theme .workspace label{color:#344c5f!important}
+html.light-theme .workspace input,html.light-theme .workspace select{background:#fff!important;border-color:#cbd9df!important;color:#172b3b!important;box-shadow:inset 0 1px 2px #1b34400a}
+html.light-theme .workspace input:focus,html.light-theme .workspace select:focus{outline:2px solid #62bba6!important;border-color:#62bba6!important}
+html.light-theme .workspace button{background:linear-gradient(120deg,#087b69,#28a889)!important;color:#fff!important;border:1px solid #087b69!important;box-shadow:0 7px 18px #087b6922!important}
+html.light-theme .workspace button.secondary{background:#edf3f5!important;color:#294357!important;border-color:#ccdbe1!important;box-shadow:none!important}
+html.light-theme .workspace .notice{background:#fff8e9!important;border-color:#ead7a9!important;color:#6c5429!important}
+html.light-theme .workspace .result{background:#f7fafb!important;border-color:#d7e3e7!important;color:#263e50!important}
+html.light-theme .workspace .status{color:#50677a!important}
+html.light-theme .preview{background:#f4f8f9!important;border-color:#d3e0e5!important;box-shadow:0 6px 18px #1b34400a}
+html.light-theme .good{color:#087b69!important}
+html.light-theme .warn{color:#936d28!important}
+@media(max-width:560px){html.light-theme .workspace{box-shadow:0 12px 32px #1b344010!important}html.light-theme .grid .tool{box-shadow:0 5px 16px #1b34400b!important}}
 </style></head><body><header><div class="brand">SCORPIO TOOLS</div><div class="header-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">☀ Light</button><a href="index.html">← Home</a></div></header><main><a class="back" href="index.html">← Back to homepage</a><h1>Your <span style="color:#32d6a0">SCORPIO</span> workspace.</h1><p class="hint">Select a utility below. Simple controls, smooth workflow and browser-based processing where supported.</p><div style="height:5px;width:100%;max-width:180px;border-radius:9px;background:linear-gradient(90deg,#32d6a0,#51d8e8);margin:17px 0 20px;box-shadow:0 0 18px #32d6a055"></div><div class="grid"><div class="tool" data-tool="metadata">✦ <b>AI Metadata Remover</b><small>Clean standard metadata</small></div><div class="tool" data-tool="enhance">✧ <b>Photo Quality Enhancer</b><small>Improve image clarity</small></div><div class="tool" data-tool="maker">▤ <b>PDF Maker</b><small>Images to PDF</small></div><div class="tool" data-tool="unlock">🔓 <b>PDF Unlock</b><small>Authorized PDFs</small></div><div class="tool" data-tool="compress">▧ <b>Photo Reduction</b><small>Compress images</small></div><div class="tool" data-tool="fingerprint">◉ <b>Image Fingerprint</b><small>Inspect hashes</small></div><div class="tool" data-tool="watermark">✂ <b>Watermark Remover</b><small>Repair your authorized images</small></div></div><section class="workspace" id="workspace"></section></main>
 <script>
 const ws=document.getElementById('workspace');
