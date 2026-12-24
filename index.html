@@ -1,186 +1,1774 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111b">
-<meta name="description" content="SCORPIO TOOLS — smart browser-based PDF and image utilities. Simple tools, smarter work.">
-<title>SCORPIO TOOLS | Smart Digital Workspace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#06101b;--bg2:#0b1929;--panel:#102238;--panel2:#142a40;--green:#32d6a0;--green2:#76f0c7;--gold:#e7bd60;--cyan:#51d8e8;--text:#eef7ff;--muted:#9aafc1;--line:#294258}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,#12365366,transparent 55%),radial-gradient(ellipse at 90% 60%,#0b68522a,transparent 45%),#06101b}
-#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6;background-image:radial-gradient(1px 1px at 20px 30px,#75e8d8 99%,transparent),radial-gradient(1px 1px at 90px 140px,#fff 99%,transparent),radial-gradient(2px 2px at 180px 80px,#43b8c9 99%,transparent),radial-gradient(1px 1px at 260px 210px,#fff 99%,transparent);background-size:290px 260px;animation:starDrift 45s linear infinite}
-@keyframes starDrift{to{background-position:290px 260px}}
-header{height:76px;position:sticky;top:0;z-index:30;background:#071522eF;border-bottom:1px solid #244258;backdrop-filter:blur(18px)}
-.nav{max-width:1200px;height:100%;padding:0 24px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.4px;font-size:17px}.brand small{display:block;font-size:9px;letter-spacing:4px;color:var(--green);margin-top:2px}
-.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:var(--green2);font-size:22px;background:linear-gradient(145deg,#183c50,#0a1725);border:1px solid #3c8b83;box-shadow:0 0 22px #28d5a022,inset 0 1px #ffffff30}
-.navlinks{display:flex;gap:27px;align-items:center;color:#c0d0dd;font-size:12px}.navlinks a:hover{color:var(--green)}
-.nav-actions{display:flex;gap:9px;align-items:center}.sign{border:1px solid #35516a;background:#12253a;color:#eaf5fb;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:700}.signup,.primary{border:0;border-radius:11px;background:linear-gradient(120deg,#22c994,#5ce5b7);color:#04231d;font-weight:800;padding:12px 18px;box-shadow:0 7px 28px #25d6a033;transition:.25s}.signup:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px #25d6a055}.menu{display:none;background:#12253a;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px}
-.wrap{max-width:1200px;padding-left:24px;padding-right:24px;margin:auto}.hero{min-height:610px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;padding-top:65px;padding-bottom:55px;position:relative}
-.pill{display:inline-flex;gap:9px;align-items:center;border:1px solid #267b70;background:#0c2a2b;color:#79efc9;border-radius:30px;padding:8px 13px;font-size:10px;letter-spacing:1.8px;font-weight:800}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--green)}}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(43px,6vw,75px);line-height:1.05;letter-spacing:-2.3px;margin:23px 0 17px}h1 em,.accent{font-style:normal;color:var(--green)}.hero-copy{max-width:550px;color:var(--muted);font-size:15px;line-height:1.85;margin:0}.hero-buttons{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px}.outline{border:1px solid #3b5b72;background:#102238;color:#edf7ff;border-radius:11px;padding:12px 17px;font-weight:700;font-size:13px}.proof{display:flex;gap:19px;flex-wrap:wrap;margin-top:27px;color:#a8bdcc;font-size:10px}.proof span:before{content:"✓";color:var(--green);font-weight:900;margin-right:6px}
-.stage{height:450px;position:relative;display:grid;place-items:center;perspective:1000px}.glow{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#20c99c25,transparent 68%);filter:blur(12px)}
-.orbit{position:absolute;width:330px;height:330px;border:1px solid #42cdb766;border-radius:50%;transform:rotateX(68deg) rotateZ(-25deg);animation:orbit 17s linear infinite;box-shadow:0 0 28px #35d7b31a}.orbit:before,.orbit:after{content:"";position:absolute;inset:26px;border:1px solid #e5bd5c55;border-radius:50%}.orbit:after{inset:55px;border-color:#49d6e866}@keyframes orbit{to{transform:rotateX(68deg) rotateZ(335deg)}}
-.cube-wrap{width:210px;height:210px;position:relative;transform-style:preserve-3d;animation:float3d 6s ease-in-out infinite;z-index:2}.cube{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(35deg);animation:turnCube 18s linear infinite}@keyframes float3d{50%{translate:0 -16px}}@keyframes turnCube{to{transform:rotateX(336deg) rotateY(395deg)}}
-.face{position:absolute;inset:0;display:grid;place-items:center;border:1px solid #67e4c5aa;background:linear-gradient(145deg,#1b655cdd,#0d2638ee);box-shadow:inset 0 0 35px #4ce1bc2a,0 0 25px #32d6a02b;backface-visibility:visible}.face span{font-family:Georgia,serif;font-size:90px;font-weight:bold;color:#d8fff2;text-shadow:0 0 24px #45edc9}.front{transform:translateZ(105px)}.back{transform:rotateY(180deg) translateZ(105px)}.right{transform:rotateY(90deg) translateZ(105px)}.left{transform:rotateY(-90deg) translateZ(105px)}.top{transform:rotateX(90deg) translateZ(105px)}.bottom{transform:rotateX(-90deg) translateZ(105px)}
-.float-card{position:absolute;z-index:4;min-width:145px;padding:12px 14px;border:1px solid #36566c;border-radius:13px;background:linear-gradient(145deg,#172f43ed,#0b1b2bed);box-shadow:0 12px 30px #0008;backdrop-filter:blur(12px);animation:cardFloat 5s ease-in-out infinite}.float-card b{display:block;font-size:11px}.float-card small{font-size:9px;color:#9db3c4}.float-card i{font-style:normal;color:var(--green);font-size:18px;margin-right:7px}.fc1{top:45px;left:0}.fc2{top:90px;right:0;animation-delay:-1.4s}.fc3{bottom:45px;left:5px;animation-delay:-2.4s}.fc4{bottom:28px;right:0;animation-delay:-3.2s}@keyframes cardFloat{50%{translate:0 -9px}}
-.ticker{border-top:1px solid #1b3a50;border-bottom:1px solid #1b3a50;background:#0d1d2d;padding:13px 0;overflow:hidden;white-space:nowrap;color:#a9c2d2;font-size:11px}.ticker-track{display:inline-block;animation:marquee 32s linear infinite}.ticker b{color:var(--green);margin:0 25px}@keyframes marquee{to{transform:translateX(-50%)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;padding-top:28px;padding-bottom:35px}.stat{background:linear-gradient(145deg,#142b42,#0e2032);border:1px solid #223d55;border-radius:14px;text-align:center;padding:19px 10px;box-shadow:0 10px 28px #0002}.stat strong{display:block;font:700 27px 'Playfair Display';color:#e7f5ff}.stat small{font-size:9px;color:#91aabd;letter-spacing:1.3px}
-.section{padding-top:75px;padding-bottom:80px}.section.alt{background:linear-gradient(180deg,#102238,#0b1b2b);border-top:1px solid #1d3a52;border-bottom:1px solid #1d3a52}.head{text-align:center;max-width:650px;margin:0 auto 36px}.eyebrow{font-size:10px;color:var(--green);letter-spacing:2.3px;font-weight:800}.head h2{font-size:clamp(30px,4.4vw,45px);margin:10px 0}.head p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
-.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tool-card{position:relative;overflow:hidden;min-height:220px;padding:22px;border:1px solid #25445b;border-radius:17px;background:linear-gradient(145deg,#142b42,#0c1c2c);transition:transform .3s,border-color .3s,box-shadow .3s;transform-style:preserve-3d}.tool-card:before{content:"";position:absolute;width:160px;height:160px;right:-75px;top:-85px;border-radius:50%;background:#34d7a014;filter:blur(4px)}.tool-card:hover{transform:translateY(-7px) rotateX(2deg);border-color:#39bfa1;box-shadow:0 18px 40px #0005}.tool-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#174e4b,#123047);border:1px solid #3a877d;color:#83f2d0;font-size:23px;margin-bottom:17px;box-shadow:0 0 18px #31d6a01a}.tool-card h3{font-family:'DM Sans';font-size:15px;margin:0 0 8px}.tool-card p{font-size:11px;line-height:1.75;color:#9bb0c1;margin:0 0 17px}.tool-link{color:#70e8c2;font-size:11px;font-weight:800}
-.privacy-panel{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:30px;border:1px solid #276b65;border-radius:20px;background:radial-gradient(ellipse at 90% 30%,#1b9c7c24,transparent 50%),linear-gradient(120deg,#0e302f,#102238 70%);box-shadow:0 18px 45px #0003}.privacy-panel h2{font-size:30px;margin:9px 0}.privacy-panel p{color:#a9bdc9;font-size:12px;line-height:1.8}.privacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.privacy-item{border:1px solid #315a62;background:#0b2029b8;border-radius:12px;padding:14px;font-size:11px}.privacy-item span{display:block;color:var(--green);font-size:20px;margin-bottom:7px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:linear-gradient(145deg,#142b42,#0d1d2d);border:1px solid #29465d;border-radius:16px;padding:22px;text-align:center}.step-no{width:43px;height:43px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;background:linear-gradient(145deg,#30d4a0,#0b8f77);color:#05251e;font:700 19px 'Playfair Display';box-shadow:0 0 22px #32d6a044}.step h3{font-family:'DM Sans';font-size:14px;margin:0 0 7px}.step p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
-.faq{max-width:820px;margin:auto}.faq details{background:#12253a;border:1px solid #28445b;border-radius:12px;margin:9px 0;padding:15px 17px}.faq summary{font-weight:700;font-size:12px;cursor:pointer;list-style:none}.faq summary:after{content:"＋";float:right;color:var(--green)}.faq details[open] summary:after{content:"−"}.faq p{font-size:11px;color:#9eb2c2;line-height:1.7;margin:12px 0 0}
-.cta{margin:65px auto 70px;padding:52px 25px;text-align:center;position:relative;overflow:hidden;border:1px solid #287568;border-radius:22px;background:radial-gradient(circle at 75% 50%,#25c99a24,transparent 30%),radial-gradient(circle at 10% 10%,#1b577533,transparent 50%),#071722;box-shadow:0 15px 50px #12bd9020}.cta:after{content:"♏";position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:180px;color:#52dcb00b;pointer-events:none}.cta h2{font-size:clamp(27px,4vw,39px);margin:10px 0}.cta p{color:#a6bbc9;font-size:12px;margin:0 0 22px}
-footer{border-top:1px solid #244158;background:#0c1b2b;padding:30px 24px 18px;color:#8ea5b6;font-size:10px}.foot{max-width:1200px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:22px}.foot b{color:#eaf8ff;font-size:15px;letter-spacing:1px}.foot h4{color:#7ce6c2;font-size:9px;letter-spacing:2px;margin:0 0 13px}.foot a{display:block;margin:8px 0}.copyright{max-width:1200px;margin:25px auto 0;padding-top:14px;border-top:1px solid #22394c;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
-@media(max-width:850px){.navlinks{gap:14px}.hero{grid-template-columns:1fr;padding-top:55px}.stage{height:390px}.tool-grid{grid-template-columns:repeat(2,1fr)}.privacy-panel{grid-template-columns:1fr}.foot{grid-template-columns:2fr 1fr 1fr}.foot>div:last-child{grid-column:2}}
-@media(max-width:560px){header{height:65px}.nav{padding:0 15px}.brand{font-size:14px}.brand-mark{width:36px;height:36px}.menu{display:block}.nav-actions .sign,.nav-actions .signup{display:none}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;background:#0b1b2b;padding:18px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.wrap{padding-left:16px;padding-right:16px}.hero{padding-top:48px;padding-bottom:24px;gap:0;min-height:0}h1{font-size:45px;letter-spacing:-1.7px}.hero-copy{font-size:13px}.proof{gap:10px;font-size:9px}.stage{height:330px;transform:scale(.92);margin:0 -10px}.orbit{width:270px;height:270px}.cube-wrap{transform:scale(.82)}.float-card{min-width:122px;padding:9px 10px}.fc1{top:22px;left:0}.fc2{top:62px;right:0}.fc3{bottom:23px;left:0}.fc4{bottom:8px;right:0}.stats{grid-template-columns:repeat(2,1fr);gap:9px;padding-top:18px}.stat{padding:14px 8px}.stat strong{font-size:23px}.section{padding-top:52px;padding-bottom:55px}.tool-grid{gap:10px}.tool-card{padding:15px;min-height:220px}.tool-card h3{font-size:13px}.tool-card p{font-size:10px}.head{margin-bottom:25px}.head h2{font-size:31px}.privacy-panel{padding:21px 16px}.privacy-grid{gap:8px}.privacy-item{padding:11px;font-size:10px}.steps{grid-template-columns:1fr}.cta{margin:42px auto 50px;padding:37px 17px}.cta:after{font-size:125px;right:0}.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}.foot>div:last-child{grid-column:auto}.copyright{font-size:9px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c11">
+  <meta name="description" content="SCORPIO TOOLS — fast, privacy-first browser utilities for images and PDFs. Enhance, compress, inspect metadata, build PDFs, and unlock documents locally.">
+  <title>SCORPIO TOOLS — Browser-Based Image &amp; PDF Workspace</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080c11'/%3E%3Cpath d='M16 6l8 4.6v9.2L16 24.4l-8-4.6v-9.2L16 6z' fill='none' stroke='%232dd4a0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 24.4V15.2M8 10.6l8 4.6 8-4.6' fill='none' stroke='%232dd4a0' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      if (localStorage.getItem('scorpio_theme') === 'light') {
+        document.documentElement.classList.add('light-theme');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    /* ======================================================================
+       Landing Page Specific Styles
+       ====================================================================== */
+    .hero {
+      padding-top: 72px;
+      padding-bottom: 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
 
-/* SCORPIO PRO billing */
-.pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px;margin:28px auto}.price-card{background:linear-gradient(145deg,#142b42,#0c1c2c);border:1px solid #31516a;border-radius:18px;padding:25px;position:relative}.price-card.featured{border-color:#c9a34d;box-shadow:0 0 28px #e7bd6018}.price-card h3{font:700 17px 'DM Sans';margin:0 0 10px}.price{font:700 38px 'Playfair Display';color:#f4d58a}.price small{font:500 12px 'DM Sans';color:#9aafc1}.price-card p,.billing-note{font-size:11px;color:#9aafc1;line-height:1.7}.price-card button,.pro-login button{width:100%;margin-top:12px;cursor:pointer}.billing-form{max-width:820px;margin:22px auto;padding:22px;border:1px solid #31516a;border-radius:16px;background:#0c1c2c}.billing-form label{display:block;color:#c6d8e4;font-size:11px;margin:12px 0 6px}.billing-form input{width:100%;padding:13px;border-radius:10px;border:1px solid #36536a;background:#091927;color:#fff;font:inherit}.billing-actions{display:flex;gap:10px;flex-wrap:wrap}.billing-actions button{flex:1;min-width:180px}.billing-status{font-size:12px;color:#b9d4df;white-space:pre-wrap;margin-top:12px;min-height:18px} .pro-login{display:none;position:fixed;z-index:10001;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,480px);max-height:85vh;overflow:auto;box-shadow:0 25px 90px #000b;background:#102238;max-width:820px;margin:20px auto;padding:22px;border:1px solid #31516a;border-radius:16px;background:linear-gradient(145deg,#102238,#0b1b2b)} .pro-login.login-open{display:block}.login-close{float:right;border:1px solid #456078;background:#142b40;color:#fff;border-radius:9px;font-size:24px;padding:0 10px;cursor:pointer}.pro-login h3{margin:0 0 6px}.pro-login input{width:100%;padding:13px;border-radius:10px;border:1px solid #36536a;background:#091927;color:#fff;font:inherit;margin-top:9px}.pro-login .otp-row{display:none}.pro-login .secondary{margin-left:8px}@media(max-width:560px){.pricing-grid{grid-template-columns:1fr}.billing-form,.pro-login{padding:17px}}
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
 
-/* SCORPIO theme switcher — original theme remains the default */
-.theme-toggle{border:1px solid #526477;background:#14283b;color:#eef7ff;border-radius:10px;padding:9px 12px;font:700 11px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
-.theme-toggle:hover{filter:brightness(1.12);transform:translateY(-1px)}
-html.light-theme body{background:#f4f7fb!important;color:#172536!important}
-html.light-theme body:before{background:radial-gradient(ellipse at 50% 0%,#d8e9f3,transparent 58%),#f4f7fb!important;opacity:.7}
-html.light-theme header{background:#ffffffed!important;border-color:#d7e0e8!important}
-html.light-theme .navlinks{color:#405267}
-html.light-theme .navlinks a:hover{color:#087b69}
-html.light-theme .brand{color:#172536}
-html.light-theme .brand small{color:#087b69}
-html.light-theme .brand-mark{background:linear-gradient(145deg,#e8f2f4,#fff)!important;border-color:#9fc8c0!important;color:#087b69!important}
-html.light-theme .sign,html.light-theme .outline,html.light-theme .menu{background:#fff!important;color:#24384b!important;border-color:#cbd7e1!important}
-html.light-theme .signup,html.light-theme .primary{background:linear-gradient(120deg,#087f69,#35b99a)!important;color:#fff!important}
-html.light-theme .pill{background:#e4f5ef;border-color:#a6d9c9;color:#087b69}
-html.light-theme .hero-copy,html.light-theme .proof,html.light-theme .head p{color:#536579}
-html.light-theme .float-card{background:linear-gradient(145deg,#fff,#edf3f7)!important;border-color:#cbd8e2!important;box-shadow:0 12px 30px #1b34401c}
-html.light-theme .float-card small{color:#5c6d7e}
-html.light-theme .ticker{background:#e8eff4;border-color:#d5e0e8;color:#42566b}
-html.light-theme .stat,html.light-theme .tool-card,html.light-theme .step,html.light-theme .faq details{background:linear-gradient(145deg,#fff,#edf3f8)!important;border-color:#d6e0e8!important;color:#1c2c3d;box-shadow:0 10px 26px #23384a0d}
-html.light-theme .stat strong,html.light-theme .tool-card h3,html.light-theme .step h3,html.light-theme .faq summary{color:#1c2c3d}
-html.light-theme .stat small,html.light-theme .tool-card p,html.light-theme .step p,html.light-theme .faq p{color:#586b7e}
-html.light-theme .tool-icon{background:linear-gradient(145deg,#e0f3ee,#e7f0f7);border-color:#b8d9d1;color:#087b69}
-html.light-theme .section.alt{background:linear-gradient(180deg,#eaf1f6,#f5f8fb)!important;border-color:#dbe4eb}
-html.light-theme .privacy-panel{background:linear-gradient(120deg,#e5f4ef,#edf4f8)!important;border-color:#b9d9d0;box-shadow:0 18px 45px #23384a0d}
-html.light-theme .privacy-panel p{color:#52677a}
-html.light-theme .privacy-item{background:#ffffffc9;border-color:#cbdedb;color:#263c4c}
-html.light-theme .cta{background:radial-gradient(circle at 75% 50%,#b9e8d833,transparent 30%),#eaf3f5!important;border-color:#bddbd2;box-shadow:0 15px 50px #1b75651a}
-html.light-theme .cta p{color:#52677a}
-html.light-theme footer{background:#eaf0f5!important;border-color:#d4dfe7;color:#586b7e}
-html.light-theme .foot b{color:#1c2c3d}
-html.light-theme .foot h4{color:#087b69}
-html.light-theme .copyright{border-color:#d4dfe7}
-html.light-theme .price-card,html.light-theme .billing-form,html.light-theme .pro-login{background:linear-gradient(145deg,#fff,#edf3f8)!important;border-color:#d2dde6;color:#1c2c3d}
-html.light-theme .price-card p,html.light-theme .billing-note{color:#586b7e}
-html.light-theme .billing-form label{color:#344b60}
-html.light-theme .billing-form input,html.light-theme .pro-login input{background:#fff;color:#172536;border-color:#cbd7e1}
-html.light-theme .login-close{background:#edf2f6;color:#24384b;border-color:#cbd7e1}
-html.light-theme .theme-toggle{background:#fff;color:#24384b;border-color:#cbd7e1}
-@media(max-width:560px){.theme-toggle{padding:8px 9px;font-size:10px}.nav-actions{gap:6px}}
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
 
-/* Light theme polish: warm porcelain, deep ink, jade accents */
-html.light-theme{color-scheme:light}
-html.light-theme body{background:linear-gradient(180deg,#f8fbfc 0%,#eef4f6 100%)!important;color:#172b3b!important}
-html.light-theme body:before{background:radial-gradient(circle at 12% 12%,#d8f1e9 0,transparent 30%),radial-gradient(circle at 90% 38%,#e1eaf8 0,transparent 32%)!important;opacity:.8}
-html.light-theme header{background:rgba(255,255,255,.92)!important;box-shadow:0 5px 24px #1c34400d;border-color:#dce6e9!important}
-html.light-theme .brand-mark{box-shadow:0 5px 15px #087b6918,inset 0 1px #fff}
-html.light-theme .navlinks a{color:#526678}
-html.light-theme .navlinks a:hover{color:#087b69}
-html.light-theme .theme-toggle{background:#f2f7f7!important;border-color:#c8d9d8!important;color:#176b60!important;box-shadow:0 3px 10px #1c34400a}
-html.light-theme .hero{background:radial-gradient(ellipse at 10% 30%,#e3f5ef 0,transparent 52%)}
-html.light-theme h1{color:#142a3a}
-html.light-theme h1 em,html.light-theme .accent{color:#087f69!important}
-html.light-theme .pill{background:#e4f4ee;border-color:#b8ded1;color:#087b69;box-shadow:0 4px 14px #087b690c}
-html.light-theme .primary,html.light-theme .signup{background:linear-gradient(120deg,#087b69,#25a889)!important;color:#fff!important;box-shadow:0 8px 22px #087b6924}
-html.light-theme .outline,html.light-theme .sign{background:#fff!important;border-color:#d2dfe4!important;color:#244154!important;box-shadow:0 4px 12px #20384a0a}
-html.light-theme .proof span:before{color:#07866f}
-html.light-theme .stage .glow{background:radial-gradient(circle,#8bd7c52b,transparent 68%)}
-html.light-theme .float-card{background:rgba(255,255,255,.94)!important;border-color:#d8e4e7!important;box-shadow:0 12px 28px #1d394514}
-html.light-theme .float-card b{color:#20374a}
-html.light-theme .float-card i{color:#07866f}
-html.light-theme .ticker{background:#e8f0f2!important;border-color:#d7e3e6!important;color:#4c6172}
-html.light-theme .ticker b{color:#087b69}
-html.light-theme .stat{background:linear-gradient(145deg,#fff,#f1f6f7)!important;border-color:#dce6e9!important;box-shadow:0 8px 24px #1b34400c}
-html.light-theme .stat strong{color:#183448}
-html.light-theme .stat small{color:#64798a}
-html.light-theme .section.alt{background:linear-gradient(180deg,#eaf2f4,#f6f9fa)!important;border-color:#dce7e9!important}
-html.light-theme .eyebrow{color:#087b69}
-html.light-theme .head h2{color:#172d3e}
-html.light-theme .tool-card,html.light-theme .step,html.light-theme .faq details{background:linear-gradient(145deg,#fff,#f2f7f8)!important;border-color:#dbe6e9!important;box-shadow:0 10px 28px #1b34400d}
-html.light-theme .tool-card:hover{border-color:#81c8b7!important;box-shadow:0 16px 32px #1b55451a}
-html.light-theme .tool-icon{background:linear-gradient(145deg,#e0f4ed,#e9f2f7)!important;border-color:#b8ddd1!important;color:#087b69!important}
-html.light-theme .tool-link{color:#087b69}
-html.light-theme .privacy-panel{background:linear-gradient(120deg,#e2f3ec,#edf4f7)!important;border-color:#c5e0d8!important}
-html.light-theme .privacy-item{background:#ffffffd9!important;border-color:#d1e2df!important}
-html.light-theme .step-no{background:linear-gradient(145deg,#087f69,#38b99a);color:#fff}
-html.light-theme .faq details[open]{border-color:#9ccfc1}
-html.light-theme .cta{background:radial-gradient(circle at 80% 20%,#c9ebe2,transparent 35%),linear-gradient(120deg,#e8f4f0,#eef3f7)!important;border-color:#c9e1d9!important}
-html.light-theme .cta h2{color:#172d3e}
-html.light-theme footer{background:#e8f0f3!important;border-color:#d7e2e6!important}
-html.light-theme .foot a:hover{color:#087b69}
-html.light-theme .price-card.featured{border-color:#b99552;box-shadow:0 10px 30px #b995521c}
-html.light-theme .price{color:#936d28}
-html.light-theme .billing-form input,html.light-theme .pro-login input{box-shadow:inset 0 1px 2px #1b34400a}
-@media(max-width:560px){html.light-theme .hero{background:radial-gradient(ellipse at 50% 0%,#e3f5ef 0,transparent 65%)}html.light-theme .tool-card{box-shadow:0 6px 18px #1b34400b}}
+    .hero-copy {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
 
-/* Tool cards refresh: tighter layout, better use of card space */
-.tool-grid{gap:14px;align-items:stretch}
-.tool-card{min-height:196px;padding:19px 18px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;background:linear-gradient(145deg,#142f45 0%,#0c1d2d 100%);border-color:#2a4a60;border-radius:18px}
-.tool-card:before{width:185px;height:185px;right:-78px;top:-82px;background:radial-gradient(circle,#38d5b01c 0%,#38d5b008 48%,transparent 72%);filter:none;pointer-events:none}
-.tool-card:after{content:"";position:absolute;right:15px;top:15px;width:7px;height:7px;border-radius:50%;background:#50d7b2;opacity:.55;box-shadow:0 0 12px #50d7b255}
-.tool-icon{width:42px;height:42px;flex:0 0 42px;margin:0 0 13px;border-radius:13px;font-size:20px;box-shadow:0 5px 16px #31d6a022}
-.tool-card h3{font-size:14px;line-height:1.35;margin:0 0 7px;max-width:100%;position:relative}
-.tool-card p{font-size:11px;line-height:1.65;margin:0 0 13px;max-width:100%;position:relative}
-.tool-link{margin-top:auto;display:inline-flex;align-items:center;gap:5px;position:relative;padding-top:2px}
-.tool-card:hover{transform:translateY(-4px);box-shadow:0 15px 30px #0004;border-color:#45c7a8}
-html.light-theme .tool-card{background:linear-gradient(145deg,#fff 0%,#f0f7f6 100%)!important;border-color:#d4e5e4!important}
-html.light-theme .tool-card:before{background:radial-gradient(circle,#55c7a31b 0%,transparent 72%)}
-html.light-theme .tool-card:after{background:#1a9a7d;box-shadow:0 0 10px #1a9a7d33}
-@media(max-width:760px){.tool-grid{gap:12px}.tool-card{min-height:205px;padding:16px 14px 15px}.tool-icon{width:38px;height:38px;flex-basis:38px;margin-bottom:11px}}
-@media(max-width:480px){.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool-card{min-height:210px;padding:14px 12px}.tool-card h3{font-size:13px}.tool-card p{font-size:10.5px;line-height:1.55}}
-</style></head>
-<body><div id="stars"></div>
-<header><div class="nav"><a class="brand" href="#home"><span class="brand-mark">♏</span><span>SCORPIO<small>TOOLS</small></span></a><nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#tools">Tools</a><a href="#why">Why Scorpio</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav><div class="nav-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">☀ Light</button><a class="sign" href="#pro-login">PRO Login</a><a class="signup" href="#pro">Get PRO ↗</a><button class="menu" id="menu" aria-label="Open menu">☰</button></div></div></header>
-<main id="home">
-<section class="hero wrap"><div class="hero-content reveal"><div class="pill"><i class="pulse"></i> SMART DIGITAL WORKSPACE</div><h1>Make your work<br>look <em>effortless.</em></h1><p class="hero-copy">Your everyday file utilities, brought together. Create PDFs, reduce photo sizes and inspect image details with a smooth, mobile-friendly workspace built for speed and simplicity.</p><div class="hero-buttons"><a class="primary" href="#tools">Explore SCORPIO Tools&nbsp; →</a><a class="outline" href="#how">How it works</a></div><div class="proof"><span>Browser-based tools</span><span>Mobile friendly</span><span>Simple workflow</span></div></div>
-<div class="stage reveal"><div class="glow"></div><div class="orbit"></div><div class="cube-wrap"><div class="cube"><div class="face front"><span>♏</span></div><div class="face back"><span>♏</span></div><div class="face right"><span>♏</span></div><div class="face left"><span>♏</span></div><div class="face top"><span>♏</span></div><div class="face bottom"><span>♏</span></div></div></div><div class="float-card fc1"><b><i>✦</i> Metadata Cleaner</b><small>Image details, simplified</small></div><div class="float-card fc2"><b><i>▤</i> PDF Maker</b><small>Photos into one PDF</small></div><div class="float-card fc3"><b><i>▧</i> Photo Compressor</b><small>Smaller image files</small></div><div class="float-card fc4"><b><i>◉</i> Fingerprint Check</b><small>Hash & image analysis</small></div></div></section>
-<div class="ticker"><div class="ticker-track">SCORPIO TOOLS <b>✦</b> PDF MAKER <b>✦</b> PHOTO SIZE REDUCTION <b>✦</b> METADATA INSPECTOR <b>✦</b> IMAGE FINGERPRINT <b>✦</b> MOBILE READY <b>✦</b> SCORPIO TOOLS <b>✦</b> PDF MAKER <b>✦</b> PHOTO SIZE REDUCTION <b>✦</b> METADATA INSPECTOR <b>✦</b> IMAGE FINGERPRINT <b>✦</b> MOBILE READY <b>✦</b></div></div>
-<section class="stats wrap reveal"><div class="stat"><strong>5</strong><small>USEFUL UTILITIES</small></div><div class="stat"><strong>24/7</strong><small>READY TO USE</small></div><div class="stat"><strong>100%</strong><small>MOBILE RESPONSIVE</small></div><div class="stat"><strong>1</strong><small>UNIFIED WORKSPACE</small></div></section>
-<section class="section alt" id="tools"><div class="wrap"><div class="head reveal"><div class="eyebrow">THE SCORPIO TOOLKIT</div><h2>Powerful tools. <span class="accent">Simple experience.</span></h2><p>Pick a utility and finish your task in a few steps. Tools run in your browser where supported.</p></div><div class="tool-grid">
-<a class="tool-card reveal" href="app.html#metadata"><div class="tool-icon">✦</div><h3>AI Metadata Remover</h3><p>Re-encode supported images to remove many standard embedded metadata fields. Does not remove invisible watermarks or AI provenance credentials.</p><span class="tool-link">OPEN TOOL&nbsp; →</span></a>
-<a class="tool-card reveal" href="app.html#maker"><div class="tool-icon">▤</div><h3>PDF Maker</h3><p>Combine multiple photos into a PDF. Select page size and orientation for your document.</p><span class="tool-link">OPEN TOOL&nbsp; →</span></a>
-<a class="tool-card reveal" href="app.html#compress"><div class="tool-icon">▧</div><h3>Photo Size Reduction</h3><p>Resize and compress supported images with adjustable output quality and dimensions.</p><span class="tool-link">OPEN TOOL&nbsp; →</span></a>
-<a class="tool-card reveal" href="app.html#fingerprint"><div class="tool-icon">◉</div><h3>Image Fingerprint Inspector</h3><p>Generate SHA-256 and perceptual hashes for image integrity checks and comparisons.</p><span class="tool-link">OPEN TOOL&nbsp; →</span></a>
-<a class="tool-card reveal" href="app.html#unlock"><div class="tool-icon">⌑</div><h3>PDF Unlock</h3><p>Workspace preview for PDFs you are authorized to modify and whose password you know. Decryption engine is not yet integrated.</p><span class="tool-link">IN DEVELOPMENT&nbsp; →</span></a>
-<a class="tool-card reveal" href="#how"><div class="tool-icon">✧</div><h3>More tools coming</h3><p>SCORPIO workspace will grow with practical utilities and carefully tested features.</p><span class="tool-link">VIEW WORKFLOW&nbsp; →</span></a>
-</div></div></section>
-<section class="section wrap" id="why"><div class="privacy-panel reveal"><div><div class="eyebrow">THE SCORPIO STANDARD</div><h2>Designed for a <span class="accent">cleaner workflow.</span></h2><p>Supported tools process files locally in your browser. This means the file-processing steps do not need to upload your selected image to a SCORPIO server. Some tools may load third-party libraries from the internet. Always review the result before sharing it.</p></div><div class="privacy-grid"><div class="privacy-item"><span>⌂</span>Local browser processing*</div><div class="privacy-item"><span>✧</span>Simple, clear controls</div><div class="privacy-item"><span>▣</span>Designed for Android</div><div class="privacy-item"><span>↯</span>Fast everyday workflow</div></div></div><p style="font-size:9px;color:#7892a5;margin:12px 4px">*Applies to supported local-processing tools. External libraries may be loaded from their providers. Metadata re-encoding does not guarantee removal of all provenance data.</p></section>
-<section class="section alt" id="how"><div class="wrap"><div class="head reveal"><div class="eyebrow">HOW IT WORKS</div><h2>From file to finished in <span class="accent">3 steps.</span></h2><p>No complicated setup. Just choose your tool and follow the simple workflow.</p></div><div class="steps"><div class="step reveal"><div class="step-no">1</div><h3>Choose a tool</h3><p>Open the utility you need from the SCORPIO toolkit.</p></div><div class="step reveal"><div class="step-no">2</div><h3>Select your file</h3><p>Add your photo or document and adjust available settings.</p></div><div class="step reveal"><div class="step-no">3</div><h3>Save your result</h3><p>Download the processed file directly to your device.</p></div></div></div></section>
-<section class="section wrap" id="faq"><div class="head reveal"><div class="eyebrow">FAQ</div><h2>Questions, <span class="accent">answered.</span></h2></div><div class="faq reveal"><details open><summary>Do I need to install an app?</summary><p>No. SCORPIO TOOLS is a website and works in a modern mobile or desktop browser.</p></details><details><summary>Are my files uploaded?</summary><p>Supported processing tools work locally in your browser. PDF Maker loads its PDF library from a CDN. Avoid using sensitive documents on a shared device.</p></details><details><summary>Does metadata cleaning remove AI watermarks?</summary><p>No. Re-encoding can remove many standard metadata fields, but it does not guarantee removal of invisible watermarks, AI provenance credentials or platform-side records.</p></details><details><summary>Is PDF Unlock fully available?</summary><p>Not yet. The current page is a preview; its authorized PDF decryption engine still needs to be integrated and tested.</p></details><details><summary>Can I use it on Android?</summary><p>Yes. The layout is responsive and the tools are designed to work on mobile browsers, subject to browser and device capabilities.</p></details></div></section>
-<section class="section alt" id="pro"><div class="wrap"><div class="head reveal"><div class="eyebrow">SCORPIO PRO MEMBERSHIP</div><h2>Unlock more with <span class="accent">PRO.</span></h2><p>Free tools remain available without an account. Choose a paid plan only when you want SCORPIO PRO access.</p></div><div class="pricing-grid"><article class="price-card reveal"><h3>SCORPIO PRO Monthly</h3><div class="price">₹99 <small>/ month</small></div><p>Monthly recurring subscription. Cancel according to the subscription terms shown at checkout.</p><button class="primary" onclick="startScorpioSubscription('monthly')">Subscribe Monthly →</button></article><article class="price-card featured reveal"><div class="eyebrow">BEST VALUE</div><h3>SCORPIO PRO Yearly</h3><div class="price">₹799 <small>/ year</small></div><p>Yearly recurring subscription for uninterrupted PRO access.</p><button class="primary" onclick="startScorpioSubscription('yearly')">Subscribe Yearly →</button></article></div><div class="pro-login" id="pro-login" role="dialog" aria-modal="true" aria-label="SCORPIO PRO email login"><button type="button" class="login-close" onclick="closeScorpioLogin()" aria-label="Close login">×</button><h3>SCORPIO PRO email login</h3><p class="billing-note">Paid members can sign in using an email one-time password. Free tools do not require login.</p><label for="proLoginEmail">Registered email</label><input id="proLoginEmail" type="email" autocomplete="email" placeholder="Enter your subscription email"><div class="otp-row" id="proOtpRow"><label for="proOtp">6-digit email OTP</label><input id="proOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Enter OTP"></div><div class="billing-actions"><button class="primary" id="proSendOtp" onclick="sendScorpioOtp()">Send login OTP</button><button class="primary" id="proVerifyOtp" style="display:none" onclick="verifyScorpioOtp()">Verify & Login</button></div><div id="proLoginStatus" class="billing-status" aria-live="polite"></div></div><p class="billing-note" style="text-align:center">Payments are processed by Razorpay. Subscription activation is confirmed by the payment provider webhook. Never share your OTP.</p></div></section>\n<section class="wrap"><div class="cta reveal"><div class="eyebrow">YOUR WORKSPACE IS READY</div><h2>One place. <span class="accent">More done.</span></h2><p>Open SCORPIO TOOLS and make your next file task simpler.</p><a class="primary" href="#tools">Get Started&nbsp; →</a></div></section>
-</main>
-<footer><div class="foot"><div><b>♏ SCORPIO TOOLS</b><p>Simple tools. Smarter work.<br>Everyday file utilities for your browser.</p></div><div><h4>PLATFORM</h4><a href="#tools">All Tools</a><a href="#how">How it works</a><a href="#why">Why Scorpio</a></div><div><h4>WORKSPACE</h4><a href="app.html#metadata">Metadata Cleaner</a><a href="app.html#maker">PDF Maker</a><a href="app.html#compress">Photo Reduction</a></div><div><h4>INFORMATION</h4><a href="#faq">FAQ</a><a href="#why">Privacy</a><a href="#faq">Contact & Help</a></div></div><div class="copyright"><span>© <span id="year"></span> SCORPIO TOOLS. All rights reserved.</span><span>Built for simple, smarter work.</span></div></footer>
-<script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-document.querySelector('.nav-actions .sign').addEventListener('click',e=>{e.preventDefault();openScorpioLogin()});
-function openScorpioLogin(){document.getElementById('pro-login').classList.add('login-open')}
-function closeScorpioLogin(){document.getElementById('pro-login').classList.remove('login-open')}
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const stage=document.querySelector('.stage');if(stage&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stage.style.transform='rotateY('+x*7+'deg) rotateX('+(-y*6)+'deg)'});stage.addEventListener('pointerleave',()=>stage.style.transform='')}
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
 
-const SCORPIO_BILLING_API='https://scorpio-tools-billing.krishnainfotech1210.workers.dev';
-async function startScorpioSubscription(plan){const entered=prompt('Enter the email address for your SCORPIO PRO membership:');if(entered===null)return;const email=entered.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Please enter a valid email address.');return}try{const r=await fetch(SCORPIO_BILLING_API+'/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({plan,email})});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not start subscription');if(!d.checkout_url)throw Error('Checkout URL was not returned.');location.href=d.checkout_url}catch(e){alert(e.message+' If this continues, contact SCORPIO TOOLS support.')}}
-async function sendScorpioOtp(){const email=(document.getElementById('proLoginEmail').value||'').trim().toLowerCase(),s=document.getElementById('proLoginStatus');if(!email){s.textContent='Enter your registered email.';return}s.textContent='Checking subscription and sending OTP…';try{const r=await fetch(SCORPIO_BILLING_API+'/api/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not send OTP');document.getElementById('proOtpRow').style.display='block';document.getElementById('proVerifyOtp').style.display='inline-block';document.getElementById('proSendOtp').textContent='Resend OTP';s.textContent=d.message||'OTP sent. Check inbox and spam.'}catch(e){s.textContent=e.message}}
-async function verifyScorpioOtp(){const email=(document.getElementById('proLoginEmail').value||'').trim().toLowerCase(),otp=(document.getElementById('proOtp').value||'').trim(),s=document.getElementById('proLoginStatus');s.textContent='Verifying OTP…';try{const r=await fetch(SCORPIO_BILLING_API+'/api/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,otp})});const d=await r.json();if(!r.ok)throw Error(d.error||'OTP verification failed');localStorage.setItem('scorpio_pro_token',d.token);s.textContent='Login successful. Your SCORPIO PRO session is active.';document.getElementById('proVerifyOtp').textContent='Logged in ✓'}catch(e){s.textContent=e.message}}
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
 
-const themeButton=document.querySelector('[data-theme-toggle]');
-function applyScorpioTheme(theme){document.documentElement.classList.toggle('light-theme',theme==='light');if(themeButton){themeButton.textContent=theme==='light'?'☾ Dark':'☀ Light';themeButton.setAttribute('aria-label',theme==='light'?'Switch to dark theme':'Switch to light theme')}try{localStorage.setItem('scorpio_theme',theme)}catch(e){}}
-let savedTheme='dark';try{savedTheme=localStorage.getItem('scorpio_theme')||'dark'}catch(e){}applyScorpioTheme(savedTheme);
-themeButton?.addEventListener('click',()=>applyScorpioTheme(document.documentElement.classList.contains('light-theme')?'dark':'light'));
-</script></body></html>
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-meta svg {
+      color: var(--accent);
+    }
+
+    /* Interactive Hero Workbench Preview */
+    .hero-preview {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .preview-dots i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: block;
+    }
+
+    .preview-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .preview-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 10px 12px 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .preview-tabs::-webkit-scrollbar { display: none; }
+
+    .preview-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+
+    .preview-tab:hover { color: var(--text-secondary); }
+
+    .preview-tab[aria-selected="true"] {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .preview-body {
+      padding: 22px;
+      min-height: 256px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .preview-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preview-head h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .preview-head p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .preview-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .metric-box small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .metric-box strong {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .metric-box.highlight strong {
+      color: var(--accent);
+    }
+
+    .preview-visual {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .preview-progress {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .preview-progress span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.35s var(--ease);
+    }
+
+    .preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    /* Value Strip */
+    .value-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 24px 0;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .value-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .value-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .section-header.center {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .section-header p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      max-width: 540px;
+    }
+
+    /* Filter Toolbar */
+    .toolkit-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .search-box {
+      position: relative;
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      height: 36px;
+      padding-left: 36px;
+      font-size: 13px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Tool Grid */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tool-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tool-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tool-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .tool-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tool-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .tool-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .tool-card-foot svg {
+      transition: transform 0.18s var(--ease);
+    }
+
+    .tool-card:hover .tool-card-foot svg {
+      transform: translateX(3px);
+    }
+
+    .tool-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Privacy & Workflow */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+      padding: 40px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .split-panel h2 {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      margin: 8px 0 14px;
+    }
+
+    .split-panel p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .feature-item {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .feature-item svg {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .feature-item h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feature-item span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-list details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      transition: border-color 0.18s var(--ease);
+    }
+
+    .faq-list details[open] {
+      border-color: var(--border-strong);
+    }
+
+    .faq-list summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-list summary::-webkit-details-marker { display: none; }
+
+    .faq-list summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--text-muted);
+      transition: transform 0.2s var(--ease);
+    }
+
+    .faq-list details[open] summary::after {
+      content: '−';
+      color: var(--accent);
+    }
+
+    .faq-list details p {
+      padding: 0 20px 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .price-card.featured {
+      border-color: var(--amber-border);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .price-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .price-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    .price-amount small {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .price-features {
+      list-style: none;
+      margin: 0 0 26px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .price-features svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .pricing-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 22px;
+    }
+
+    /* Final CTA */
+    .cta-banner {
+      padding: 52px 40px;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .cta-banner p {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 48px 0 28px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer-brand p {
+      margin-top: 12px;
+      max-width: 280px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .footer-col a {
+      display: block;
+      margin: 9px 0;
+      color: var(--text-muted);
+      transition: color 0.15s var(--ease);
+    }
+
+    .footer-col a:hover {
+      color: var(--text);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal internal */
+    .modal-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      padding-right: 32px;
+    }
+    .modal-sub {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .modal-status {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      min-height: 18px;
+      line-height: 1.5;
+    }
+    .modal-status.err { color: var(--danger); }
+    .modal-status.ok { color: var(--accent); }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .modal-actions .btn { flex: 1; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+        padding-bottom: 44px;
+        gap: 36px;
+      }
+      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-panel { grid-template-columns: 1fr; padding: 28px; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 28px;
+        padding-bottom: 34px;
+        gap: 28px;
+      }
+      .hero-eyebrow {
+        font-size: 11px;
+        margin-bottom: 12px;
+      }
+      .hero h1 {
+        font-size: clamp(32px, 8.8vw, 42px);
+        margin-bottom: 14px;
+      }
+      .hero-copy {
+        font-size: 14.5px;
+        margin-bottom: 22px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .hero-meta {
+        gap: 12px 16px;
+        font-size: 12.5px;
+      }
+
+      /* Snap-scrolling preview tabs */
+      .preview-tabs {
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        padding: 8px 10px 0;
+      }
+      .preview-tab {
+        scroll-snap-align: start;
+        padding: 10px 13px 12px;
+        font-size: 13px;
+      }
+      .preview-body {
+        padding: 18px 16px;
+        min-height: 0;
+      }
+      .preview-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .metric-box { padding: 10px 8px; }
+      .metric-box strong { font-size: 13px; }
+      .preview-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .preview-footer .badge { align-self: flex-start; }
+      .preview-footer .btn { width: 100%; }
+
+      .value-strip { padding: 20px 0; }
+      .value-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .value-item strong { font-size: 22px; }
+
+      .section { padding: 48px 0; }
+      .section-header { margin-bottom: 24px; }
+      .section-header.center { margin-bottom: 30px; }
+
+      /* Snap-scrolling filter pills */
+      .toolkit-controls {
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .filter-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding: 2px 0 4px;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+      }
+      .filter-pills::-webkit-scrollbar { display: none; }
+      .filter-pill {
+        flex: 0 0 auto;
+        height: 44px;
+        padding: 0 16px;
+        font-size: 13px;
+        scroll-snap-align: start;
+      }
+      .search-box { width: 100%; }
+      .search-box input { height: 44px; font-size: 16px; }
+
+      .tool-grid { grid-template-columns: 1fr; gap: 12px; }
+      .tool-card { padding: 18px; }
+      .tool-card:active { transform: scale(0.985); }
+
+      .split-panel { padding: 22px 18px; gap: 24px; }
+      .feature-list { grid-template-columns: 1fr; gap: 10px; }
+      .steps-grid { grid-template-columns: 1fr; gap: 12px; }
+      .step-card { padding: 20px; }
+      .faq-list summary { padding: 16px; font-size: 14.5px; }
+      .faq-list details p { padding: 0 16px 16px; font-size: 13.5px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 14px; }
+      .price-card { padding: 24px 20px; }
+      .price-card .btn { width: 100%; }
+
+      .cta-banner {
+        padding: 28px 20px;
+        gap: 18px;
+      }
+      .cta-banner .btn { width: 100%; }
+
+      .site-footer {
+        padding: 36px 0 max(28px, env(safe-area-inset-bottom, 0px));
+      }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="SCORPIO TOOLS home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+            <path d="M12 22V12"/>
+            <path d="M3 7l9 5 9-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span>SCORPIO</span>
+          <small>TOOLS</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#tools">Tools</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pro">Pricing</a>
+        <div class="nav-drawer-actions">
+          <button class="btn" type="button" id="openLoginMobile">PRO Login</button>
+          <a class="btn btn-primary" href="app.html">Workspace</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="btn btn-ghost btn-sm hide-mobile" type="button" id="openLoginBtn">PRO Login</button>
+        <a class="btn btn-primary btn-sm hide-mobile" href="app.html">Open Workspace</a>
+        <button class="btn btn-icon menu-btn" type="button" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="container hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Local-first browser workspace</div>
+        <h1>Everyday image &amp; PDF tools, built for speed.</h1>
+        <p class="hero-copy">
+          Enhance photos, strip standard metadata, compress files, inspect perceptual hashes, merge images into PDFs, and unlock authorized documents — right inside your browser with zero file uploads.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="app.html">
+            Launch Workspace
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn-lg" href="#tools">Browse all 7 tools</a>
+        </div>
+        <div class="hero-meta">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            On-device processing
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            No signup for free tools
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Desktop &amp; Android ready
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive Tool Preview Widget -->
+      <div class="hero-preview" aria-label="Interactive workspace preview">
+        <div class="preview-bar">
+          <div class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="preview-title">scorpio-workspace.local</span>
+        </div>
+        <div class="preview-tabs" role="tablist" aria-label="Preview tools">
+          <button class="preview-tab" role="tab" aria-selected="true" data-preview="compress">Compress</button>
+          <button class="preview-tab" role="tab" aria-selected="false" data-preview="enhance">Enhance</button>
+          <button class="preview-tab" role="tab" aria-selected="false" data-preview="metadata">Metadata</button>
+          <button class="preview-tab" role="tab" aria-selected="false" data-preview="maker">PDF Maker</button>
+          <button class="preview-tab" role="tab" aria-selected="false" data-preview="fingerprint">Fingerprint</button>
+        </div>
+        <div class="preview-body" id="previewBody">
+          <div>
+            <div class="preview-head">
+              <div>
+                <h3 id="pvTitle">Photo Size Reduction</h3>
+                <p id="pvDesc">Resize and recompress JPG, WebP, or PNG with live savings metrics.</p>
+              </div>
+              <span class="badge badge-accent" id="pvBadge">Local</span>
+            </div>
+          </div>
+          <div class="preview-metrics" id="pvMetrics">
+            <div class="metric-box"><small>Original</small><strong>4.2 MB</strong></div>
+            <div class="metric-box highlight"><small>Output</small><strong>860 KB</strong></div>
+            <div class="metric-box highlight"><small>Saved</small><strong>−79%</strong></div>
+          </div>
+          <div class="preview-visual">
+            <span id="pvBarLabel">Compression target</span>
+            <div class="preview-progress"><span id="pvBarFill" style="width:79%"></span></div>
+            <strong id="pvBarPct">79%</strong>
+          </div>
+          <div class="preview-footer">
+            <span class="badge" id="pvEngine">Canvas API</span>
+            <a class="btn btn-primary btn-sm" id="pvLink" href="app.html#compress">Try this tool →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Strip -->
+    <section class="value-strip" aria-label="Platform highlights">
+      <div class="container value-grid">
+        <div class="value-item">
+          <strong>7</strong>
+          <span>Integrated utilities in one workspace</span>
+        </div>
+        <div class="value-item">
+          <strong>0 KB</strong>
+          <span>Uploaded to our servers for local tools</span>
+        </div>
+        <div class="value-item">
+          <strong>Dark / Light</strong>
+          <span>Two precision-tuned themes</span>
+        </div>
+        <div class="value-item">
+          <strong>100%</strong>
+          <span>Responsive on phones and desktops</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolkit Grid -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">The Toolkit</div>
+            <h2>Seven focused utilities. One workspace.</h2>
+            <p>Select any tool to launch directly into the workspace with drag-and-drop input and instant downloads.</p>
+          </div>
+        </div>
+
+        <div class="toolkit-controls">
+          <div class="filter-pills" role="tablist" aria-label="Filter tools by category">
+            <button class="filter-pill active" type="button" data-filter="all">All tools (7)</button>
+            <button class="filter-pill" type="button" data-filter="image">Images</button>
+            <button class="filter-pill" type="button" data-filter="pdf">PDF</button>
+            <button class="filter-pill" type="button" data-filter="privacy">Privacy &amp; Security</button>
+          </div>
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="input" id="toolSearch" type="search" placeholder="Search tools..." aria-label="Search tools">
+          </div>
+        </div>
+
+        <div class="tool-grid" id="toolGrid">
+          <a class="tool-card reveal" href="app.html#metadata" data-category="image privacy" data-keywords="metadata exif gps camera clean strip remover">
+            <div class="tool-card-top">
+              <div class="tool-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <span class="badge badge-accent">Local</span>
+            </div>
+            <h3>AI Metadata Remover</h3>
+            <p>Inspect image properties and re-encode a clean copy to strip ordinary EXIF, GPS, and camera metadata fields.</p>
+            <div class="tool-card-foot">
+              <span>Open tool</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </a>
+
+          <a class="tool-card reveal" href="app.html#enhance" data-category="image" data-keywords="enhance quality photo brightness contrast saturation sharpen">
+            <div class="tool-card-top">
+              <div class="tool-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              </div>
+              <span class="badge badge-accent">Live Preview</span>
+            </div>
+            <h3>Photo Quality Enhancer</h3>
+            <p>Fine-tune brightness, contrast, saturation, and sharpness with one-click presets and real-time preview.</p>
+            <div class="tool-card-foot">
+              <span>Open tool</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </a>
+
+          <a class="tool-card reveal" href="app.html#maker" data-category="pdf image" data-keywords="pdf maker merge images photos document combine a4 letter">
+            <div class="tool-card-top">
+              <div class="tool-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <span class="badge">jsPDF</span>
+            </div>
+            <h3>PDF Maker</h3>
+            <p>Combine multiple images into a single PDF document. Reorder pages visually, pick page size, margins, and orientation.</p>
+            <div class="tool-card-foot">
+              <span>Open tool</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </a>
+
+          <a class="tool-card reveal" href="app.html#unlock" data-category="pdf privacy" data-keywords="pdf unlock decrypt password remove protection qpdf wasm">
+            <div class="tool-card-top">
+              <div class="tool-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+              </div>
+              <span class="badge badge-accent">WASM</span>
+            </div>
+            <h3>PDF Unlock</h3>
+            <p>Remove open-password protection from PDFs you own using local qpdf WebAssembly decryption. Supports up to 25 MB.</p>
+            <div class="tool-card-foot">
+              <span>Open tool</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </a>
+
+          <a class="tool-card reveal" href="app.html#compress" data-category="image" data-keywords="compress reduce size photo resize jpg webp png quality">
+            <div class="tool-card-top">
+              <div class="tool-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </div>
+              <span class="badge badge-accent">Local</span>
+            </div>
+            <h3>Photo Size Reduction</h3>
+            <p>Shrink large images with quick resolution presets, format conversion (WebP/JPG/PNG), and instant savings readouts.</p>
+            <div class="tool-card-foot">
+              <span>Open tool</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </a>
+
+          <a class="tool-card reveal" href="app.html#fingerprint" data-category="image privacy" data-keywords="fingerprint hash sha256 ahash perceptual compare integrity">
+            <div class="tool-card-top">
+              <div class="tool-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"/></svg>
+              </div>
+              <span class="badge badge-accent">Local</span>
+            </div>
+            <h3>Image Fingerprint Inspector</h3>
+            <p>Generate SHA-256 and 8×8 perceptual hashes (aHash), copy them in one click, and visually compare two images.</p>
+            <div class="tool-card-foot">
+              <span>Open tool</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </a>
+
+          <a class="tool-card reveal" href="app.html#watermark" data-category="image" data-keywords="watermark remover ai inpainting lama batch brush">
+            <div class="tool-card-top">
+              <div class="tool-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <span class="badge badge-amber">AI / WebGPU</span>
+            </div>
+            <h3>AI Watermark Studio</h3>
+            <p>Repair visible marks on authorized images with brush/box masking, batch subtraction, PatchMatch, and LaMa AI inpainting.</p>
+            <div class="tool-card-foot">
+              <span>Open studio</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Standard -->
+    <section class="section section-alt" id="privacy">
+      <div class="container">
+        <div class="split-panel reveal">
+          <div>
+            <div class="eyebrow">Privacy by design</div>
+            <h2>Your files stay on your device.</h2>
+            <p>
+              Supported processing tools execute directly inside your browser tab using Canvas, Web Crypto, and WebAssembly APIs. Some tools fetch open-source libraries or AI model weights from a CDN on first use, while your actual image or PDF bytes never need to be uploaded to a SCORPIO server.
+            </p>
+          </div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <h4>Client-side engines</h4>
+              <span>Zero server upload required for supported tools.</span>
+            </div>
+            <div class="feature-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <h4>Instant feedback</h4>
+              <span>Live previews, savings metrics, and copyable hashes.</span>
+            </div>
+            <div class="feature-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <h4>Mobile friendly</h4>
+              <span>Ergonomic touch controls built for Android and iOS.</span>
+            </div>
+            <div class="feature-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <h4>Honest claims</h4>
+              <span>Metadata cleaning does not remove invisible watermarks or C2PA credentials.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-header center">
+          <div class="eyebrow">How it works</div>
+          <h2>From file to finished in three steps.</h2>
+          <p>No software installation, no account walls for core tools, no waiting in server queues.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-num">01</div>
+            <h3>Pick a utility</h3>
+            <p>Choose from image enhancement, compression, metadata cleaning, PDF tools, fingerprinting, or watermark repair.</p>
+          </article>
+          <article class="step-card reveal">
+            <div class="step-num">02</div>
+            <h3>Drop your file &amp; adjust</h3>
+            <p>Drag and drop from your desktop or tap to pick on mobile. Tune settings with real-time visual feedback.</p>
+          </article>
+          <article class="step-card reveal">
+            <div class="step-num">03</div>
+            <h3>Download cleanly</h3>
+            <p>Save the processed file straight to your device and verify dimensions, file size, or hashes immediately.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header center">
+          <div class="eyebrow">FAQ</div>
+          <h2>Common questions.</h2>
+        </div>
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Do I need to install an app?</summary>
+            <p>No. SCORPIO TOOLS runs in any modern mobile or desktop browser including Chrome, Edge, Safari, and Firefox.</p>
+          </details>
+          <details>
+            <summary>Are my files uploaded to a server?</summary>
+            <p>No for all supported local tools. PDF Maker loads jsPDF from a CDN, PDF Unlock loads qpdf WebAssembly from a CDN, and AI Watermark Studio caches the optional LaMa model (~208 MB) in your browser on first use.</p>
+          </details>
+          <details>
+            <summary>Does metadata cleaning remove invisible AI watermarks?</summary>
+            <p>No. Re-encoding removes many standard embedded metadata fields such as EXIF, GPS, and camera tags, but does not remove invisible watermarks, AI provenance credentials (like C2PA or SynthID), or platform-side records.</p>
+          </details>
+          <details>
+            <summary>Does PDF Unlock crack unknown passwords?</summary>
+            <p>No. It only removes open-password protection from PDFs you own or are authorized to edit when you already know the correct password.</p>
+          </details>
+          <details>
+            <summary>Can I use SCORPIO TOOLS on Android or iPhone?</summary>
+            <p>Yes. Every layout and tool control adapts cleanly to narrow viewports and touch input, subject to device memory for very large images or PDFs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO Pricing -->
+    <section class="section" id="pro">
+      <div class="container">
+        <div class="section-header center">
+          <div class="eyebrow">SCORPIO PRO</div>
+          <h2>Simple, transparent membership.</h2>
+          <p>Core browser tools stay free with no account required. Upgrade to PRO whenever you want membership access.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <div class="price-card-head">
+              <h3>PRO Monthly</h3>
+            </div>
+            <div class="price-amount">₹99 <small>/ month</small></div>
+            <p>Flexible recurring subscription billed monthly through Razorpay.</p>
+            <ul class="price-features">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Full SCORPIO PRO member access</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Email OTP sign-in across devices</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Cancel per checkout terms</li>
+            </ul>
+            <button class="btn btn-lg" type="button" data-subscribe="monthly">Subscribe Monthly</button>
+          </article>
+
+          <article class="price-card featured reveal">
+            <div class="price-card-head">
+              <h3>PRO Yearly</h3>
+              <span class="badge badge-amber">Save 33%</span>
+            </div>
+            <div class="price-amount">₹799 <small>/ year</small></div>
+            <p>Best value for uninterrupted year-round SCORPIO PRO membership.</p>
+            <ul class="price-features">
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Everything in Monthly PRO</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Equivalent to ~₹67 / month</li>
+              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Priority access to new utilities</li>
+            </ul>
+            <button class="btn btn-primary btn-lg" type="button" data-subscribe="yearly">Subscribe Yearly</button>
+          </article>
+        </div>
+        <p class="pricing-note">Payments are processed by Razorpay. Activation is confirmed automatically via webhook. Never share your OTP.</p>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="container" style="padding-bottom: 84px;">
+      <div class="cta-banner reveal">
+        <div>
+          <h2>Ready to get more done?</h2>
+          <p>Open the workspace and process your next image or PDF in seconds.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="app.html">Open Workspace →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M3 7l9 5 9-5"/></svg>
+            </span>
+            <span class="brand-text"><span>SCORPIO</span><small>TOOLS</small></span>
+          </a>
+          <p>Practical, privacy-first image and PDF utilities built to run directly in your browser.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Image Tools</h4>
+          <a href="app.html#enhance">Photo Enhancer</a>
+          <a href="app.html#compress">Size Reduction</a>
+          <a href="app.html#metadata">Metadata Remover</a>
+          <a href="app.html#watermark">Watermark Studio</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documents &amp; Check</h4>
+          <a href="app.html#maker">PDF Maker</a>
+          <a href="app.html#unlock">PDF Unlock</a>
+          <a href="app.html#fingerprint">Image Fingerprint</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#privacy">Privacy</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+          <a href="#pro">SCORPIO PRO</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> SCORPIO TOOLS. All rights reserved.</span>
+        <span>Built for simple, smarter browser workflows.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subscribe Modal (replaces prompt/alert) -->
+  <div class="modal-backdrop" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      <h3 id="subModalTitle">Start SCORPIO PRO</h3>
+      <p class="modal-sub" id="subModalDesc">Enter your email address to continue to secure Razorpay checkout.</p>
+      <label class="field-label" for="subEmail">Email address</label>
+      <input class="input" id="subEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <div class="modal-actions">
+        <button class="btn" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-primary" type="button" id="subSubmitBtn">Continue to Checkout</button>
+      </div>
+      <div class="modal-status" id="subStatus" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- PRO Login Modal -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      <h3 id="loginModalTitle">SCORPIO PRO Login</h3>
+      <p class="modal-sub">Sign in with a one-time password sent to your registered subscription email.</p>
+      <label class="field-label" for="proLoginEmail">Registered email</label>
+      <input class="input" id="proLoginEmail" type="email" autocomplete="email" placeholder="Enter your subscription email">
+      <div id="proOtpRow" style="display:none; margin-top:14px;">
+        <label class="field-label" for="proOtp">6-digit OTP</label>
+        <input class="input" id="proOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" id="proSendOtp">Send login OTP</button>
+        <button class="btn btn-primary" type="button" id="proVerifyOtp" style="display:none;">Verify &amp; Login</button>
+      </div>
+      <div class="modal-status" id="proLoginStatus" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toasts" aria-live="polite"></div>
+
+  <script>
+    const SCORPIO_BILLING_API = 'https://scorpio-tools-billing.krishnainfotech1210.workers.dev';
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Toast helper
+    function showToast(message, type = 'info') {
+      const box = document.getElementById('toasts');
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.innerHTML = '<span class="toast-dot"></span><span></span>';
+      el.lastChild.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'opacity 0.2s, transform 0.2s';
+        setTimeout(() => el.remove(), 220);
+      }, 4000);
+    }
+
+    // Theme toggle
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('light-theme', theme === 'light');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8fa' : '#080c11');
+      try { localStorage.setItem('scorpio_theme', theme); } catch (e) {}
+    }
+    themeBtn?.addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('light-theme') ? 'dark' : 'light';
+      applyTheme(next);
+    });
+
+    // Mobile nav
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn?.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Interactive Hero Preview Tabs
+    const previews = {
+      compress: {
+        title: 'Photo Size Reduction',
+        desc: 'Resize and recompress JPG, WebP, or PNG with live savings metrics.',
+        badge: 'Local',
+        metrics: [['Original', '4.2 MB', false], ['Output', '860 KB', true], ['Saved', '−79%', true]],
+        label: 'Size reduction',
+        pct: 79,
+        engine: 'Canvas API',
+        href: 'app.html#compress'
+      },
+      enhance: {
+        title: 'Photo Quality Enhancer',
+        desc: 'Tune brightness, contrast, saturation, and sharpness with instant preview.',
+        badge: 'Live Preview',
+        metrics: [['Contrast', '+14%', true], ['Sharpness', 'Lvl 2', false], ['Export', 'WebP 92%', false]],
+        label: 'Clarity adjustment',
+        pct: 68,
+        engine: '2D Convolution',
+        href: 'app.html#enhance'
+      },
+      metadata: {
+        title: 'AI Metadata Remover',
+        desc: 'Re-encode images to drop ordinary EXIF, GPS, and camera tags.',
+        badge: 'Local',
+        metrics: [['EXIF / GPS', 'Stripped', true], ['Dimensions', 'Kept', false], ['Uploads', '0 bytes', true]],
+        label: 'Local re-encoding',
+        pct: 100,
+        engine: 'Canvas Export',
+        href: 'app.html#metadata'
+      },
+      maker: {
+        title: 'PDF Maker',
+        desc: 'Combine multiple photos into one ordered PDF document.',
+        badge: 'jsPDF',
+        metrics: [['Pages', '6 images', false], ['Layout', 'A4 Portrait', false], ['Margins', 'Small', true]],
+        label: 'Document assembly',
+        pct: 100,
+        engine: 'jsPDF Engine',
+        href: 'app.html#maker'
+      },
+      fingerprint: {
+        title: 'Image Fingerprint',
+        desc: 'Compute SHA-256 and 8×8 perceptual hashes to verify or compare images.',
+        badge: 'Local',
+        metrics: [['SHA-256', '64 hex', false], ['aHash', '16 hex', false], ['Match', '96.9%', true]],
+        label: 'Visual similarity',
+        pct: 97,
+        engine: 'Web Crypto API',
+        href: 'app.html#fingerprint'
+      }
+    };
+
+    document.querySelectorAll('.preview-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.preview-tab').forEach(t => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        const p = previews[tab.dataset.preview];
+        if (!p) return;
+        document.getElementById('pvTitle').textContent = p.title;
+        document.getElementById('pvDesc').textContent = p.desc;
+        document.getElementById('pvBadge').textContent = p.badge;
+        document.getElementById('pvMetrics').innerHTML = p.metrics.map(
+          ([k, v, hi]) => `<div class="metric-box${hi ? ' highlight' : ''}"><small>${k}</small><strong>${v}</strong></div>`
+        ).join('');
+        document.getElementById('pvBarLabel').textContent = p.label;
+        document.getElementById('pvBarFill').style.width = p.pct + '%';
+        document.getElementById('pvBarPct').textContent = p.pct + '%';
+        document.getElementById('pvEngine').textContent = p.engine;
+        document.getElementById('pvLink').href = p.href;
+      });
+    });
+
+    // Toolkit Filter & Live Search
+    let activeFilter = 'all';
+    const toolSearch = document.getElementById('toolSearch');
+    const toolCards = [...document.querySelectorAll('#toolGrid .tool-card')];
+
+    function filterTools() {
+      const q = (toolSearch.value || '').trim().toLowerCase();
+      let shown = 0;
+      toolCards.forEach(card => {
+        const cats = (card.dataset.category || '').split(' ');
+        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        const okCat = activeFilter === 'all' || cats.includes(activeFilter);
+        const okQuery = !q || text.includes(q);
+        const vis = okCat && okQuery;
+        card.hidden = !vis;
+        if (vis) shown++;
+      });
+      let empty = document.getElementById('toolEmpty');
+      if (!shown) {
+        if (!empty) {
+          empty = document.createElement('div');
+          empty.id = 'toolEmpty';
+          empty.className = 'tool-empty';
+          empty.textContent = 'No tools match your search. Try clearing the filter.';
+          document.getElementById('toolGrid').appendChild(empty);
+        }
+      } else if (empty) {
+        empty.remove();
+      }
+    }
+
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        filterTools();
+      });
+    });
+    toolSearch?.addEventListener('input', filterTools);
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Modal helpers
+    function openModal(id) {
+      document.getElementById(id)?.classList.add('open');
+    }
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    }
+    document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeAllModals));
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) closeAllModals();
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+
+    // Subscribe modal
+    let pendingPlan = 'monthly';
+    document.querySelectorAll('[data-subscribe]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pendingPlan = btn.dataset.subscribe;
+        document.getElementById('subModalTitle').textContent = pendingPlan === 'yearly' ? 'SCORPIO PRO Yearly (₹799/yr)' : 'SCORPIO PRO Monthly (₹99/mo)';
+        document.getElementById('subStatus').textContent = '';
+        document.getElementById('subStatus').className = 'modal-status';
+        openModal('subscribeModal');
+        setTimeout(() => document.getElementById('subEmail').focus(), 80);
+      });
+    });
+
+    document.getElementById('subSubmitBtn').addEventListener('click', async () => {
+      const email = (document.getElementById('subEmail').value || '').trim().toLowerCase();
+      const status = document.getElementById('subStatus');
+      const btn = document.getElementById('subSubmitBtn');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        status.className = 'modal-status err';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Preparing checkout…';
+      status.textContent = 'Connecting to payment provider…';
+      status.className = 'modal-status';
+      try {
+        const r = await fetch(SCORPIO_BILLING_API + '/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan: pendingPlan, email })
+        });
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Could not start subscription');
+        if (!d.checkout_url) throw Error('Checkout URL was not returned.');
+        location.href = d.checkout_url;
+      } catch (e) {
+        status.textContent = e.message;
+        status.className = 'modal-status err';
+        showToast(e.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Continue to Checkout';
+      }
+    });
+
+    // PRO Login modal
+    document.getElementById('openLoginBtn')?.addEventListener('click', () => {
+      openModal('loginModal');
+      setTimeout(() => document.getElementById('proLoginEmail').focus(), 80);
+    });
+    document.getElementById('openLoginMobile')?.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+      openModal('loginModal');
+      setTimeout(() => document.getElementById('proLoginEmail').focus(), 80);
+    });
+
+    document.getElementById('proSendOtp').addEventListener('click', async () => {
+      const email = (document.getElementById('proLoginEmail').value || '').trim().toLowerCase();
+      const s = document.getElementById('proLoginStatus');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        s.textContent = 'Please enter your registered email address.';
+        s.className = 'modal-status err';
+        return;
+      }
+      s.textContent = 'Checking subscription and sending OTP…';
+      s.className = 'modal-status';
+      try {
+        const r = await fetch(SCORPIO_BILLING_API + '/api/send-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Could not send OTP');
+        document.getElementById('proOtpRow').style.display = 'block';
+        document.getElementById('proVerifyOtp').style.display = 'inline-flex';
+        document.getElementById('proSendOtp').textContent = 'Resend OTP';
+        s.textContent = d.message || 'OTP sent. Check your inbox and spam folder.';
+        s.className = 'modal-status ok';
+      } catch (e) {
+        s.textContent = e.message;
+        s.className = 'modal-status err';
+      }
+    });
+
+    document.getElementById('proVerifyOtp').addEventListener('click', async () => {
+      const email = (document.getElementById('proLoginEmail').value || '').trim().toLowerCase();
+      const otp = (document.getElementById('proOtp').value || '').trim();
+      const s = document.getElementById('proLoginStatus');
+      if (!otp) {
+        s.textContent = 'Enter the 6-digit OTP.';
+        s.className = 'modal-status err';
+        return;
+      }
+      s.textContent = 'Verifying OTP…';
+      s.className = 'modal-status';
+      try {
+        const r = await fetch(SCORPIO_BILLING_API + '/api/verify-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, otp })
+        });
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'OTP verification failed');
+        localStorage.setItem('scorpio_pro_token', d.token);
+        s.textContent = 'Login successful. Your SCORPIO PRO session is active.';
+        s.className = 'modal-status ok';
+        document.getElementById('proVerifyOtp').textContent = 'Logged in ✓';
+        showToast('SCORPIO PRO session activated.', 'success');
+      } catch (e) {
+        s.textContent = e.message;
+        s.className = 'modal-status err';
+      }
+    });
+  </script>
+</body>
+</html>

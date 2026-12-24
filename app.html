@@ -1,107 +1,1955 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0a"><title>SCORPIO TOOLS — Workspace</title><style>
-:root{--bg:#06101b;--panel:#102238;--panel2:#142a40;--green:#32d6a0;--green2:#76f0c7;--gold:#e7bd60;--muted:#9aafc1;--line:#294258;--white:#eef7ff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#12365366,transparent 55%),#06101b;color:var(--white);font:14px/1.6 'DM Sans',system-ui,Arial;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(1px 1px at 20px 30px,#75e8d8 99%,transparent),radial-gradient(1px 1px at 90px 140px,#fff 99%,transparent),radial-gradient(2px 2px at 180px 80px,#43b8c9 99%,transparent);background-size:230px 210px}
-a{color:var(--green2);text-decoration:none}header{position:sticky;top:0;z-index:20;border-bottom:1px solid #244258;padding:13px 20px;display:flex;justify-content:space-between;align-items:center;background:#071522eF;backdrop-filter:blur(18px)}.brand{font-weight:900;color:#eefaff;letter-spacing:1.5px;display:flex;align-items:center;gap:10px}.brand:before{content:'♏';width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--green2);font-size:20px;background:linear-gradient(145deg,#183c50,#0a1725);border:1px solid #3c8b83;box-shadow:0 0 18px #28d5a022}
-main{max-width:1120px;margin:auto;padding:26px 20px 70px}.back{font-size:12px;color:#91b6c7}h1,h2{font-family:'Playfair Display',Georgia,serif}h1{font-size:clamp(34px,5vw,52px);margin:13px 0 4px;letter-spacing:-1px}h2{font-size:25px;margin:0 0 8px}.hint{color:var(--muted);font-size:12px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin:22px 0}.tool{background:linear-gradient(145deg,#142b42,#0c1c2c);border:1px solid #29465d;border-radius:14px;padding:15px 13px;cursor:pointer;transition:.25s;min-height:92px;color:#e9f5ff}.tool:hover{transform:translateY(-4px);border-color:#39bfa1;box-shadow:0 12px 28px #0004}.tool.active{border-color:var(--green);box-shadow:0 0 0 1px #32d6a044,0 8px 25px #0003;background:linear-gradient(145deg,#16433f,#122b40)}.tool b{display:block;font-size:12px;margin-top:7px}.tool small{color:#9bb0c1;font-size:10px}
-.workspace{position:relative;overflow:hidden;background:linear-gradient(145deg,#12283d,#0b1b2b);border:1px solid #31516a;border-radius:19px;padding:25px;min-height:270px;box-shadow:0 18px 45px #0004}.workspace:before{content:"";position:absolute;width:230px;height:230px;right:-100px;top:-120px;border-radius:50%;background:#32d6a015;filter:blur(10px);pointer-events:none}.workspace>*{position:relative}
-label{display:block;margin:14px 0 6px;font-size:12px;color:#d5e5ef}input[type=file],input[type=password],input[type=number],select{width:100%;padding:12px;border-radius:10px;border:1px solid #36536a;background:#091927;color:#f2f8fc;font:inherit}input:focus,select:focus{outline:1px solid var(--green)}input[type=range]{width:100%;accent-color:var(--green)}button{background:linear-gradient(120deg,#22c994,#5ce5b7);color:#04231d;border:0;border-radius:10px;padding:12px 17px;font-weight:800;margin-top:15px;cursor:pointer;box-shadow:0 7px 22px #25d6a022}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button.secondary{background:#1a344a;color:#e8f4fa;border:1px solid #426078;box-shadow:none}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.status{margin-top:13px;color:#c8dce7;font-size:12px;white-space:pre-wrap}.preview{max-width:100%;max-height:250px;display:none;margin-top:13px;border-radius:12px;border:1px solid #36536a}.notice{background:#282719;border:1px solid #78653a;padding:13px;border-radius:11px;color:#f0dfb6;font-size:11px;margin-top:13px;line-height:1.7}.result{border:1px solid #36536a;background:#091927;border-radius:11px;padding:13px;margin-top:13px;color:#dcebf3;font-size:12px;overflow-wrap:anywhere}.good{color:#83edc5}.warn{color:#f0d28c}
-@media(max-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){header{padding:11px 15px}main{padding:20px 14px 50px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.tool{padding:13px 11px;min-height:88px}.workspace{padding:19px 15px}.row{grid-template-columns:1fr}h1{font-size:37px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080c11">
+  <meta name="description" content="SCORPIO TOOLS workspace — process images and PDFs locally inside your browser.">
+  <title>Workspace — SCORPIO TOOLS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080c11'/%3E%3Cpath d='M16 6l8 4.6v9.2L16 24.4l-8-4.6v-9.2L16 6z' fill='none' stroke='%232dd4a0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 24.4V15.2M8 10.6l8 4.6 8-4.6' fill='none' stroke='%232dd4a0' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      if (localStorage.getItem('scorpio_theme') === 'light') {
+        document.documentElement.classList.add('light-theme');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    /* ======================================================================
+       App Shell & Workspace Styles
+       ====================================================================== */
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-/* SCORPIO theme switcher — original workspace remains the default */
-.header-actions{display:flex;align-items:center;gap:16px}.theme-toggle{border:1px solid #526477;background:#14283b;color:#eef7ff;border-radius:10px;padding:9px 12px;font:700 11px system-ui,sans-serif;cursor:pointer;white-space:nowrap}
-.theme-toggle:hover{filter:brightness(1.12);transform:translateY(-1px)}
-html.light-theme body{background:radial-gradient(ellipse at 50% 0%,#e1edf3,transparent 55%),#f4f7fb!important;color:#172536!important}
-html.light-theme body:before{opacity:.12}
-html.light-theme header{background:#ffffffed!important;border-color:#d7e0e8!important}
-html.light-theme .brand{color:#172536}
-html.light-theme .brand:before{background:linear-gradient(145deg,#e8f2f4,#fff)!important;border-color:#a9c9c2!important;color:#087b69!important}
-html.light-theme a{color:#087b69}
-html.light-theme .back{color:#52677a}
-html.light-theme .hint{color:#586b7e}
-html.light-theme .grid .tool{background:linear-gradient(145deg,#fff,#edf3f8)!important;border-color:#d5e0e8!important;color:#1c2c3d!important;box-shadow:0 10px 25px #23384a0d!important}
-html.light-theme .grid .tool:hover,html.light-theme .grid .tool.active{background:linear-gradient(145deg,#e7f4ef,#f4f8fb)!important;border-color:#5bb89f!important}
-html.light-theme .tool small{color:#586b7e!important}
-html.light-theme .workspace{background:linear-gradient(145deg,#fff,#edf3f8)!important;border-color:#d3dfe7!important;box-shadow:0 18px 45px #23384a12!important;color:#1c2c3d!important}
-html.light-theme .workspace:before{background:#31a88910!important}
-html.light-theme .workspace h2,html.light-theme .workspace p,html.light-theme .workspace label{color:#263b4e!important}
-html.light-theme .workspace input,html.light-theme .workspace select{background:#fff!important;border-color:#cbd7e1!important;color:#172536!important}
-html.light-theme .workspace button{background:linear-gradient(115deg,#087f69,#35b99a)!important;color:#fff!important;border-color:#087f69!important}
-html.light-theme .workspace button.secondary{background:#edf2f6!important;color:#24384b!important;border-color:#cbd7e1!important}
-html.light-theme .workspace .notice{background:#fff7e8!important;border-color:#e5c98e!important;color:#6a5124!important}
-html.light-theme .workspace .result{background:#f6f9fb!important;border-color:#d4dfe7!important;color:#24384b!important}
-html.light-theme .workspace .status{color:#40566a!important}
-html.light-theme .preview{background:#f1f5f8;border-color:#cbd7e1}
-@media(max-width:560px){.header-actions{gap:10px}.theme-toggle{padding:8px 9px;font-size:10px}}
+    .app-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: 8px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
+    }
 
-/* Light theme polish: clean workspace surfaces and clear controls */
-html.light-theme{color-scheme:light}
-html.light-theme body{background:linear-gradient(180deg,#f8fbfc,#eef4f6)!important;color:#172b3b!important}
-html.light-theme body:before{background-image:radial-gradient(1px 1px at 20px 30px,#9ccfc0 99%,transparent),radial-gradient(1px 1px at 90px 140px,#b9c9d8 99%,transparent)!important;opacity:.18}
-html.light-theme header{background:rgba(255,255,255,.94)!important;box-shadow:0 5px 22px #1c34400d;border-color:#dce6e9!important}
-html.light-theme .brand:before{box-shadow:0 5px 15px #087b6918,inset 0 1px #fff}
-html.light-theme .theme-toggle{background:#f2f7f7!important;border-color:#c8d9d8!important;color:#176b60!important;box-shadow:0 3px 10px #1c34400a}
-html.light-theme main{color:#172b3b}
-html.light-theme h1{color:#172d3e}
-html.light-theme h1 span{color:#087f69!important}
-html.light-theme .back{color:#718293}
-html.light-theme .hint{color:#607487}
-html.light-theme .grid .tool{background:linear-gradient(145deg,#fff,#f1f6f7)!important;border-color:#dbe6e9!important;box-shadow:0 8px 22px #1b34400c!important}
-html.light-theme .grid .tool:hover{transform:translateY(-3px);box-shadow:0 14px 28px #1b554518!important;border-color:#8ccbbb!important}
-html.light-theme .grid .tool.active{background:linear-gradient(145deg,#e4f4ee,#f4f8fa)!important;border-color:#56b39c!important;box-shadow:0 0 0 2px #56b39c22,0 10px 24px #1b554514!important}
-html.light-theme .tool b{color:#1d3548}
-html.light-theme .tool small{color:#65798a!important}
-html.light-theme .workspace{background:linear-gradient(145deg,#fff,#f1f6f7)!important;border-color:#d8e4e8!important;box-shadow:0 18px 46px #1b344012!important}
-html.light-theme .workspace:before{background:radial-gradient(circle,#9ed8c622,transparent 70%)!important}
-html.light-theme .workspace h2{color:#172f42!important}
-html.light-theme .workspace .hint{color:#607487!important}
-html.light-theme .workspace label{color:#344c5f!important}
-html.light-theme .workspace input,html.light-theme .workspace select{background:#fff!important;border-color:#cbd9df!important;color:#172b3b!important;box-shadow:inset 0 1px 2px #1b34400a}
-html.light-theme .workspace input:focus,html.light-theme .workspace select:focus{outline:2px solid #62bba6!important;border-color:#62bba6!important}
-html.light-theme .workspace button{background:linear-gradient(120deg,#087b69,#28a889)!important;color:#fff!important;border:1px solid #087b69!important;box-shadow:0 7px 18px #087b6922!important}
-html.light-theme .workspace button.secondary{background:#edf3f5!important;color:#294357!important;border-color:#ccdbe1!important;box-shadow:none!important}
-html.light-theme .workspace .notice{background:#fff8e9!important;border-color:#ead7a9!important;color:#6c5429!important}
-html.light-theme .workspace .result{background:#f7fafb!important;border-color:#d7e3e7!important;color:#263e50!important}
-html.light-theme .workspace .status{color:#50677a!important}
-html.light-theme .preview{background:#f4f8f9!important;border-color:#d3e0e5!important;box-shadow:0 6px 18px #1b34400a}
-html.light-theme .good{color:#087b69!important}
-html.light-theme .warn{color:#936d28!important}
-@media(max-width:560px){html.light-theme .workspace{box-shadow:0 12px 32px #1b344010!important}html.light-theme .grid .tool{box-shadow:0 5px 16px #1b34400b!important}}
-</style></head><body><header><div class="brand">SCORPIO TOOLS</div><div class="header-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">☀ Light</button><a href="index.html">← Home</a></div></header><main><a class="back" href="index.html">← Back to homepage</a><h1>Your <span style="color:#32d6a0">SCORPIO</span> workspace.</h1><p class="hint">Select a utility below. Simple controls, smooth workflow and browser-based processing where supported.</p><div style="height:5px;width:100%;max-width:180px;border-radius:9px;background:linear-gradient(90deg,#32d6a0,#51d8e8);margin:17px 0 20px;box-shadow:0 0 18px #32d6a055"></div><div class="grid"><div class="tool" data-tool="metadata">✦ <b>AI Metadata Remover</b><small>Clean standard metadata</small></div><div class="tool" data-tool="enhance">✧ <b>Photo Quality Enhancer</b><small>Improve image clarity</small></div><div class="tool" data-tool="maker">▤ <b>PDF Maker</b><small>Images to PDF</small></div><div class="tool" data-tool="unlock">🔓 <b>PDF Unlock</b><small>Authorized PDFs</small></div><div class="tool" data-tool="compress">▧ <b>Photo Reduction</b><small>Compress images</small></div><div class="tool" data-tool="fingerprint">◉ <b>Image Fingerprint</b><small>Inspect hashes</small></div><div class="tool" data-tool="watermark">✂ <b>Watermark Remover</b><small>Repair your authorized images</small></div></div><section class="workspace" id="workspace"></section></main>
-<script>
-const ws=document.getElementById('workspace');
-const templates={
-enhance:`<h2>✧ Photo Quality Enhancer</h2><p class="hint">Improve the visual quality of your photo with natural, adjustable edits. Processing happens on your device.</p><label>Choose photo</label><input id="enhFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp"><div class="row"><div><label>Brightness: <b id="brightLabel">100%</b></label><input id="bright" type="range" min="70" max="140" value="100"></div><div><label>Contrast: <b id="contrastLabel">100%</b></label><input id="contrast" type="range" min="70" max="145" value="100"></div></div><div class="row"><div><label>Saturation: <b id="satLabel">100%</b></label><input id="sat" type="range" min="0" max="150" value="100"></div><div><label>Sharpness: <b id="sharpLabel">0</b></label><input id="sharp" type="range" min="0" max="3" value="0" step="1"></div></div><div class="row"><div><label>Output format</label><select id="enhFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div><div><label>Quality: <b id="enhQualityLabel">92%</b></label><input id="enhQuality" type="range" min="60" max="100" value="92"></div></div><img id="enhPreview" class="preview"><button id="enhRun">Enhance & download</button><button class="secondary" id="enhReset">Reset adjustments</button><div class="status" id="enhStatus" aria-live="polite"></div><div class="notice">Enhancement changes appearance only. It does not change or conceal AI-origin labels, provenance credentials or watermarks.</div>`,
-metadata:`<h2>✦ AI Metadata Remover</h2><p class="hint">Inspect basic image details, then re-encode a copy to remove many ordinary embedded metadata fields such as EXIF/GPS/camera tags.</p><div class="notice">This tool does not remove or falsify AI provenance credentials, invisible watermarks or platform-side records. Re-encoding may also change image quality or color profiles. It cannot guarantee every metadata format is removed.</div><label>Choose image</label><input id="metaFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp"><img id="metaPreview" class="preview"><div class="result" id="metaInfo">No image selected.</div><button id="metaRun">Clean standard metadata & download</button><div class="status" id="metaStatus"></div>`,
-maker:`<h2>▤ PDF Maker</h2><p class="hint">Combine selected images into a PDF, one image per page. PDF library loads from CDN, so an internet connection is required for this tool.</p><label>Choose images</label><input id="pdfFiles" type="file" accept="image/*" multiple><div class="row"><div><label>Page size</label><select id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option></select></div><div><label>Orientation</label><select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div><button id="makePdf">Create PDF</button><div class="status" id="pdfStatus"></div>`,
-unlock:`<h2>🔓 PDF Unlock</h2><p class="hint">Remove the open-password protection from a PDF you own or are authorized to modify. Enter the correct password. Processing happens on this device; your PDF and password are not uploaded.</p><label>Select password-protected PDF</label><input type="file" id="unlockFile" accept="application/pdf,.pdf"><div class="result" id="unlockFileInfo">No PDF selected. Maximum file size: 25 MB.</div><label>PDF password</label><input type="password" id="unlockPass" autocomplete="off" placeholder="Enter the known PDF password"><div class="notice">Only use this for documents you own or have permission to modify. This tool cannot recover or guess an unknown password. Large PDFs may need substantial phone memory. Digital signatures may no longer be valid after rewriting a PDF.</div><button id="unlockRun">Unlock PDF & download</button><div class="status" id="unlockStatus" aria-live="polite"></div>`,
-compress:`<h2>▧ Photo Size Reduction</h2><p class="hint">Resize and recompress an image locally. Exact output size depends on image content and format.</p><label>Choose photo</label><input id="compFile" type="file" accept="image/*"><img id="compPreview" class="preview"><div class="row"><div><label>Output format</label><select id="compFormat"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div><div><label>Maximum width (px)</label><input id="maxWidth" type="number" min="100" max="10000" value="1600"></div></div><label>Quality: <b id="qualityLabel">75%</b></label><input id="quality" type="range" min="20" max="95" value="75"><button id="compressRun">Compress & download</button><div class="status" id="compStatus"></div>`,
-fingerprint:`<h2>◉ Image Fingerprint</h2><p class="hint">Inspect a local image and calculate its SHA-256 file hash and a simple perceptual fingerprint (aHash). Processing stays in your browser.</p><label>Choose image</label><input id="fpFile" type="file" accept="image/*"><img id="fpPreview" class="preview" alt="Image preview"><div class="result" id="fpResult">No image selected.</div><button id="fpRun">Analyze image</button><div class="notice">The SHA-256 hash identifies the exact file. The perceptual hash is a lightweight visual comparison aid and is not a proof of ownership or authenticity.</div>`,
-watermark:`<h2>✂ SCORPIO AI Watermark Studio</h2><p class="hint">Automatic visible-mark detection with AI inpainting. Upload your authorized image, run detection, review the mask, then remove and download.</p><div class="notice">For images you own or are licensed to edit only. Image processing runs in your browser; the first AI use downloads a model of about 208 MB and uses your device's GPU/CPU. It does not remove hidden provenance signals such as C2PA or SynthID. Automatic detection can miss marks or select image details, so review the highlighted mask before removal.</div><iframe title="SCORPIO AI Watermark Studio" src="watermark/index.html?v=20261224-6" onload='try{const d=this.contentDocument;d.querySelectorAll("p,div,small,footer").forEach(e=>{if(/Engine credit|Unmark Studio open-source project|upstream authors/i.test(e.textContent))e.remove()})}catch(e){}' loading="lazy" style="display:block;width:100%;height:min(1000px,calc(100vh - 120px));min-height:760px;border:1px solid #36536a;border-radius:14px;background:#111316"></iframe>`,
-};
-function render(name){document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.dataset.tool===name));const markup=templates[name];if(typeof markup!=='string'){ws.innerHTML='<h2>Tool loading issue</h2><p class="hint">This tool is not available in this page version. Please refresh the page and try again.</p>';return}ws.innerHTML=markup;try{wire(name)}catch(err){const box=ws.querySelector('.status')||ws.querySelector('.result');if(box)box.textContent='Tool loaded, but its controls could not start: '+(err&&err.message?err.message:'Unknown error');else ws.insertAdjacentHTML('beforeend','<p class="status">Tool controls could not start. Please refresh and try again.</p>');console.error('SCORPIO tool error:',name,err)}history.replaceState(null,'','#'+name)}
-document.querySelectorAll('.tool').forEach(x=>{x.setAttribute('role','button');x.setAttribute('tabindex','0');});document.addEventListener('click',function(event){const card=event.target.closest('.tool');if(card){event.preventDefault();render(card.dataset.tool)}});document.addEventListener('keydown',function(event){const card=event.target.closest('.tool');if(card&&(event.key==='Enter'||event.key===' ')){event.preventDefault();render(card.dataset.tool)}});window.addEventListener('error',function(event){const panel=document.getElementById('workspace');if(panel)panel.innerHTML='<h2>Workspace error</h2><p class="hint">'+String(event.message||'A script error stopped this tool.')+'</p><p class="hint">Refresh the page and try again.</p>'});
-function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-function loadImage(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(u);resolve(img)};img.onerror=reject;img.src=u})}
-function canvasBlob(c,t,q){return new Promise(r=>c.toBlob(r,t,q))}
-function fileSize(n){return n<1024*1024?(n/1024).toFixed(1)+' KB':(n/1024/1024).toFixed(2)+' MB'}
-function wire(n){
-if(n==='enhance'){const f=document.getElementById('enhFile'),p=document.getElementById('enhPreview'),s=document.getElementById('enhStatus'),ids=['bright','contrast','sat','sharp','enhQuality'];let source=null;const labels={bright:'brightLabel',contrast:'contrastLabel',sat:'satLabel',sharp:'sharpLabel',enhQuality:'enhQualityLabel'};ids.forEach(id=>document.getElementById(id).oninput=()=>{const v=document.getElementById(id).value;document.getElementById(labels[id]).textContent=v+(id==='sharp'?'': '%')});f.onchange=async()=>{try{if(!f.files[0])return;source=await loadImage(f.files[0]);p.src=URL.createObjectURL(f.files[0]);p.style.display='block';s.textContent='Loaded '+f.files[0].name+' · '+fileSize(f.files[0].size)}catch(e){s.textContent='Could not read this image.'}};document.getElementById('enhReset').onclick=()=>{document.getElementById('bright').value=100;document.getElementById('contrast').value=100;document.getElementById('sat').value=100;document.getElementById('sharp').value=0;document.getElementById('enhQuality').value=92;ids.forEach(id=>document.getElementById(id).dispatchEvent(new Event('input')));s.textContent='Adjustments reset.'};document.getElementById('enhRun').onclick=async()=>{try{if(!source)throw Error('Please choose a photo first.');const w=source.naturalWidth,h=source.naturalHeight;if(w*h>24000000)throw Error('This image is too large for safe mobile processing (over 24 megapixels).');const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.filter='brightness('+document.getElementById('bright').value+'%) contrast('+document.getElementById('contrast').value+'%) saturate('+document.getElementById('sat').value+'%)';ctx.drawImage(source,0,0);ctx.filter='none';const radius=Number(document.getElementById('sharp').value);if(radius){const src=ctx.getImageData(0,0,w,h),out=ctx.createImageData(w,h),a=src.data,b=out.data,amount=radius*.28;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;for(let k=0;k<3;k++){const center=a[i+k],left=a[(y*w+Math.max(0,x-1))*4+k],right=a[(y*w+Math.min(w-1,x+1))*4+k],up=a[(Math.max(0,y-1)*w+x)*4+k],down=a[(Math.min(h-1,y+1)*w+x)*4+k];b[i+k]=Math.max(0,Math.min(255,center+amount*(4*center-left-right-up-down)))}b[i+3]=a[i+3]}ctx.putImageData(out,0,0)}const type=document.getElementById('enhFormat').value,q=Number(document.getElementById('enhQuality').value)/100,blob=await canvasBlob(c,type,q);if(!blob)throw Error('Could not export the enhanced image.');const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[type];download(blob,'scorpio-enhanced-photo.'+ext);s.textContent='Done: '+w+' × '+h+' px · '+fileSize(blob.size)+' · Downloaded. Compare with the original before use.'}catch(e){s.textContent=e.message}}}
-if(n==='metadata'){const f=document.getElementById('metaFile'),p=document.getElementById('metaPreview'),s=document.getElementById('metaStatus'),info=document.getElementById('metaInfo');f.onchange=()=>{if(f.files[0]){const file=f.files[0];p.src=URL.createObjectURL(file);p.style.display='block';info.textContent='File: '+file.name+' · Size: '+fileSize(file.size)+' · Type: '+file.type+' · '+(file.type==='image/jpeg'||file.type==='image/png'||file.type==='image/webp'?'Supported for browser re-encoding':'Browser may not support this image format.')}};document.getElementById('metaRun').onclick=async()=>{try{if(!f.files[0])throw Error('Please select an image.');const file=f.files[0];if(!['image/jpeg','image/png','image/webp','image/bmp'].includes(file.type))throw Error('Please choose JPG, PNG, WebP or BMP.');const im=await loadImage(file),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);const t=file.type==='image/png'?'image/png':'image/jpeg',b=await canvasBlob(c,t,.94);if(!b)throw Error('Could not re-encode this image.');download(b,'scorpio-clean-image.'+(t==='image/png'?'png':'jpg'));s.textContent='Finished. New file: '+fileSize(b.size)+'. Re-encoding does not copy ordinary EXIF metadata into the new image. No claim is made that AI provenance credentials or invisible watermarks were removed.'}catch(e){s.textContent=e.message}}}
-if(n==='compress'){const f=document.getElementById('compFile'),p=document.getElementById('compPreview'),s=document.getElementById('compStatus'),q=document.getElementById('quality');q.oninput=()=>document.getElementById('qualityLabel').textContent=q.value+'%';f.onchange=()=>{if(f.files[0]){p.src=URL.createObjectURL(f.files[0]);p.style.display='block';s.textContent='Original: '+fileSize(f.files[0].size)}};document.getElementById('compressRun').onclick=async()=>{try{if(!f.files[0])throw Error('Please select a photo.');const im=await loadImage(f.files[0]),mw=Math.max(100,Math.min(10000,Number(document.getElementById('maxWidth').value)||1600)),sc=Math.min(1,mw/im.naturalWidth),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const t=document.getElementById('compFormat').value,b=await canvasBlob(c,t,Number(q.value)/100);if(!b)throw Error('Could not encode image.');download(b,'scorpio-compressed.'+({'image/jpeg':'jpg','image/webp':'webp','image/png':'png'}[t]));s.textContent='Original: '+fileSize(f.files[0].size)+' · New: '+fileSize(b.size)+' · '+c.width+' × '+c.height+' px'}catch(e){s.textContent=e.message}}}
-if(n==='maker'){document.getElementById('makePdf').onclick=async()=>{const fs=[...document.getElementById('pdfFiles').files],s=document.getElementById('pdfStatus');try{if(!fs.length)throw Error('Select at least one image.');s.textContent='Loading PDF library…';if(!window.jspdf)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';x.onload=ok;x.onerror=()=>no(Error('PDF library unavailable. Check internet connection.'));document.head.appendChild(x)});const {jsPDF}=window.jspdf,o=document.getElementById('orientation').value,z=document.getElementById('pageSize').value,d=new jsPDF({orientation:o,unit:'mm',format:z});for(let i=0;i<fs.length;i++){s.textContent='Adding '+(i+1)+' / '+fs.length;if(i)d.addPage(z,o);const im=await loadImage(fs[i]),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);const pw=d.internal.pageSize.getWidth(),ph=d.internal.pageSize.getHeight(),r=Math.min(pw/im.naturalWidth,ph/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;d.addImage(c.toDataURL('image/jpeg',.92),'JPEG',(pw-w)/2,(ph-h)/2,w,h)}d.save('scorpio-document.pdf');s.textContent='PDF created: '+fs.length+' page(s).'}catch(e){s.textContent=e.message}}}
-if(n==='unlock'){const f=document.getElementById('unlockFile'),p=document.getElementById('unlockPass'),s=document.getElementById('unlockStatus'),info=document.getElementById('unlockFileInfo'),btn=document.getElementById('unlockRun');f.onchange=()=>{const file=f.files[0];info.textContent=file?'Selected: '+file.name+' · '+fileSize(file.size)+(file.size>25*1024*1024?' · File exceeds the 25 MB mobile limit.':''):'No PDF selected. Maximum file size: 25 MB.';s.textContent=''};btn.onclick=async()=>{let qpdf=null;try{const file=f.files[0],password=p.value;if(!file)throw Error('Please select a PDF first.');if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw Error('Please choose a PDF file.');if(file.size>25*1024*1024)throw Error('This PDF is larger than 25 MB. Please use a smaller file to protect phone memory.');if(!password)throw Error('Enter the PDF password you already know.');btn.disabled=true;btn.textContent='Loading secure PDF engine…';s.textContent='Loading qpdf WebAssembly. Keep this page open.';const mod=await import('https://esm.sh/@melandlabs/qpdf-wasm@0.1.0');if(typeof mod.decryptPdf!=='function')throw Error('PDF engine could not be loaded. Please retry with a stable internet connection.');const input=new Uint8Array(await file.arrayBuffer());s.textContent='Checking password and decrypting locally…';btn.textContent='Unlocking…';const wasmOptions={locateFile:(path)=>path.endsWith('.wasm')?'https://cdn.jsdelivr.net/npm/@melandlabs/qpdf-wasm@0.1.0/qpdf.wasm':path};const result=await mod.decryptPdf(input,password,wasmOptions);if(result.needsPassword)throw Error('Incorrect PDF password. Check it and try again.');if(!result.encrypted){download(new Blob([input],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'-unlocked.pdf');s.textContent='This PDF was not password-encrypted. A copy has been downloaded.';return}if(!result.bytes||!result.bytes.length)throw Error('The PDF engine did not return an unlocked file. The document may be damaged or use unsupported protection.');download(new Blob([result.bytes],{type:'application/pdf'}),file.name.replace(/\.pdf$/i,'')+'-unlocked.pdf');s.textContent='Success! Your unlocked PDF has been downloaded. Processing stayed on this device. Check the downloaded file before deleting the original.'}catch(e){s.textContent=e&&e.message?e.message:'Could not unlock this PDF. Please check the file and password.'}finally{btn.disabled=false;btn.textContent='Unlock PDF & download'}}}
-if(n==='watermark'){ /* embedded SCORPIO studio; no legacy controls */ }
-if(n==='fingerprint'){const f=document.getElementById('fpFile'),p=document.getElementById('fpPreview'),r=document.getElementById('fpResult');f.onchange=()=>{if(f.files[0]){p.src=URL.createObjectURL(f.files[0]);p.style.display='block';r.textContent='Selected '+f.files[0].name+' · '+fileSize(f.files[0].size)}};document.getElementById('fpRun').onclick=async()=>{try{const file=f.files[0];if(!file)throw Error('Choose an image first.');const buf=await file.arrayBuffer(),hash=await crypto.subtle.digest('SHA-256',buf),sha=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join(''),im=await loadImage(file),c=document.createElement('canvas');c.width=8;c.height=8;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,8,8);const d=ctx.getImageData(0,0,8,8).data,gray=[];for(let i=0;i<64;i++)gray.push((d[i*4]*299+d[i*4+1]*587+d[i*4+2]*114)/1000);const avg=gray.reduce((a,b)=>a+b,0)/64;let bits='';gray.forEach(v=>bits+=v>=avg?'1':'0');let ah='';for(let i=0;i<64;i+=4)ah+=parseInt(bits.slice(i,i+4),2).toString(16);r.innerHTML='<b>SHA-256 file hash</b><br>'+sha+'<br><br><b>Average perceptual hash (aHash)</b><br>'+ah+'<br><br><span class="good">Analysis completed locally.</span>'; }catch(e){r.textContent=e.message}}}
-}
-const first=location.hash.slice(1);render(templates[first]?first:'metadata');
+    .app-breadcrumb strong {
+      color: var(--text);
+      font-weight: 600;
+    }
 
-const themeButton=document.querySelector('[data-theme-toggle]');
-function applyScorpioTheme(theme){document.documentElement.classList.toggle('light-theme',theme==='light');if(themeButton){themeButton.textContent=theme==='light'?'☾ Dark':'☀ Light';themeButton.setAttribute('aria-label',theme==='light'?'Switch to dark theme':'Switch to light theme')}try{localStorage.setItem('scorpio_theme',theme)}catch(e){}}
-let savedTheme='dark';try{savedTheme=localStorage.getItem('scorpio_theme')||'dark'}catch(e){}applyScorpioTheme(savedTheme);
-themeButton?.addEventListener('click',()=>applyScorpioTheme(document.documentElement.classList.contains('light-theme')?'dark':'light'));
-</script></body></html>
+    .shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Sidebar Tool Rail */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 12px 6px;
+    }
+
+    .rail-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+
+    .rail-item:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .rail-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .rail-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+    }
+
+    .rail-item.active .rail-icon {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--bg);
+    }
+
+    .rail-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rail-meta b {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rail-meta small {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Workspace Card */
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      min-width: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .workspace.watermark-mode {
+      padding: 20px;
+    }
+
+    .ws-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ws-head h1 {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .ws-head p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+
+    /* Two-column tool layout */
+    .tool-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .tool-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 32px 20px;
+      border-radius: var(--radius-lg);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dropzone-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+
+    .dropzone strong {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .dropzone span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Compact File Pill */
+    .file-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .file-chip-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .file-chip-info b {
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-chip-info small {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Controls Grid */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .control-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .action-row .btn-primary {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* Preview Canvas Box */
+    .preview-stage {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-stage img {
+      max-width: 100%;
+      max-height: 380px;
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+      display: block;
+    }
+
+    .preview-empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 24px 12px;
+    }
+
+    .preview-empty svg {
+      margin-bottom: 10px;
+      opacity: 0.45;
+    }
+
+    .preview-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 12, 17, 0.78);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .stat-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .stat-tile small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-tile strong {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .stat-tile.good strong { color: var(--accent); }
+    .stat-tile.warn strong { color: var(--amber); }
+
+    /* Status & Progress */
+    .status-line {
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-height: 20px;
+      line-height: 1.5;
+    }
+    .status-line.ok { color: var(--accent); font-weight: 500; }
+    .status-line.err { color: var(--danger); font-weight: 500; }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.2s var(--ease);
+    }
+
+    .progress-bar.over > span {
+      background: var(--danger);
+    }
+
+    /* PDF Maker Thumbnail Grid */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .thumb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .thumb-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-page {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(8, 12, 17, 0.78);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .thumb-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 6px;
+      gap: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .thumb-actions button {
+      border: 0;
+      background: var(--surface-elevated);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      width: 26px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .thumb-actions button:hover:not(:disabled) {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .thumb-actions button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .thumb-actions button.del:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Password wrapper */
+    .pass-wrap {
+      position: relative;
+    }
+    .pass-wrap input {
+      padding-right: 44px;
+    }
+    .pass-toggle {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+    }
+    .pass-toggle:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    /* Hash Copy Card */
+    .hash-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      width: 100%;
+    }
+
+    .hash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .hash-head span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .hash-value {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .ahash-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 3px;
+      width: 136px;
+      height: 136px;
+      padding: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+
+    .ahash-cell {
+      border-radius: 2px;
+      background: var(--surface-elevated);
+    }
+
+    .ahash-cell.on {
+      background: var(--accent);
+    }
+
+    .fp-visual-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    /* Watermark iframe */
+    .wm-frame {
+      display: block;
+      width: 100%;
+      height: min(920px, calc(100vh - 150px));
+      min-height: 680px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 12px 14px max(28px, env(safe-area-inset-bottom, 0px));
+        gap: 14px;
+      }
+
+      /* Sticky horizontal snap-scroll tool switcher */
+      .sidebar {
+        position: sticky;
+        top: calc(var(--header-h) + 8px);
+        z-index: 25;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 6px;
+        gap: 6px;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+      }
+      .sidebar::-webkit-scrollbar { display: none; }
+      .sidebar-label { display: none; }
+      .rail-item {
+        width: auto;
+        flex: 0 0 auto;
+        min-height: 44px;
+        padding: 7px 12px 7px 8px;
+        scroll-snap-align: center;
+      }
+      .rail-meta small { display: none; }
+      .tool-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .sidebar {
+        top: calc(58px + env(safe-area-inset-top, 0px) + 6px);
+      }
+      .app-breadcrumb { display: none; }
+      .workspace {
+        padding: 18px 14px;
+        border-radius: var(--radius-lg);
+      }
+      .workspace.watermark-mode {
+        padding: 12px 10px;
+      }
+      .ws-head {
+        padding-bottom: 14px;
+        margin-bottom: 16px;
+        gap: 10px;
+      }
+      .ws-head h1 { font-size: 21px; }
+      .ws-head p { font-size: 13px; }
+
+      .dropzone {
+        padding: 22px 16px;
+      }
+      .dropzone strong { font-size: 13.5px; }
+
+      .control-grid { grid-template-columns: 1fr; gap: 12px; }
+      .control-card { padding: 13px; }
+
+      .preset-row { gap: 7px; }
+      .preset-btn {
+        height: 42px;
+        padding: 0 14px;
+        font-size: 12.5px;
+      }
+
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-row .btn,
+      .action-row .btn-primary {
+        width: 100%;
+      }
+
+      /* Bigger tap targets for PDF page reordering */
+      .thumb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .thumb-actions button {
+        width: 38px;
+        height: 36px;
+        font-size: 14px;
+      }
+
+      .preview-stage {
+        min-height: 220px;
+        padding: 12px;
+      }
+      .preview-stage img {
+        max-height: 300px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ahash-grid {
+        width: 120px;
+        height: 120px;
+      }
+
+      .wm-frame {
+        height: min(820px, calc(100dvh - 130px));
+        min-height: 520px;
+        border-radius: var(--radius-md);
+      }
+
+      .pass-toggle {
+        width: 40px;
+        height: 40px;
+      }
+      .pass-wrap input {
+        padding-right: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner" style="max-width: 1360px;">
+      <div style="display:flex; align-items:center;">
+        <a class="brand" href="index.html" aria-label="SCORPIO TOOLS home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M3 7l9 5 9-5"/></svg>
+          </span>
+          <span class="brand-text"><span>SCORPIO</span><small>TOOLS</small></span>
+        </a>
+        <div class="app-breadcrumb">
+          <span>Workspace</span>
+          <span>/</span>
+          <strong id="crumbTitle">AI Metadata Remover</strong>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a class="btn btn-sm" href="index.html">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar" aria-label="Workspace tools">
+      <div class="sidebar-label">Utilities</div>
+
+      <button class="rail-item" type="button" data-tool="metadata">
+        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span class="rail-meta"><b>Metadata Remover</b><small>Clean standard EXIF</small></span>
+      </button>
+
+      <button class="rail-item" type="button" data-tool="enhance">
+        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span class="rail-meta"><b>Photo Enhancer</b><small>Live clarity &amp; tone</small></span>
+      </button>
+
+      <button class="rail-item" type="button" data-tool="compress">
+        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
+        <span class="rail-meta"><b>Photo Reduction</b><small>Resize &amp; compress</small></span>
+      </button>
+
+      <button class="rail-item" type="button" data-tool="maker">
+        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <span class="rail-meta"><b>PDF Maker</b><small>Images to PDF</small></span>
+      </button>
+
+      <button class="rail-item" type="button" data-tool="unlock">
+        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></span>
+        <span class="rail-meta"><b>PDF Unlock</b><small>Authorized PDFs</small></span>
+      </button>
+
+      <button class="rail-item" type="button" data-tool="fingerprint">
+        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/></svg></span>
+        <span class="rail-meta"><b>Image Fingerprint</b><small>SHA-256 &amp; aHash</small></span>
+      </button>
+
+      <button class="rail-item" type="button" data-tool="watermark">
+        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+        <span class="rail-meta"><b>Watermark Studio</b><small>AI &amp; batch repair</small></span>
+      </button>
+    </nav>
+
+    <main class="workspace" id="workspace"></main>
+  </div>
+
+  <div class="toast-container" id="toasts" aria-live="polite"></div>
+
+  <script>
+    const ws = document.getElementById('workspace');
+    const crumbTitle = document.getElementById('crumbTitle');
+
+    const toolNames = {
+      metadata: 'AI Metadata Remover',
+      enhance: 'Photo Quality Enhancer',
+      compress: 'Photo Size Reduction',
+      maker: 'PDF Maker',
+      unlock: 'PDF Unlock',
+      fingerprint: 'Image Fingerprint Inspector',
+      watermark: 'AI Watermark Studio'
+    };
+
+    const uploadIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
+    const imageIcon = `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+    const infoIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+
+    function showToast(message, type = 'info') {
+      const box = document.getElementById('toasts');
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.innerHTML = '<span class="toast-dot"></span><span></span>';
+      el.lastChild.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'opacity 0.2s, transform 0.2s';
+        setTimeout(() => el.remove(), 220);
+      }, 3600);
+    }
+
+    function download(blob, name) {
+      const a = document.createElement('a');
+      const u = URL.createObjectURL(blob);
+      a.href = u;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 1500);
+    }
+
+    function loadImage(file) {
+      return new Promise((resolve, reject) => {
+        const u = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(u); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(u); reject(new Error('Could not decode image.')); };
+        img.src = u;
+      });
+    }
+
+    function canvasBlob(c, t, q) {
+      return new Promise(r => c.toBlob(r, t, q));
+    }
+
+    function fileSize(n) {
+      return n < 1024 ? n + ' B' : n < 1024 * 1024 ? (n / 1024).toFixed(1) + ' KB' : (n / 1024 / 1024).toFixed(2) + ' MB';
+    }
+
+    function bindDropzone(zoneEl, inputEl, onFiles) {
+      ['dragenter', 'dragover'].forEach(ev => zoneEl.addEventListener(ev, e => {
+        e.preventDefault();
+        zoneEl.classList.add('dragover');
+      }));
+      ['dragleave', 'drop'].forEach(ev => zoneEl.addEventListener(ev, e => {
+        e.preventDefault();
+        zoneEl.classList.remove('dragover');
+      }));
+      zoneEl.addEventListener('drop', e => {
+        if (e.dataTransfer?.files?.length) onFiles([...e.dataTransfer.files]);
+      });
+      inputEl.addEventListener('change', () => {
+        if (inputEl.files?.length) onFiles([...inputEl.files]);
+      });
+    }
+
+    async function computeHashes(file) {
+      const buf = await file.arrayBuffer();
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      const sha = [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2, '0')).join('');
+      const im = await loadImage(file);
+      const c = document.createElement('canvas');
+      c.width = 8;
+      c.height = 8;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(im, 0, 0, 8, 8);
+      const d = ctx.getImageData(0, 0, 8, 8).data;
+      const gray = [];
+      for (let i = 0; i < 64; i++) {
+        gray.push((d[i * 4] * 299 + d[i * 4 + 1] * 587 + d[i * 4 + 2] * 114) / 1000);
+      }
+      const avg = gray.reduce((a, b) => a + b, 0) / 64;
+      let bits = '';
+      gray.forEach(v => bits += v >= avg ? '1' : '0');
+      let ah = '';
+      for (let i = 0; i < 64; i += 4) ah += parseInt(bits.slice(i, i + 4), 2).toString(16);
+      return { sha, ah, bits, width: im.naturalWidth, height: im.naturalHeight };
+    }
+
+    function hamming(a, b) {
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
+      return diff;
+    }
+
+    const templates = {
+      metadata: `
+        <div class="ws-head">
+          <div>
+            <h1>AI Metadata Remover</h1>
+            <p>Inspect basic image details and re-encode a clean copy locally to strip ordinary EXIF, GPS, and camera metadata fields.</p>
+          </div>
+          <span class="badge badge-accent">On-device</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-panel">
+            <label class="dropzone" id="metaDrop">
+              <input id="metaFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp">
+              <div class="dropzone-icon">${uploadIcon}</div>
+              <strong>Drop an image here or click to browse</strong>
+              <span>JPG, PNG, WebP, or BMP</span>
+            </label>
+            <div class="control-card">
+              <label class="field-label" for="metaFormat">Output format</label>
+              <select class="select" id="metaFormat">
+                <option value="auto">Keep compatible format</option>
+                <option value="image/jpeg">JPG (smaller file)</option>
+                <option value="image/png">PNG (lossless)</option>
+                <option value="image/webp">WebP (modern)</option>
+              </select>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary btn-lg" id="metaRun" disabled>Clean metadata &amp; download</button>
+            </div>
+            <div class="status-line" id="metaStatus" aria-live="polite"></div>
+            <div class="callout">${infoIcon}<span>Re-encoding removes many ordinary metadata fields (like EXIF/GPS), but does not remove invisible watermarks, AI provenance credentials (C2PA/SynthID), or platform-side records.</span></div>
+          </div>
+          <div class="tool-panel">
+            <div class="preview-stage" id="metaStage">
+              <div class="preview-empty">${imageIcon}<br>Select an image to inspect properties</div>
+              <img id="metaPreview" alt="Metadata preview" hidden>
+            </div>
+            <div class="stats-grid" id="metaStats" hidden></div>
+          </div>
+        </div>
+      `,
+
+      enhance: `
+        <div class="ws-head">
+          <div>
+            <h1>Photo Quality Enhancer</h1>
+            <p>Adjust brightness, contrast, saturation, and sharpness with instant live preview. Hold Compare to inspect the original.</p>
+          </div>
+          <span class="badge badge-accent">Live Preview</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-panel">
+            <label class="dropzone" id="enhDrop">
+              <input id="enhFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp">
+              <div class="dropzone-icon">${uploadIcon}</div>
+              <strong>Drop a photo here or click to browse</strong>
+              <span>JPG, PNG, WebP, or BMP · Up to 24 MP</span>
+            </label>
+            <div class="control-card">
+              <div class="field-label"><span>Quick presets</span></div>
+              <div class="preset-row">
+                <button class="preset-btn active" type="button" data-preset="reset">Original</button>
+                <button class="preset-btn" type="button" data-preset="pop">Auto Pop</button>
+                <button class="preset-btn" type="button" data-preset="crisp">Crisp Detail</button>
+                <button class="preset-btn" type="button" data-preset="bright">Brighten</button>
+                <button class="preset-btn" type="button" data-preset="bw">Mono B&amp;W</button>
+              </div>
+            </div>
+            <div class="control-grid">
+              <div class="control-card">
+                <label class="field-label" for="bright"><span>Brightness</span><output id="brightLabel">100%</output></label>
+                <input id="bright" type="range" min="70" max="140" value="100">
+              </div>
+              <div class="control-card">
+                <label class="field-label" for="contrast"><span>Contrast</span><output id="contrastLabel">100%</output></label>
+                <input id="contrast" type="range" min="70" max="145" value="100">
+              </div>
+              <div class="control-card">
+                <label class="field-label" for="sat"><span>Saturation</span><output id="satLabel">100%</output></label>
+                <input id="sat" type="range" min="0" max="160" value="100">
+              </div>
+              <div class="control-card">
+                <label class="field-label" for="sharp"><span>Sharpness (on export)</span><output id="sharpLabel">0</output></label>
+                <input id="sharp" type="range" min="0" max="3" value="0" step="1">
+              </div>
+            </div>
+            <div class="control-grid">
+              <div class="control-card">
+                <label class="field-label" for="enhFormat">Output format</label>
+                <select class="select" id="enhFormat">
+                  <option value="image/jpeg">JPG</option>
+                  <option value="image/webp">WebP</option>
+                  <option value="image/png">PNG</option>
+                </select>
+              </div>
+              <div class="control-card">
+                <label class="field-label" for="enhQuality"><span>Export quality</span><output id="enhQualityLabel">92%</output></label>
+                <input id="enhQuality" type="range" min="60" max="100" value="92">
+              </div>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary btn-lg" id="enhRun" disabled>Enhance &amp; download</button>
+              <button class="btn btn-lg" type="button" id="enhReset">Reset</button>
+            </div>
+            <div class="status-line" id="enhStatus" aria-live="polite"></div>
+          </div>
+          <div class="tool-panel">
+            <div class="preview-stage" id="enhStage">
+              <div class="preview-empty">${imageIcon}<br>Upload a photo to see live edits</div>
+              <span class="preview-badge" id="enhBadge" hidden>Enhanced</span>
+              <img id="enhPreview" alt="Enhanced preview" hidden>
+            </div>
+            <div class="action-row" style="justify-content: space-between;">
+              <button class="btn btn-sm" type="button" id="enhCompare" disabled>Hold to compare original</button>
+              <span class="field-value" id="enhDims"></span>
+            </div>
+            <div class="callout callout-info">${infoIcon}<span>Enhancement adjusts visual appearance only and does not alter AI provenance credentials or watermarks.</span></div>
+          </div>
+        </div>
+      `,
+
+      compress: `
+        <div class="ws-head">
+          <div>
+            <h1>Photo Size Reduction</h1>
+            <p>Resize and recompress images locally with resolution presets and instant before/after file size metrics.</p>
+          </div>
+          <span class="badge badge-accent">On-device</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-panel">
+            <label class="dropzone" id="compDrop">
+              <input id="compFile" type="file" accept="image/*">
+              <div class="dropzone-icon">${uploadIcon}</div>
+              <strong>Drop a photo here or click to browse</strong>
+              <span>JPG, WebP, PNG, or BMP</span>
+            </label>
+            <div class="control-card">
+              <div class="field-label"><span>Quick width presets</span></div>
+              <div class="preset-row">
+                <button class="preset-btn" type="button" data-width="800">Compact (800px)</button>
+                <button class="preset-btn active" type="button" data-width="1200">Web (1200px)</button>
+                <button class="preset-btn" type="button" data-width="1920">HD (1920px)</button>
+                <button class="preset-btn" type="button" data-width="10000">Original</button>
+              </div>
+            </div>
+            <div class="control-grid">
+              <div class="control-card">
+                <label class="field-label" for="compFormat">Output format</label>
+                <select class="select" id="compFormat">
+                  <option value="image/webp">WebP (smallest)</option>
+                  <option value="image/jpeg">JPG (compatible)</option>
+                  <option value="image/png">PNG (lossless)</option>
+                </select>
+              </div>
+              <div class="control-card">
+                <label class="field-label" for="maxWidth">Max width (px)</label>
+                <input class="input" id="maxWidth" type="number" min="100" max="10000" value="1200">
+              </div>
+            </div>
+            <div class="control-card">
+              <label class="field-label" for="quality"><span>Compression quality</span><output id="qualityLabel">78%</output></label>
+              <input id="quality" type="range" min="20" max="95" value="78">
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary btn-lg" id="compressRun" disabled>Compress &amp; download</button>
+            </div>
+            <div class="status-line" id="compStatus" aria-live="polite"></div>
+          </div>
+          <div class="tool-panel">
+            <div class="preview-stage" id="compStage">
+              <div class="preview-empty">${imageIcon}<br>Preview appears here</div>
+              <img id="compPreview" alt="Compression preview" hidden>
+            </div>
+            <div class="stats-grid" id="compStats" hidden></div>
+          </div>
+        </div>
+      `,
+
+      maker: `
+        <div class="ws-head">
+          <div>
+            <h1>PDF Maker</h1>
+            <p>Combine multiple images into a single ordered PDF document. Reorder pages visually before exporting. Requires internet to load jsPDF.</p>
+          </div>
+          <span class="badge">jsPDF CDN</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-panel">
+            <label class="dropzone" id="pdfDrop">
+              <input id="pdfFiles" type="file" accept="image/*" multiple>
+              <div class="dropzone-icon">${uploadIcon}</div>
+              <strong>Drop images here or click to add pages</strong>
+              <span>Select multiple JPG, PNG, or WebP files</span>
+            </label>
+            <div class="control-grid">
+              <div class="control-card">
+                <label class="field-label" for="pageSize">Page size</label>
+                <select class="select" id="pageSize">
+                  <option value="a4">A4 (210 × 297 mm)</option>
+                  <option value="letter">US Letter (8.5 × 11 in)</option>
+                </select>
+              </div>
+              <div class="control-card">
+                <label class="field-label" for="orientation">Orientation</label>
+                <select class="select" id="orientation">
+                  <option value="portrait">Portrait</option>
+                  <option value="landscape">Landscape</option>
+                </select>
+              </div>
+            </div>
+            <div class="control-card">
+              <label class="field-label" for="pdfMargin">Page margin</label>
+              <select class="select" id="pdfMargin">
+                <option value="0">None (edge to edge)</option>
+                <option value="8" selected>Small (8 mm)</option>
+                <option value="16">Comfortable (16 mm)</option>
+              </select>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary btn-lg" id="makePdf" disabled>Create PDF</button>
+              <button class="btn btn-lg" type="button" id="pdfClear" disabled>Clear all</button>
+            </div>
+            <div class="progress-bar" id="pdfProgWrap" hidden><span id="pdfProgBar"></span></div>
+            <div class="status-line" id="pdfStatus" aria-live="polite"></div>
+          </div>
+          <div class="tool-panel">
+            <div class="field-label"><span>Pages queue</span><output id="pdfCount">0 pages</output></div>
+            <div class="preview-stage" id="pdfQueueStage" style="align-items:stretch; justify-content:flex-start;">
+              <div class="preview-empty" id="pdfEmpty">${imageIcon}<br>Added images will appear here for reordering</div>
+              <div class="thumb-grid" id="pdfThumbs"></div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      unlock: `
+        <div class="ws-head">
+          <div>
+            <h1>PDF Unlock</h1>
+            <p>Remove open-password protection from a PDF you own or are authorized to modify. Decryption runs locally via qpdf WebAssembly.</p>
+          </div>
+          <span class="badge badge-accent">WASM Local</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-panel">
+            <label class="dropzone" id="unlockDrop">
+              <input type="file" id="unlockFile" accept="application/pdf,.pdf">
+              <div class="dropzone-icon">${uploadIcon}</div>
+              <strong>Drop a protected PDF here or click to browse</strong>
+              <span>Maximum file size: 25 MB</span>
+            </label>
+            <div id="unlockChip" class="file-chip" hidden>
+              <div class="file-chip-info">
+                <b id="unlockFileName"></b>
+                <small id="unlockFileMeta"></small>
+              </div>
+              <button class="btn btn-sm btn-ghost" type="button" id="unlockClear">Clear</button>
+            </div>
+            <div id="unlockSizeWrap" hidden>
+              <div class="field-label"><span>Mobile memory budget</span><output id="unlockSizePct">0%</output></div>
+              <div class="progress-bar" id="unlockSizeBar"><span></span></div>
+            </div>
+            <div class="control-card">
+              <label class="field-label" for="unlockPass">Known PDF password</label>
+              <div class="pass-wrap">
+                <input class="input" type="password" id="unlockPass" autocomplete="off" placeholder="Enter the document password">
+                <button class="pass-toggle" type="button" id="togglePass" aria-label="Show password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary btn-lg" id="unlockRun">Unlock PDF &amp; download</button>
+            </div>
+            <div class="status-line" id="unlockStatus" aria-live="polite"></div>
+          </div>
+          <div class="tool-panel">
+            <div class="callout">${infoIcon}<div><strong>Authorized use only</strong><br>This tool cannot crack or recover an unknown password. Rewriting a PDF may invalidate existing digital signatures. Large PDFs require significant device memory.</div></div>
+            <div class="callout callout-info">${infoIcon}<div><strong>Privacy note</strong><br>Your PDF and password stay inside this browser tab. An internet connection is needed once to fetch the qpdf WebAssembly module from jsDelivr/esm.sh.</div></div>
+          </div>
+        </div>
+      `,
+
+      fingerprint: `
+        <div class="ws-head">
+          <div>
+            <h1>Image Fingerprint Inspector</h1>
+            <p>Generate exact SHA-256 and 8×8 perceptual hashes (aHash) with one-click copy, visual grid rendering, and optional image comparison.</p>
+          </div>
+          <span class="badge badge-accent">Web Crypto</span>
+        </div>
+        <div class="tool-layout">
+          <div class="tool-panel">
+            <label class="dropzone" id="fpDrop">
+              <input id="fpFile" type="file" accept="image/*">
+              <div class="dropzone-icon">${uploadIcon}</div>
+              <strong>Drop primary image here or click to browse</strong>
+              <span>SHA-256 + 8×8 aHash computed locally</span>
+            </label>
+            <div class="control-card">
+              <div class="field-label"><span>Compare with a second image (optional)</span></div>
+              <input class="input" id="fpFile2" type="file" accept="image/*" style="height:auto; padding:9px;">
+              <div id="fpCompareOut" class="status-line"></div>
+            </div>
+            <div class="callout callout-info">${infoIcon}<span>SHA-256 identifies the exact file bytes. The perceptual hash (aHash) is a lightweight visual similarity check and not proof of ownership or authenticity.</span></div>
+          </div>
+          <div class="tool-panel">
+            <div id="fpEmpty" class="preview-stage">
+              <div class="preview-empty">${imageIcon}<br>Select an image to inspect its fingerprint</div>
+            </div>
+            <div id="fpOutput" hidden style="display:flex; flex-direction:column; gap:14px;">
+              <div class="fp-visual-row">
+                <div class="ahash-grid" id="ahashGrid" aria-label="8 by 8 perceptual hash visualization"></div>
+                <div style="flex:1; min-width:160px;">
+                  <img id="fpPreview" alt="Fingerprint preview" style="max-height:136px; border-radius:10px; border:1px solid var(--border); display:block;">
+                </div>
+              </div>
+              <div class="hash-card">
+                <div class="hash-head">
+                  <span>SHA-256 File Hash</span>
+                  <button class="btn btn-sm btn-ghost" type="button" id="copySha">Copy</button>
+                </div>
+                <div class="hash-value" id="shaVal">—</div>
+              </div>
+              <div class="hash-card">
+                <div class="hash-head">
+                  <span>Perceptual Hash (aHash · 64-bit)</span>
+                  <button class="btn btn-sm btn-ghost" type="button" id="copyAh">Copy</button>
+                </div>
+                <div class="hash-value" id="ahVal">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `,
+
+      watermark: `
+        <div class="ws-head" style="padding-bottom:16px; margin-bottom:16px;">
+          <div>
+            <h1>AI Watermark Studio</h1>
+            <p>Mask visible marks on authorized images using brush, box, auto-detect, or batch subtraction with PatchMatch and optional LaMa AI inpainting.</p>
+          </div>
+          <span class="badge badge-amber">AI / WebGPU</span>
+        </div>
+        <div class="callout" style="margin-bottom:16px;">${infoIcon}<span>For images you own or are licensed to edit only. Processing runs locally; the optional LaMa AI model (~208 MB) downloads once and caches in your browser. Does not remove hidden provenance signals like C2PA or SynthID.</span></div>
+        <iframe id="wmFrame" class="wm-frame" title="SCORPIO AI Watermark Studio" src="watermark/index.html?v=20261224-redesign" loading="lazy"></iframe>
+      `
+    };
+
+    function syncIframeTheme() {
+      const frame = document.getElementById('wmFrame');
+      if (!frame || !frame.contentWindow) return;
+      const theme = document.documentElement.classList.contains('light-theme') ? 'light' : 'dark';
+      try {
+        frame.contentWindow.postMessage({ type: 'scorpio-theme', theme }, '*');
+      } catch (e) {}
+    }
+
+    function render(name) {
+      if (!templates[name]) name = 'metadata';
+      document.querySelectorAll('.rail-item').forEach(btn => {
+        const isActive = btn.dataset.tool === name;
+        btn.classList.toggle('active', isActive);
+        if (isActive && window.innerWidth <= 980) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+      crumbTitle.textContent = toolNames[name] || name;
+      ws.classList.toggle('watermark-mode', name === 'watermark');
+      ws.innerHTML = templates[name];
+      try {
+        wire(name);
+      } catch (err) {
+        console.error('SCORPIO tool error:', name, err);
+        showToast('Could not start tool controls: ' + (err?.message || 'Unknown error'), 'error');
+      }
+      history.replaceState(null, '', '#' + name);
+    }
+
+    document.querySelectorAll('.rail-item').forEach(btn => {
+      btn.addEventListener('click', () => render(btn.dataset.tool));
+    });
+
+    function wire(n) {
+      // ---------- METADATA ----------
+      if (n === 'metadata') {
+        const drop = document.getElementById('metaDrop');
+        const input = document.getElementById('metaFile');
+        const preview = document.getElementById('metaPreview');
+        const stage = document.getElementById('metaStage');
+        const stats = document.getElementById('metaStats');
+        const btn = document.getElementById('metaRun');
+        const status = document.getElementById('metaStatus');
+        const fmt = document.getElementById('metaFormat');
+        let currentFile = null, currentImg = null;
+
+        async function handleFile(files) {
+          const file = files[0];
+          if (!file) return;
+          if (!['image/jpeg', 'image/png', 'image/webp', 'image/bmp'].includes(file.type)) {
+            showToast('Please choose a JPG, PNG, WebP, or BMP image.', 'error');
+            return;
+          }
+          try {
+            currentImg = await loadImage(file);
+            currentFile = file;
+            preview.src = URL.createObjectURL(file);
+            preview.hidden = false;
+            stage.querySelector('.preview-empty').hidden = true;
+            const mp = ((currentImg.naturalWidth * currentImg.naturalHeight) / 1e6).toFixed(1);
+            stats.hidden = false;
+            stats.innerHTML = `
+              <div class="stat-tile"><small>Size</small><strong>${fileSize(file.size)}</strong></div>
+              <div class="stat-tile"><small>Dimensions</small><strong>${currentImg.naturalWidth} × ${currentImg.naturalHeight}</strong></div>
+              <div class="stat-tile"><small>Megapixels</small><strong>${mp} MP</strong></div>
+              <div class="stat-tile good"><small>Format</small><strong>${(file.type.split('/')[1] || '').toUpperCase()}</strong></div>
+            `;
+            btn.disabled = false;
+            status.textContent = 'Ready to re-encode ' + file.name;
+            status.className = 'status-line';
+          } catch (e) {
+            status.textContent = e.message;
+            status.className = 'status-line err';
+          }
+        }
+        bindDropzone(drop, input, handleFile);
+
+        btn.addEventListener('click', async () => {
+          if (!currentFile || !currentImg) return;
+          btn.disabled = true;
+          try {
+            const c = document.createElement('canvas');
+            c.width = currentImg.naturalWidth;
+            c.height = currentImg.naturalHeight;
+            c.getContext('2d').drawImage(currentImg, 0, 0);
+            const chosen = fmt.value;
+            const t = chosen === 'auto' ? (currentFile.type === 'image/png' ? 'image/png' : 'image/jpeg') : chosen;
+            const b = await canvasBlob(c, t, 0.94);
+            if (!b) throw new Error('Could not re-encode this image.');
+            const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[t] || 'jpg';
+            download(b, 'scorpio-clean-image.' + ext);
+            status.textContent = `Cleaned & downloaded: ${fileSize(currentFile.size)} → ${fileSize(b.size)} (${ext.toUpperCase()})`;
+            status.className = 'status-line ok';
+            showToast('Clean image downloaded.', 'success');
+          } catch (e) {
+            status.textContent = e.message;
+            status.className = 'status-line err';
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      }
+
+      // ---------- ENHANCE ----------
+      if (n === 'enhance') {
+        const drop = document.getElementById('enhDrop');
+        const input = document.getElementById('enhFile');
+        const preview = document.getElementById('enhPreview');
+        const stage = document.getElementById('enhStage');
+        const badge = document.getElementById('enhBadge');
+        const dims = document.getElementById('enhDims');
+        const compareBtn = document.getElementById('enhCompare');
+        const runBtn = document.getElementById('enhRun');
+        const status = document.getElementById('enhStatus');
+        let source = null;
+
+        const sliders = {
+          bright: { el: document.getElementById('bright'), out: document.getElementById('brightLabel'), unit: '%' },
+          contrast: { el: document.getElementById('contrast'), out: document.getElementById('contrastLabel'), unit: '%' },
+          sat: { el: document.getElementById('sat'), out: document.getElementById('satLabel'), unit: '%' },
+          sharp: { el: document.getElementById('sharp'), out: document.getElementById('sharpLabel'), unit: '' },
+          quality: { el: document.getElementById('enhQuality'), out: document.getElementById('enhQualityLabel'), unit: '%' }
+        };
+
+        const presets = {
+          reset: { bright: 100, contrast: 100, sat: 100, sharp: 0 },
+          pop: { bright: 104, contrast: 112, sat: 118, sharp: 1 },
+          crisp: { bright: 102, contrast: 118, sat: 105, sharp: 2 },
+          bright: { bright: 118, contrast: 106, sat: 104, sharp: 0 },
+          bw: { bright: 105, contrast: 120, sat: 0, sharp: 1 }
+        };
+
+        function applyLiveFilter(originalOnly = false) {
+          if (!source) return;
+          if (originalOnly) {
+            preview.style.filter = 'none';
+            badge.textContent = 'Original';
+          } else {
+            preview.style.filter = `brightness(${sliders.bright.el.value}%) contrast(${sliders.contrast.el.value}%) saturate(${sliders.sat.el.value}%)`;
+            badge.textContent = 'Enhanced';
+          }
+        }
+
+        function syncLabels() {
+          Object.values(sliders).forEach(s => {
+            s.out.textContent = s.el.value + s.unit;
+          });
+          applyLiveFilter(false);
+        }
+
+        Object.values(sliders).forEach(s => s.el.addEventListener('input', () => {
+          document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+          syncLabels();
+        }));
+
+        document.querySelectorAll('[data-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const p = presets[btn.dataset.preset];
+            Object.entries(p).forEach(([k, v]) => { sliders[k].el.value = v; });
+            syncLabels();
+          });
+        });
+
+        document.getElementById('enhReset').addEventListener('click', () => {
+          document.querySelector('[data-preset="reset"]').click();
+          sliders.quality.el.value = 92;
+          syncLabels();
+          status.textContent = 'Adjustments reset.';
+          status.className = 'status-line';
+        });
+
+        ['pointerdown', 'touchstart'].forEach(ev => compareBtn.addEventListener(ev, () => applyLiveFilter(true)));
+        ['pointerup', 'pointerleave', 'touchend', 'touchcancel'].forEach(ev => compareBtn.addEventListener(ev, () => applyLiveFilter(false)));
+
+        bindDropzone(drop, input, async files => {
+          const file = files[0];
+          if (!file) return;
+          try {
+            source = await loadImage(file);
+            preview.src = URL.createObjectURL(file);
+            preview.hidden = false;
+            badge.hidden = false;
+            stage.querySelector('.preview-empty').hidden = true;
+            dims.textContent = `${source.naturalWidth} × ${source.naturalHeight} px · ${fileSize(file.size)}`;
+            runBtn.disabled = false;
+            compareBtn.disabled = false;
+            applyLiveFilter(false);
+            status.textContent = 'Loaded ' + file.name;
+            status.className = 'status-line';
+          } catch (e) {
+            status.textContent = e.message;
+            status.className = 'status-line err';
+          }
+        });
+
+        runBtn.addEventListener('click', async () => {
+          if (!source) return;
+          const w = source.naturalWidth, h = source.naturalHeight;
+          if (w * h > 24000000) {
+            status.textContent = 'Image is over 24 MP — too large for safe mobile processing.';
+            status.className = 'status-line err';
+            return;
+          }
+          runBtn.disabled = true;
+          status.textContent = 'Rendering enhanced image…';
+          status.className = 'status-line';
+          try {
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.filter = `brightness(${sliders.bright.el.value}%) contrast(${sliders.contrast.el.value}%) saturate(${sliders.sat.el.value}%)`;
+            ctx.drawImage(source, 0, 0);
+            ctx.filter = 'none';
+            const radius = Number(sliders.sharp.el.value);
+            if (radius) {
+              const src = ctx.getImageData(0, 0, w, h);
+              const out = ctx.createImageData(w, h);
+              const a = src.data, b = out.data, amount = radius * 0.28;
+              for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                  const i = (y * w + x) * 4;
+                  for (let k = 0; k < 3; k++) {
+                    const center = a[i + k];
+                    const left = a[(y * w + Math.max(0, x - 1)) * 4 + k];
+                    const right = a[(y * w + Math.min(w - 1, x + 1)) * 4 + k];
+                    const up = a[(Math.max(0, y - 1) * w + x) * 4 + k];
+                    const down = a[(Math.min(h - 1, y + 1) * w + x) * 4 + k];
+                    b[i + k] = Math.max(0, Math.min(255, center + amount * (4 * center - left - right - up - down)));
+                  }
+                  b[i + 3] = a[i + 3];
+                }
+              }
+              ctx.putImageData(out, 0, 0);
+            }
+            const type = document.getElementById('enhFormat').value;
+            const q = Number(sliders.quality.el.value) / 100;
+            const blob = await canvasBlob(c, type, q);
+            if (!blob) throw new Error('Could not export the enhanced image.');
+            const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[type];
+            download(blob, 'scorpio-enhanced-photo.' + ext);
+            status.textContent = `Exported ${w} × ${h} px · ${fileSize(blob.size)}`;
+            status.className = 'status-line ok';
+            showToast('Enhanced photo downloaded.', 'success');
+          } catch (e) {
+            status.textContent = e.message;
+            status.className = 'status-line err';
+          } finally {
+            runBtn.disabled = false;
+          }
+        });
+      }
+
+      // ---------- COMPRESS ----------
+      if (n === 'compress') {
+        const drop = document.getElementById('compDrop');
+        const input = document.getElementById('compFile');
+        const preview = document.getElementById('compPreview');
+        const stage = document.getElementById('compStage');
+        const stats = document.getElementById('compStats');
+        const q = document.getElementById('quality');
+        const mwInput = document.getElementById('maxWidth');
+        const btn = document.getElementById('compressRun');
+        const status = document.getElementById('compStatus');
+        let currentFile = null, currentImg = null;
+
+        q.addEventListener('input', () => {
+          document.getElementById('qualityLabel').textContent = q.value + '%';
+        });
+
+        document.querySelectorAll('[data-width]').forEach(p => {
+          p.addEventListener('click', () => {
+            document.querySelectorAll('[data-width]').forEach(b => b.classList.remove('active'));
+            p.classList.add('active');
+            mwInput.value = p.dataset.width;
+          });
+        });
+
+        bindDropzone(drop, input, async files => {
+          const file = files[0];
+          if (!file) return;
+          try {
+            currentImg = await loadImage(file);
+            currentFile = file;
+            preview.src = URL.createObjectURL(file);
+            preview.hidden = false;
+            stage.querySelector('.preview-empty').hidden = true;
+            stats.hidden = false;
+            stats.innerHTML = `
+              <div class="stat-tile"><small>Original</small><strong>${fileSize(file.size)}</strong></div>
+              <div class="stat-tile"><small>Dimensions</small><strong>${currentImg.naturalWidth} × ${currentImg.naturalHeight}</strong></div>
+            `;
+            btn.disabled = false;
+            status.textContent = 'Ready to compress ' + file.name;
+            status.className = 'status-line';
+          } catch (e) {
+            status.textContent = e.message;
+            status.className = 'status-line err';
+          }
+        });
+
+        btn.addEventListener('click', async () => {
+          if (!currentFile || !currentImg) return;
+          btn.disabled = true;
+          try {
+            const mw = Math.max(100, Math.min(10000, Number(mwInput.value) || 1200));
+            const sc = Math.min(1, mw / currentImg.naturalWidth);
+            const c = document.createElement('canvas');
+            c.width = Math.round(currentImg.naturalWidth * sc);
+            c.height = Math.round(currentImg.naturalHeight * sc);
+            c.getContext('2d').drawImage(currentImg, 0, 0, c.width, c.height);
+            const t = document.getElementById('compFormat').value;
+            const b = await canvasBlob(c, t, Number(q.value) / 100);
+            if (!b) throw new Error('Could not encode image.');
+            const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[t];
+            download(b, 'scorpio-compressed.' + ext);
+            const pct = Math.round((1 - b.size / currentFile.size) * 100);
+            const savedLabel = pct >= 0 ? `−${pct}% saved` : `+${Math.abs(pct)}% larger`;
+            stats.innerHTML = `
+              <div class="stat-tile"><small>Original</small><strong>${fileSize(currentFile.size)}</strong></div>
+              <div class="stat-tile ${pct >= 0 ? 'good' : 'warn'}"><small>New Size</small><strong>${fileSize(b.size)}</strong></div>
+              <div class="stat-tile ${pct >= 0 ? 'good' : 'warn'}"><small>Change</small><strong>${savedLabel}</strong></div>
+              <div class="stat-tile"><small>Output</small><strong>${c.width} × ${c.height}</strong></div>
+            `;
+            status.textContent = `Done: ${fileSize(currentFile.size)} → ${fileSize(b.size)} (${savedLabel})`;
+            status.className = 'status-line ok';
+            showToast('Compressed image downloaded.', 'success');
+          } catch (e) {
+            status.textContent = e.message;
+            status.className = 'status-line err';
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      }
+
+      // ---------- PDF MAKER ----------
+      if (n === 'maker') {
+        const drop = document.getElementById('pdfDrop');
+        const input = document.getElementById('pdfFiles');
+        const thumbs = document.getElementById('pdfThumbs');
+        const empty = document.getElementById('pdfEmpty');
+        const count = document.getElementById('pdfCount');
+        const makeBtn = document.getElementById('makePdf');
+        const clearBtn = document.getElementById('pdfClear');
+        const progWrap = document.getElementById('pdfProgWrap');
+        const progBar = document.getElementById('pdfProgBar');
+        const status = document.getElementById('pdfStatus');
+        let items = [];
+
+        function renderQueue() {
+          thumbs.innerHTML = '';
+          empty.hidden = items.length > 0;
+          count.textContent = items.length + (items.length === 1 ? ' page' : ' pages');
+          makeBtn.disabled = items.length === 0;
+          clearBtn.disabled = items.length === 0;
+
+          items.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'thumb-card';
+            card.innerHTML = `
+              <div class="thumb-img-wrap">
+                <img src="${item.url}" alt="Page ${idx + 1}">
+                <span class="thumb-page">#${idx + 1}</span>
+              </div>
+              <div class="thumb-actions">
+                <button type="button" data-move="-1" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move earlier">←</button>
+                <button type="button" data-move="1" data-idx="${idx}" ${idx === items.length - 1 ? 'disabled' : ''} title="Move later">→</button>
+                <button type="button" class="del" data-del="${idx}" title="Remove">×</button>
+              </div>
+            `;
+            thumbs.appendChild(card);
+          });
+
+          thumbs.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => {
+            const i = Number(b.dataset.idx);
+            const d = Number(b.dataset.move);
+            const j = i + d;
+            if (j < 0 || j >= items.length) return;
+            [items[i], items[j]] = [items[j], items[i]];
+            renderQueue();
+          }));
+          thumbs.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+            const i = Number(b.dataset.del);
+            URL.revokeObjectURL(items[i].url);
+            items.splice(i, 1);
+            renderQueue();
+          }));
+        }
+
+        bindDropzone(drop, input, files => {
+          const valid = files.filter(f => f.type.startsWith('image/'));
+          if (!valid.length) return;
+          valid.forEach(file => items.push({ file, url: URL.createObjectURL(file) }));
+          input.value = '';
+          renderQueue();
+        });
+
+        clearBtn.addEventListener('click', () => {
+          items.forEach(it => URL.revokeObjectURL(it.url));
+          items = [];
+          renderQueue();
+          status.textContent = '';
+        });
+
+        makeBtn.addEventListener('click', async () => {
+          if (!items.length) return;
+          makeBtn.disabled = true;
+          progWrap.hidden = false;
+          progBar.style.width = '5%';
+          try {
+            status.textContent = 'Loading PDF library…';
+            status.className = 'status-line';
+            if (!window.jspdf) {
+              await new Promise((ok, no) => {
+                const x = document.createElement('script');
+                x.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                x.onload = ok;
+                x.onerror = () => no(new Error('PDF library unavailable. Check internet connection.'));
+                document.head.appendChild(x);
+              });
+            }
+            const { jsPDF } = window.jspdf;
+            const o = document.getElementById('orientation').value;
+            const z = document.getElementById('pageSize').value;
+            const margin = Number(document.getElementById('pdfMargin').value) || 0;
+            const d = new jsPDF({ orientation: o, unit: 'mm', format: z });
+
+            for (let i = 0; i < items.length; i++) {
+              status.textContent = `Adding page ${i + 1} of ${items.length}…`;
+              progBar.style.width = Math.round(((i + 0.5) / items.length) * 100) + '%';
+              if (i) d.addPage(z, o);
+              const im = await loadImage(items[i].file);
+              const c = document.createElement('canvas');
+              c.width = im.naturalWidth;
+              c.height = im.naturalHeight;
+              c.getContext('2d').drawImage(im, 0, 0);
+              const pw = d.internal.pageSize.getWidth() - margin * 2;
+              const ph = d.internal.pageSize.getHeight() - margin * 2;
+              const r = Math.min(pw / im.naturalWidth, ph / im.naturalHeight);
+              const w = im.naturalWidth * r;
+              const h = im.naturalHeight * r;
+              d.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', margin + (pw - w) / 2, margin + (ph - h) / 2, w, h);
+            }
+            progBar.style.width = '100%';
+            d.save('scorpio-document.pdf');
+            status.textContent = `PDF created with ${items.length} page(s).`;
+            status.className = 'status-line ok';
+            showToast('PDF downloaded successfully.', 'success');
+          } catch (e) {
+            status.textContent = e.message;
+            status.className = 'status-line err';
+          } finally {
+            makeBtn.disabled = false;
+          }
+        });
+      }
+
+      // ---------- PDF UNLOCK ----------
+      if (n === 'unlock') {
+        const drop = document.getElementById('unlockDrop');
+        const input = document.getElementById('unlockFile');
+        const chip = document.getElementById('unlockChip');
+        const fn = document.getElementById('unlockFileName');
+        const fm = document.getElementById('unlockFileMeta');
+        const sizeWrap = document.getElementById('unlockSizeWrap');
+        const sizePct = document.getElementById('unlockSizePct');
+        const sizeBar = document.getElementById('unlockSizeBar');
+        const pass = document.getElementById('unlockPass');
+        const btn = document.getElementById('unlockRun');
+        const status = document.getElementById('unlockStatus');
+        let currentFile = null;
+        const LIMIT = 25 * 1024 * 1024;
+
+        document.getElementById('togglePass').addEventListener('click', () => {
+          const isPw = pass.type === 'password';
+          pass.type = isPw ? 'text' : 'password';
+        });
+
+        document.getElementById('unlockClear').addEventListener('click', () => {
+          currentFile = null;
+          input.value = '';
+          chip.hidden = true;
+          sizeWrap.hidden = true;
+          status.textContent = '';
+        });
+
+        bindDropzone(drop, input, files => {
+          const file = files[0];
+          if (!file) return;
+          currentFile = file;
+          chip.hidden = false;
+          fn.textContent = file.name;
+          const pct = Math.min(100, Math.round((file.size / LIMIT) * 100));
+          fm.textContent = fileSize(file.size) + (file.size > LIMIT ? ' · Exceeds 25 MB limit' : ' · Within 25 MB limit');
+          sizeWrap.hidden = false;
+          sizePct.textContent = Math.round((file.size / LIMIT) * 100) + '% of 25 MB';
+          sizeBar.classList.toggle('over', file.size > LIMIT);
+          sizeBar.firstElementChild.style.width = pct + '%';
+          status.textContent = '';
+        });
+
+        btn.addEventListener('click', async () => {
+          try {
+            const password = pass.value;
+            if (!currentFile) throw new Error('Please select a PDF first.');
+            if (currentFile.type !== 'application/pdf' && !currentFile.name.toLowerCase().endsWith('.pdf')) {
+              throw new Error('Please choose a valid PDF file.');
+            }
+            if (currentFile.size > LIMIT) throw new Error('This PDF exceeds the 25 MB mobile safety limit.');
+            if (!password) throw new Error('Enter the known PDF password.');
+            btn.disabled = true;
+            btn.textContent = 'Loading qpdf engine…';
+            status.textContent = 'Loading qpdf WebAssembly. Keep this tab open.';
+            status.className = 'status-line';
+
+            const mod = await import('https://esm.sh/@melandlabs/qpdf-wasm@0.1.0');
+            if (typeof mod.decryptPdf !== 'function') {
+              throw new Error('PDF engine could not be loaded. Check your connection.');
+            }
+            const buf = new Uint8Array(await currentFile.arrayBuffer());
+            status.textContent = 'Checking password and decrypting locally…';
+            btn.textContent = 'Unlocking…';
+            const wasmOptions = {
+              locateFile: path => path.endsWith('.wasm') ? 'https://cdn.jsdelivr.net/npm/@melandlabs/qpdf-wasm@0.1.0/qpdf.wasm' : path
+            };
+            const result = await mod.decryptPdf(buf, password, wasmOptions);
+            if (result.needsPassword) throw new Error('Incorrect PDF password. Please check it and try again.');
+            if (!result.encrypted) {
+              download(new Blob([buf], { type: 'application/pdf' }), currentFile.name.replace(/\.pdf$/i, '') + '-unlocked.pdf');
+              status.textContent = 'This PDF was not encrypted. A copy has been downloaded.';
+              status.className = 'status-line ok';
+              return;
+            }
+            if (!result.bytes || !result.bytes.length) {
+              throw new Error('The PDF engine did not return an unlocked file.');
+            }
+            download(new Blob([result.bytes], { type: 'application/pdf' }), currentFile.name.replace(/\.pdf$/i, '') + '-unlocked.pdf');
+            status.textContent = 'Success! Your unlocked PDF has been downloaded locally.';
+            status.className = 'status-line ok';
+            showToast('Unlocked PDF downloaded.', 'success');
+          } catch (e) {
+            status.textContent = e?.message || 'Could not unlock this PDF.';
+            status.className = 'status-line err';
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Unlock PDF & download';
+          }
+        });
+      }
+
+      // ---------- FINGERPRINT ----------
+      if (n === 'fingerprint') {
+        const drop = document.getElementById('fpDrop');
+        const input = document.getElementById('fpFile');
+        const input2 = document.getElementById('fpFile2');
+        const cmpOut = document.getElementById('fpCompareOut');
+        const empty = document.getElementById('fpEmpty');
+        const output = document.getElementById('fpOutput');
+        const preview = document.getElementById('fpPreview');
+        const shaVal = document.getElementById('shaVal');
+        const ahVal = document.getElementById('ahVal');
+        const grid = document.getElementById('ahashGrid');
+        let primary = null;
+
+        async function copyText(text, btn) {
+          try {
+            await navigator.clipboard.writeText(text);
+            const old = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = old, 1400);
+          } catch (e) {
+            showToast('Copy failed — please select and copy manually.', 'error');
+          }
+        }
+
+        document.getElementById('copySha').addEventListener('click', e => {
+          if (primary) copyText(primary.sha, e.currentTarget);
+        });
+        document.getElementById('copyAh').addEventListener('click', e => {
+          if (primary) copyText(primary.ah, e.currentTarget);
+        });
+
+        bindDropzone(drop, input, async files => {
+          const file = files[0];
+          if (!file) return;
+          try {
+            primary = await computeHashes(file);
+            preview.src = URL.createObjectURL(file);
+            shaVal.textContent = primary.sha;
+            ahVal.textContent = primary.ah;
+            grid.innerHTML = [...primary.bits].map(b => `<div class="ahash-cell${b === '1' ? ' on' : ''}"></div>`).join('');
+            empty.hidden = true;
+            output.hidden = false;
+            cmpOut.textContent = '';
+            showToast('Fingerprint generated locally.', 'success');
+          } catch (e) {
+            showToast(e.message, 'error');
+          }
+        });
+
+        input2.addEventListener('change', async () => {
+          const f2 = input2.files?.[0];
+          if (!f2 || !primary) {
+            if (!primary && f2) cmpOut.textContent = 'Select a primary image first.';
+            return;
+          }
+          try {
+            const sec = await computeHashes(f2);
+            const exact = sec.sha === primary.sha;
+            const dist = hamming(primary.bits, sec.bits);
+            const sim = Math.round(((64 - dist) / 64) * 1000) / 10;
+            cmpOut.textContent = exact
+              ? 'Exact byte match (identical SHA-256).'
+              : `Visual similarity: ${sim}% (Hamming distance: ${dist}/64 bits).`;
+            cmpOut.className = 'status-line ' + (sim >= 85 ? 'ok' : '');
+          } catch (e) {
+            cmpOut.textContent = e.message;
+            cmpOut.className = 'status-line err';
+          }
+        });
+      }
+
+      // ---------- WATERMARK ----------
+      if (n === 'watermark') {
+        const frame = document.getElementById('wmFrame');
+        frame.addEventListener('load', syncIframeTheme);
+      }
+    }
+
+    // Theme toggle
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('light-theme', theme === 'light');
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8fa' : '#080c11');
+      try { localStorage.setItem('scorpio_theme', theme); } catch (e) {}
+      syncIframeTheme();
+    }
+    themeBtn?.addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('light-theme') ? 'dark' : 'light';
+      applyTheme(next);
+    });
+
+    // Boot from URL hash
+    const first = location.hash.slice(1);
+    render(templates[first] ? first : 'metadata');
+  </script>
+</body>
+</html>
