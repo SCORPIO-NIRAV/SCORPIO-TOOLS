@@ -354,7 +354,7 @@
       try {
         aiState("busy", fromFile ? "Reading model file" : "Downloading model");
         const bytes = fromFile ? new Uint8Array(await fromFile.arrayBuffer()) : await fetchModel((p, got, total) => { fill.style.width = Math.round(Math.min(1, p) * 100) + "%"; aiState("busy", `Downloading ${(got / 1e6).toFixed(0)} / ${(Math.max(total, got) / 1e6).toFixed(0)} MB`); });
-        fill.style.width = "100%"; aiState("busy", "Starting AI engine");
+        fill.style.width = "100%"; aiState("busy", "Starting SCORPIO AI");
         const { session, ep } = await createSession(bytes);
         lama = session;
         aiState("ready", `AI ready (${ep === "webgpu" ? "GPU" : "CPU"})`);
