@@ -199,6 +199,23 @@ input[type=range]{accent-color:#35dfaa!important}
 :root{color-scheme:dark!important;--paper:#0b1018!important;--panel:#141f2c!important;--ink:#f4f0e7!important;--muted:#a9b2bc!important;--line:#344252!important;--ruby:#d7b978!important;--ruby-ink:#17130c!important;--ruby-soft:#29271f!important;--ok:#a9d2bc!important;--warn:#e5c486!important;--table-a:#182532!important;--table-b:#101923!important}
 html,body{background:#0b1018!important;color:#f4f0e7!important}body{background:radial-gradient(ellipse at 70% 0%,#b28b4925,transparent 38%),#0b1018!important}header.top{display:none!important}.side,.stage,.batch-main{background:linear-gradient(145deg,#182532,#101923)!important;border:1px solid #354555!important;border-radius:17px!important;color:#f4f0e7!important;box-shadow:0 14px 38px #0005!important}.group{background:transparent!important;border-color:#344252!important}.group h2,.note,.tagline{color:#a9b2bc!important}.btn,.linkish,.seg button,.hud button{background:#202e3c!important;color:#f4f0e7!important;border:1px solid #526171!important;border-radius:10px!important}.btn.primary,.fab{background:linear-gradient(115deg,#b99658,#ead6a5)!important;color:#17130c!important;border:1px solid #f0dca9!important}.board{background-color:#182532!important}.engine{background:#0d151f!important;border:1px solid #465565!important;border-radius:13px!important;color:#eee8da!important}input[type=range]{accent-color:#d7b978!important}select,input{accent-color:#d7b978!important}
 @media(max-width:760px){main.app{gap:12px!important}.stage,.side{border-radius:15px!important}}
+
+/* SCORPIO AI loader — branded compact status panel */
+.engine{position:relative;overflow:hidden;border:1px solid #35516b;border-radius:16px;padding:14px;background:linear-gradient(145deg,#12283b,#0b1928);box-shadow:inset 0 1px 0 #ffffff0c,0 10px 26px #0002;gap:11px}
+.engine:before{content:"SCORPIO AI";display:block;font:700 10px/1 var(--f-body);letter-spacing:.19em;color:#75dfc0}
+.engine .chip{font:600 13px/1.45 var(--f-body);color:#e4f2fa;letter-spacing:.015em}
+.engine .chip:before{width:9px;height:9px;box-shadow:0 0 0 4px #d7b76a20}
+.engine .chip[data-state="busy"]:before{background:#e5bd69;box-shadow:0 0 0 4px #e5bd6922,0 0 13px #e5bd69;animation:pulse 1s infinite alternate}
+.engine .chip[data-state="ready"]:before{background:#54d6a8;box-shadow:0 0 0 4px #54d6a822,0 0 13px #54d6a8}
+.engine .chip[data-state="error"]:before{background:#f07878;box-shadow:0 0 0 4px #f0787822}
+.engine .bar{height:7px;border-radius:99px;background:#23394b;box-shadow:inset 0 1px 2px #0005}
+.engine .bar>div{border-radius:99px;background:linear-gradient(90deg,#36b99a,#8de0c6,#e4c27a);box-shadow:0 0 12px #52d3b088}
+.engine .row{align-items:center;gap:10px}
+.engine #btnLoadAI{border-radius:12px;background:linear-gradient(135deg,#1b3850,#14283b);border:1px solid #46627a;color:#e8f4fb;padding:10px 14px;font-weight:650;box-shadow:inset 0 1px #ffffff12}
+.engine #btnLoadAI:hover:not(:disabled){border-color:#76cbb6;transform:translateY(-1px)}
+.engine #btnModelFile{font-weight:600;color:#75dfc0;text-underline-offset:4px}
+.engine .note{color:#a8bdcc;font-size:12px;line-height:1.65}
+@media(max-width:560px){.engine{padding:12px;border-radius:14px}.engine .row{gap:8px}}
 </style>
 
 </head>
