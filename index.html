@@ -156,6 +156,33 @@
     .face.top    { transform: rotateX(90deg) translateZ(88px); }
     .face.bottom { transform: rotateX(-90deg) translateZ(88px); }
 
+    /* Scrolling Ticker */
+    .ticker {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+    }
+
+    .ticker b {
+      color: var(--accent);
+      margin: 0 24px;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
     /* Tools Section */
     .section {
       padding: 48px 0;
