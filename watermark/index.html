@@ -142,12 +142,12 @@ dialog img { max-width: 100%; max-height: 70vh; display: block; margin: 8px auto
 :root{--paper:#06101b;--panel:#102238;--ink:#eef7ff;--muted:#9aafc1;--line:#294258;--ruby:#32d6a0;--ruby-ink:#06101b;--ruby-soft:#163c3b;--ok:#5bd6a0;--warn:#e7bd60;--table-a:#102238;--table-b:#142a40;color-scheme:dark}
 html,body{height:auto;min-height:100%;background:transparent;color:var(--ink)}
 body{display:block;font-family:system-ui,Arial,sans-serif}
-header.top{display:none}
-main.app{max-width:none;margin:0;padding:0;gap:14px;grid-template-columns:minmax(250px,330px) minmax(0,1fr)}
-.side,.stage,.batch-main{background:linear-gradient(145deg,#12283d,#0b1b2b);border:1px solid #29465d;border-radius:14px;color:var(--ink)}
-.group{border-color:#294258}
+header.top{display:none!important}
+main.app{max-width:none!important;margin:0!important;padding:0!important;gap:14px;grid-template-columns:minmax(250px,330px) minmax(0,1fr)}
+.side,.stage,.batch-main{background:linear-gradient(145deg,#12283d,#0b1b2b)!important;border:1px solid #29465d!important;border-radius:14px;color:var(--ink)}
+.group{background:transparent!important;border-color:#294258!important}
 .group h2,.note,.tagline{color:var(--muted)}
-.btn,.linkish,.seg button,.hud button{background:#102238;color:#eef7ff;border-color:#36536a}
+.btn,.linkish,.seg button,.hud button{background:#102238!important;color:#eef7ff!important;border-color:#36536a!important}
 .btn.primary,.fab{background:#32d6a0;color:#06101b;border-color:#32d6a0}
 .btn:hover,.linkish:hover{border-color:#32d6a0}
 input[type=range]{accent-color:#32d6a0}
@@ -156,8 +156,15 @@ input[type=range]{accent-color:#32d6a0}
 .engine{background:#0b1b2b;border-color:#294258}
 .status.err{color:#e7bd60}
 .stage{min-height:460px}
-.board{background-color:#102238}
+.board{background-color:#102238!important}
 @media(max-width:760px){main.app{display:flex;flex-direction:column}.stage{order:-1;min-height:320px;height:42vh}.side{width:100%}}
+/* SCORPIO workspace palette overrides */
+#viewSingle .side,#viewBatch .side{background:linear-gradient(145deg,#12283d,#0b1b2b)!important;color:#eef7ff!important}
+#viewSingle .group,#viewBatch .group{background:transparent!important}
+#viewSingle .group h2,#viewSingle .note,#viewBatch .note{color:#9aafc1!important}
+#viewSingle .stage,#viewBatch .batch-main{background:linear-gradient(145deg,#12283d,#0b1b2b)!important}
+#viewSingle .btn,#viewSingle .linkish,#viewSingle .seg button,#viewSingle .hud button{background:#102238!important;color:#eef7ff!important;border-color:#36536a!important}
+#viewSingle .btn.primary,#viewSingle .fab{background:#32d6a0!important;color:#06101b!important;border-color:#32d6a0!important}
 </style>
 
 </head>
