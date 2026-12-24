@@ -48,25 +48,30 @@ if(n==='watermark'){
  async function loadOrt(){if(window.ort)return window.ort;if(!ortPromise)ortPromise=new Promise((resolve,reject)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js';x.onload=()=>window.ort?resolve(window.ort):reject(Error('ONNX runtime did not initialize.'));x.onerror=()=>reject(Error('Could not load AI runtime. Check your internet connection.'));document.head.appendChild(x)});return ortPromise}
  document.getElementById('wmRun').onclick=async()=>{const btn=document.getElementById('wmRun');try{
   if(!img)throw Error('Upload an image first.');if(!authorized.checked)throw Error('Confirm that you own this image or have permission to edit it.');
-  const md=mask.getContext('2d').getImageData(0,0,mask.width,mask.height).data;if(!md.some((v,i)=>i%4===3&&v>0))throw Error('Paint over the visible mark first.');
-  btn.disabled=true;btn.textContent='Loading AI model…';status.textContent='Loading LaMa inpainting model (first use may take a while)…';
+  const md=mask.getContext('2d').getImageData(0,0,mask.width,mask.height).data;let minX=c.width,minY=c.height,maxX=-1,maxY=-1;
+  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(md[(y*c.width+x)*4+3]>24){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y}
+  if(maxX<0)throw Error('Paint over the visible mark first.');
+  btn.disabled=true;btn.textContent='Loading AI model…';status.textContent='Loading LaMa AI model (first use may take a while)…';
   const ort=await loadOrt();ort.env.wasm.wasmPaths='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';ort.env.wasm.numThreads=1;
   const modelUrl='https://huggingface.co/edgetools/lama/resolve/main/lama_fp32.onnx';
   const session=await ort.InferenceSession.create(modelUrl,{executionProviders:['wasm']});
+  // Crop tightly around the selected mark with surrounding context. Never shrink the entire photo to 512px.
+  const pad=Math.max(48,Math.round(Math.max(maxX-minX+1,maxY-minY+1)*.65)),sideSrc=Math.min(Math.max(c.width,c.height),Math.max(maxX-minX+1,maxY-minY+1)+2*pad);
+  const cx=(minX+maxX)/2,cy=(minY+maxY)/2,sx=Math.max(0,Math.min(c.width-sideSrc,Math.round(cx-sideSrc/2))),sy=Math.max(0,Math.min(c.height-sideSrc,Math.round(cy-sideSrc/2))),sw=Math.min(sideSrc,c.width-sx,c.height-sy);
   const side=512,ic=document.createElement('canvas'),mc=document.createElement('canvas');ic.width=mc.width=side;ic.height=mc.height=side;
-  const ix=ic.getContext('2d',{willReadFrequently:true}),mx=mc.getContext('2d',{willReadFrequently:true});ix.drawImage(img,0,0,side,side);mx.drawImage(mask,0,0,side,side);
-  const pixels=ix.getImageData(0,0,side,side).data,maskPixels=mx.getImageData(0,0,side,side).data;
-  const imageData=new Float32Array(3*side*side),maskData=new Float32Array(side*side);
+  const ix=ic.getContext('2d',{willReadFrequently:true}),mx=mc.getContext('2d',{willReadFrequently:true});ix.drawImage(img,sx,sy,sw,sw,0,0,side,side);mx.drawImage(mask,sx,sy,sw,sw,0,0,side,side);
+  const pixels=ix.getImageData(0,0,side,side).data,maskPixels=mx.getImageData(0,0,side,side).data,imageData=new Float32Array(3*side*side),maskData=new Float32Array(side*side);
   for(let i=0;i<side*side;i++){imageData[i]=pixels[i*4]/255;imageData[side*side+i]=pixels[i*4+1]/255;imageData[2*side*side+i]=pixels[i*4+2]/255;maskData[i]=maskPixels[i*4+3]>24?1:0}
-  status.textContent='Running AI inpainting…';const feeds={};
-  for(const name of session.inputNames){if(/mask/i.test(name))feeds[name]=new ort.Tensor('float32',maskData,[1,1,side,side]);else feeds[name]=new ort.Tensor('float32',imageData,[1,3,side,side])}
+  status.textContent='Reconstructing selected area with AI…';const feeds={};for(const name of session.inputNames){if(/mask/i.test(name))feeds[name]=new ort.Tensor('float32',maskData,[1,1,side,side]);else feeds[name]=new ort.Tensor('float32',imageData,[1,3,side,side])}
   const outputs=await session.run(feeds),out=outputs[session.outputNames[0]].data;
-  const repaired=document.createElement('canvas');repaired.width=side;repaired.height=side;const rc=repaired.getContext('2d'),id=rc.createImageData(side,side);
+  const repaired=document.createElement('canvas');repaired.width=repaired.height=side;const rc=repaired.getContext('2d'),id=rc.createImageData(side,side);
   for(let i=0;i<side*side;i++){id.data[i*4]=Math.max(0,Math.min(255,Math.round(out[i])));id.data[i*4+1]=Math.max(0,Math.min(255,Math.round(out[side*side+i])));id.data[i*4+2]=Math.max(0,Math.min(255,Math.round(out[2*side*side+i])));id.data[i*4+3]=255}rc.putImageData(id,0,0);
-  const scaled=document.createElement('canvas');scaled.width=c.width;scaled.height=c.height;const sx=scaled.getContext('2d');sx.drawImage(img,0,0);const fill=document.createElement('canvas');fill.width=c.width;fill.height=c.height;fill.getContext('2d').drawImage(repaired,0,0,c.width,c.height);
-  const base=sx.getImageData(0,0,c.width,c.height),fp=fill.getContext('2d').getImageData(0,0,c.width,c.height),m=mask.getContext('2d').getImageData(0,0,c.width,c.height).data,a=base.data,b=fp.data;
-  for(let i=0;i<c.width*c.height;i++){const alpha=m[i*4+3]/255;if(alpha<=0)continue;for(let k=0;k<3;k++)a[i*4+k]=a[i*4+k]*(1-alpha)+b[i*4+k]*alpha}
-  sx.putImageData(base,0,0);edited=scaled;const blob=await new Promise(resolve=>scaled.toBlob(resolve,'image/png'));if(!blob)throw Error('Could not export repaired image.');result.src=URL.createObjectURL(blob);result.style.display='block';dl.style.display='inline-block';status.textContent='AI repair complete. Review the result carefully; fine details and large/complex marks may not reconstruct perfectly.';
+  // Composite only the brushed mask back into the untouched original-resolution image.
+  const output=document.createElement('canvas');output.width=c.width;output.height=c.height;const ox=output.getContext('2d',{willReadFrequently:true});ox.drawImage(img,0,0);
+  const patch=document.createElement('canvas');patch.width=patch.height=sw;const px=patch.getContext('2d');px.drawImage(repaired,0,0,side,side,0,0,sw,sw);
+  const patchData=px.getImageData(0,0,sw,sw),original=ox.getImageData(sx,sy,sw,sw),maskCrop=mask.getContext('2d').getImageData(sx,sy,sw,sw).data,a=original.data,b=patchData.data;
+  for(let i=0;i<sw*sw;i++){const alpha=maskCrop[i*4+3]/255;if(alpha<=0)continue;for(let k=0;k<3;k++)a[i*4+k]=b[i*4+k]*alpha+a[i*4+k]*(1-alpha)}
+  ox.putImageData(original,sx,sy);edited=output;const blob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));if(!blob)throw Error('Could not export repaired image.');result.src=URL.createObjectURL(blob);result.style.display='block';dl.style.display='inline-block';status.textContent='AI repair complete. Original resolution preserved outside the selected area. Review the reconstructed area; no AI can guarantee exact recovery of hidden pixels.';
  }catch(e){status.textContent='Repair failed: '+(e&&e.message?e.message:'Unknown error.')}finally{btn.disabled=false;btn.textContent='Repair with LaMa AI'}};
  dl.onclick=()=>{if(edited)edited.toBlob(b=>{if(b)download(b,'scorpio-ai-repaired.png')},'image/png')};
 }
