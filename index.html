@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080c11">
-  <meta name="description" content="SCORPIO TOOLS — fast, privacy-first browser utilities for images and PDFs. Enhance, compress, inspect metadata, build PDFs, and unlock documents locally.">
-  <title>SCORPIO TOOLS — Browser-Based Image &amp; PDF Workspace</title>
+  <meta name="description" content="SCORPIO TOOLS — simple, fast browser tools for images and PDFs. No uploads, no clutter.">
+  <title>SCORPIO TOOLS</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080c11'/%3E%3Cpath d='M16 6l8 4.6v9.2L16 24.4l-8-4.6v-9.2L16 6z' fill='none' stroke='%232dd4a0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 24.4V15.2M8 10.6l8 4.6 8-4.6' fill='none' stroke='%232dd4a0' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     try {
@@ -19,416 +19,187 @@
     } catch (e) {}
   </script>
   <style>
-    /* ======================================================================
-       Landing Page Specific Styles
-       ====================================================================== */
+    .container { max-width: 1040px; }
+
+    /* Minimal Hero */
     .hero {
-      padding-top: 72px;
-      padding-bottom: 64px;
+      padding-top: 64px;
+      padding-bottom: 56px;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
       align-items: center;
     }
 
-    .hero-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
     .hero h1 {
-      font-size: clamp(38px, 5vw, 60px);
+      font-size: clamp(36px, 5vw, 56px);
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.08;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
-    .hero-copy {
+    .hero p {
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.6;
       color: var(--text-secondary);
-      max-width: 500px;
+      max-width: 420px;
       margin-bottom: 28px;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .hero-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .hero-meta svg {
-      color: var(--accent);
-    }
-
-    /* Interactive Hero Workbench Preview */
-    .hero-preview {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-    }
-
-    .preview-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .preview-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .preview-dots i {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--border-strong);
-      display: block;
-    }
-
-    .preview-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .preview-tabs {
-      display: flex;
-      gap: 4px;
-      padding: 10px 12px 0;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .preview-tabs::-webkit-scrollbar { display: none; }
-
-    .preview-tab {
-      border: 0;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 8px 12px 11px;
-      cursor: pointer;
-      white-space: nowrap;
-      border-bottom: 2px solid transparent;
-      transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
-    }
-
-    .preview-tab:hover { color: var(--text-secondary); }
-
-    .preview-tab[aria-selected="true"] {
-      color: var(--text);
-      border-bottom-color: var(--accent);
-    }
-
-    .preview-body {
-      padding: 22px;
-      min-height: 256px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .preview-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .preview-head h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .preview-head p {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .preview-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .metric-box {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .metric-box small {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .metric-box strong {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .metric-box.highlight strong {
-      color: var(--accent);
-    }
-
-    .preview-visual {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .preview-progress {
-      flex: 1;
-      height: 6px;
-      background: var(--border);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .preview-progress span {
-      display: block;
-      height: 100%;
-      background: var(--accent);
-      border-radius: 99px;
-      transition: width 0.35s var(--ease);
-    }
-
-    .preview-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 6px;
-    }
-
-    /* Value Strip */
-    .value-strip {
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-subtle);
-      padding: 24px 0;
-    }
-
-    .value-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .value-item strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .value-item span {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* Sections */
-    .section {
-      padding: 80px 0;
-    }
-
-    .section-alt {
-      background: var(--bg-subtle);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-
-    .section-header.center {
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      max-width: 620px;
-      margin: 0 auto 44px;
-    }
-
-    .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(28px, 3.6vw, 40px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .section-header p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      margin-top: 10px;
-      max-width: 540px;
-    }
-
-    /* Filter Toolbar */
-    .toolkit-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .filter-pills {
-      display: flex;
-      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .filter-pill {
-      height: 34px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s var(--ease);
-    }
-
-    .filter-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .filter-pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .search-box {
+    /* Clean 3D SCORPIO Box */
+    .cube-stage {
+      height: 360px;
       position: relative;
-      width: 240px;
-      max-width: 100%;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+      transition: transform 0.2s var(--ease);
     }
 
-    .search-box svg {
+    .cube-glow {
       position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 160, 0.2), transparent 68%);
+      filter: blur(18px);
       pointer-events: none;
     }
 
-    .search-box input {
-      height: 36px;
-      padding-left: 36px;
-      font-size: 13px;
-      border-radius: var(--radius-pill);
+    html.light-theme .cube-glow {
+      background: radial-gradient(circle, rgba(10, 143, 104, 0.14), transparent 68%);
     }
 
-    /* Tool Grid */
+    .cube-orbit {
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgba(45, 212, 160, 0.32);
+      border-radius: 50%;
+      transform: rotateX(68deg) rotateZ(-25deg);
+      animation: orbitSpin 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes orbitSpin {
+      to { transform: rotateX(68deg) rotateZ(335deg); }
+    }
+
+    .cube-wrap {
+      width: 176px;
+      height: 176px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: cubeFloat 6s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .cube {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform: rotateX(-24deg) rotateY(35deg);
+      animation: cubeTurn 20s linear infinite;
+    }
+
+    @keyframes cubeFloat {
+      50% { translate: 0 -12px; }
+    }
+
+    @keyframes cubeTurn {
+      to { transform: rotateX(336deg) rotateY(395deg); }
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(103, 228, 197, 0.55);
+      background: linear-gradient(145deg, rgba(22, 82, 74, 0.85), rgba(13, 30, 44, 0.92));
+      box-shadow: inset 0 0 28px rgba(45, 212, 160, 0.16);
+      backface-visibility: visible;
+    }
+
+    html.light-theme .face {
+      border-color: rgba(10, 143, 104, 0.42);
+      background: linear-gradient(145deg, rgba(232, 248, 242, 0.92), rgba(206, 237, 227, 0.95));
+      box-shadow: inset 0 0 24px rgba(10, 143, 104, 0.1);
+    }
+
+    .face span {
+      font-family: Georgia, serif;
+      font-size: 74px;
+      font-weight: 700;
+      color: #d8fff2;
+      text-shadow: 0 0 20px rgba(45, 212, 160, 0.7);
+      user-select: none;
+    }
+
+    html.light-theme .face span {
+      color: #087a58;
+      text-shadow: none;
+    }
+
+    .face.front  { transform: translateZ(88px); }
+    .face.back   { transform: rotateY(180deg) translateZ(88px); }
+    .face.right  { transform: rotateY(90deg) translateZ(88px); }
+    .face.left   { transform: rotateY(-90deg) translateZ(88px); }
+    .face.top    { transform: rotateX(90deg) translateZ(88px); }
+    .face.bottom { transform: rotateX(-90deg) translateZ(88px); }
+
+    /* Tools Section */
+    .section {
+      padding: 48px 0;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
     .tool-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 12px;
     }
 
     .tool-card {
-      position: relative;
       display: flex;
-      flex-direction: column;
-      padding: 22px;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
       border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--border);
-      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      transition: border-color 0.16s var(--ease), transform 0.16s var(--ease), background-color 0.16s var(--ease);
     }
 
     .tool-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
+      background: var(--surface-elevated);
+      transform: translateY(-2px);
     }
 
-    .tool-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+    .tool-card:active {
+      transform: scale(0.99);
     }
 
     .tool-icon {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: var(--radius-md);
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
+      background: var(--accent-soft);
       color: var(--accent);
       display: grid;
       place-items: center;
@@ -436,709 +207,145 @@
     }
 
     .tool-card h3 {
-      font-size: 16.5px;
+      font-size: 15px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 3px;
     }
 
     .tool-card p {
-      font-size: 13.5px;
-      line-height: 1.55;
+      font-size: 13px;
       color: var(--text-secondary);
-      margin-bottom: 20px;
-      flex: 1;
-    }
-
-    .tool-card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .tool-card-foot svg {
-      transition: transform 0.18s var(--ease);
-    }
-
-    .tool-card:hover .tool-card-foot svg {
-      transform: translateX(3px);
-    }
-
-    .tool-empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-      font-size: 14px;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-    }
-
-    /* Privacy & Workflow */
-    .split-panel {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 40px;
-      align-items: center;
-      padding: 40px;
-      border-radius: var(--radius-xl);
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .split-panel h2 {
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 800;
-      margin: 8px 0 14px;
-    }
-
-    .split-panel p {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--text-secondary);
-    }
-
-    .feature-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    .feature-item {
-      padding: 18px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-    }
-
-    .feature-item svg {
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .feature-item h4 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .feature-item span {
-      display: block;
-      font-size: 12.5px;
-      color: var(--text-muted);
       line-height: 1.45;
     }
 
-    /* Steps */
-    .steps-grid {
+    /* Compact PRO Pricing */
+    .pro-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .step-card {
-      padding: 26px;
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .step-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    .step-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .step-card p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* FAQ */
-    .faq-list {
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .faq-list details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      transition: border-color 0.18s var(--ease);
-    }
-
-    .faq-list details[open] {
-      border-color: var(--border-strong);
-    }
-
-    .faq-list summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 18px 20px;
-      font-size: 15px;
-      font-weight: 600;
+    .pro-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-    }
-
-    .faq-list summary::-webkit-details-marker { display: none; }
-
-    .faq-list summary::after {
-      content: '+';
-      font-family: var(--font-mono);
-      font-size: 18px;
-      color: var(--text-muted);
-      transition: transform 0.2s var(--ease);
-    }
-
-    .faq-list details[open] summary::after {
-      content: '−';
-      color: var(--accent);
-    }
-
-    .faq-list details p {
-      padding: 0 20px 18px;
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--text-secondary);
-    }
-
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .price-card {
-      display: flex;
-      flex-direction: column;
-      padding: 30px;
-      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
       background: var(--surface);
       border: 1px solid var(--border);
     }
 
-    .price-card.featured {
+    .pro-card.featured {
       border-color: var(--amber-border);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
     }
 
-    .price-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .price-card h3 {
-      font-size: 18px;
+    .pro-card h3 {
+      font-size: 15px;
       font-weight: 700;
+      margin-bottom: 2px;
     }
 
-    .price-amount {
+    .pro-price {
       font-family: var(--font-display);
-      font-size: 42px;
+      font-size: 26px;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 6px;
       line-height: 1.1;
     }
 
-    .price-amount small {
+    .pro-price small {
       font-family: var(--font-body);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-muted);
     }
 
-    .price-card p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      margin-bottom: 22px;
-    }
-
-    .price-features {
-      list-style: none;
-      margin: 0 0 26px;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      flex: 1;
-    }
-
-    .price-features li {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .price-features svg {
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .pricing-note {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 22px;
-    }
-
-    /* Final CTA */
-    .cta-banner {
-      padding: 52px 40px;
-      border-radius: var(--radius-xl);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
+    .pro-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
       flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
-    .cta-banner h2 {
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 800;
-      margin-bottom: 8px;
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .cta-banner p {
-      font-size: 15px;
-      color: var(--text-secondary);
-    }
-
-    /* Footer */
+    /* Simple Footer */
     .site-footer {
       border-top: 1px solid var(--border);
-      background: var(--bg-subtle);
-      padding: 48px 0 28px;
+      padding: 24px 0 max(24px, env(safe-area-inset-bottom, 0px));
+      margin-top: 24px;
       font-size: 13px;
       color: var(--text-muted);
     }
 
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 32px;
-      margin-bottom: 36px;
-    }
-
-    .footer-brand p {
-      margin-top: 12px;
-      max-width: 280px;
-      line-height: 1.6;
-    }
-
-    .footer-col h4 {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 14px;
-    }
-
-    .footer-col a {
-      display: block;
-      margin: 9px 0;
-      color: var(--text-muted);
-      transition: color 0.15s var(--ease);
-    }
-
-    .footer-col a:hover {
-      color: var(--text);
-    }
-
-    .footer-bottom {
+    .footer-inner {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 12px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      font-size: 12.5px;
+      flex-wrap: wrap;
     }
 
-    /* Reveal animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Modal internal */
-    .modal-card h3 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      padding-right: 32px;
-    }
-    .modal-sub {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-    }
-    .modal-status {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      margin-top: 12px;
-      min-height: 18px;
-      line-height: 1.5;
-    }
+    /* Modal text */
+    .modal-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 6px; padding-right: 32px; }
+    .modal-sub { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 18px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .modal-actions .btn { flex: 1; }
+    .modal-status { font-size: 12.5px; color: var(--text-secondary); margin-top: 12px; min-height: 18px; }
     .modal-status.err { color: var(--danger); }
     .modal-status.ok { color: var(--accent); }
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .modal-actions .btn { flex: 1; }
 
-    /* Responsive */
-    @media (max-width: 960px) {
+    @media (max-width: 820px) {
       .hero {
         grid-template-columns: 1fr;
-        padding-top: 48px;
-        padding-bottom: 44px;
-        gap: 36px;
-      }
-      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .split-panel { grid-template-columns: 1fr; padding: 28px; }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        padding-top: 28px;
-        padding-bottom: 34px;
-        gap: 28px;
-      }
-      .hero-eyebrow {
-        font-size: 11px;
-        margin-bottom: 12px;
-      }
-      .hero h1 {
-        font-size: clamp(32px, 8.8vw, 42px);
-        margin-bottom: 14px;
-      }
-      .hero-copy {
-        font-size: 14.5px;
-        margin-bottom: 22px;
-      }
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        margin-bottom: 22px;
-      }
-      .hero-actions .btn {
-        width: 100%;
-      }
-      .hero-meta {
-        gap: 12px 16px;
-        font-size: 12.5px;
-      }
-
-      /* Snap-scrolling preview tabs */
-      .preview-tabs {
-        scroll-snap-type: x proximity;
-        -webkit-overflow-scrolling: touch;
-        padding: 8px 10px 0;
-      }
-      .preview-tab {
-        scroll-snap-align: start;
-        padding: 10px 13px 12px;
-        font-size: 13px;
-      }
-      .preview-body {
-        padding: 18px 16px;
-        min-height: 0;
-      }
-      .preview-metrics {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .metric-box { padding: 10px 8px; }
-      .metric-box strong { font-size: 13px; }
-      .preview-footer {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .preview-footer .badge { align-self: flex-start; }
-      .preview-footer .btn { width: 100%; }
-
-      .value-strip { padding: 20px 0; }
-      .value-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-      .value-item strong { font-size: 22px; }
-
-      .section { padding: 48px 0; }
-      .section-header { margin-bottom: 24px; }
-      .section-header.center { margin-bottom: 30px; }
-
-      /* Snap-scrolling filter pills */
-      .toolkit-controls {
+        padding-top: 32px;
+        padding-bottom: 24px;
         gap: 12px;
-        margin-bottom: 20px;
       }
-      .filter-pills {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        width: 100%;
-        padding: 2px 0 4px;
-        scrollbar-width: none;
-        scroll-snap-type: x proximity;
-        -webkit-overflow-scrolling: touch;
+      .tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .filter-pills::-webkit-scrollbar { display: none; }
-      .filter-pill {
-        flex: 0 0 auto;
-        height: 44px;
-        padding: 0 16px;
-        font-size: 13px;
-        scroll-snap-align: start;
+      .pro-row {
+        grid-template-columns: 1fr;
       }
-      .search-box { width: 100%; }
-      .search-box input { height: 44px; font-size: 16px; }
-
-      .tool-grid { grid-template-columns: 1fr; gap: 12px; }
-      .tool-card { padding: 18px; }
-      .tool-card:active { transform: scale(0.985); }
-
-      .split-panel { padding: 22px 18px; gap: 24px; }
-      .feature-list { grid-template-columns: 1fr; gap: 10px; }
-      .steps-grid { grid-template-columns: 1fr; gap: 12px; }
-      .step-card { padding: 20px; }
-      .faq-list summary { padding: 16px; font-size: 14.5px; }
-      .faq-list details p { padding: 0 16px 16px; font-size: 13.5px; }
-      .pricing-grid { grid-template-columns: 1fr; gap: 14px; }
-      .price-card { padding: 24px 20px; }
-      .price-card .btn { width: 100%; }
-
-      .cta-banner {
-        padding: 28px 20px;
-        gap: 18px;
-      }
-      .cta-banner .btn { width: 100%; }
-
-      .site-footer {
-        padding: 36px 0 max(28px, env(safe-area-inset-bottom, 0px));
-      }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
-      .footer-brand { grid-column: 1 / -1; }
-      .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
 
-    /* 3D SCORPIO Box Stage */
-    .cube-stage {
-      height: 430px;
-      position: relative;
-      display: grid;
-      place-items: center;
-      perspective: 1000px;
-      transition: transform 0.2s var(--ease);
-    }
-    .cube-glow {
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(45, 212, 160, 0.22), transparent 68%);
-      filter: blur(16px);
-      pointer-events: none;
-    }
-    html.light-theme .cube-glow {
-      background: radial-gradient(circle, rgba(10, 143, 104, 0.16), transparent 68%);
-    }
-    .cube-orbit {
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border: 1px solid rgba(45, 212, 160, 0.38);
-      border-radius: 50%;
-      transform: rotateX(68deg) rotateZ(-25deg);
-      animation: orbitSpin 18s linear infinite;
-      pointer-events: none;
-    }
-    .cube-orbit::before,
-    .cube-orbit::after {
-      content: "";
-      position: absolute;
-      inset: 26px;
-      border: 1px solid rgba(226, 184, 87, 0.35);
-      border-radius: 50%;
-    }
-    .cube-orbit::after {
-      inset: 54px;
-      border-color: rgba(81, 216, 232, 0.35);
-    }
-    @keyframes orbitSpin {
-      to { transform: rotateX(68deg) rotateZ(335deg); }
-    }
-    .cube-wrap {
-      width: 196px;
-      height: 196px;
-      position: relative;
-      transform-style: preserve-3d;
-      animation: cubeFloat 6s ease-in-out infinite;
-      z-index: 2;
-    }
-    .cube {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      transform: rotateX(-24deg) rotateY(35deg);
-      animation: cubeTurn 18s linear infinite;
-    }
-    @keyframes cubeFloat {
-      50% { translate: 0 -14px; }
-    }
-    @keyframes cubeTurn {
-      to { transform: rotateX(336deg) rotateY(395deg); }
-    }
-    .face {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(103, 228, 197, 0.65);
-      background: linear-gradient(145deg, rgba(22, 82, 74, 0.88), rgba(13, 30, 44, 0.94));
-      box-shadow: inset 0 0 32px rgba(45, 212, 160, 0.2), 0 0 24px rgba(45, 212, 160, 0.18);
-      backface-visibility: visible;
-    }
-    html.light-theme .face {
-      border-color: rgba(10, 143, 104, 0.45);
-      background: linear-gradient(145deg, rgba(232, 248, 242, 0.92), rgba(206, 237, 227, 0.95));
-      box-shadow: inset 0 0 28px rgba(10, 143, 104, 0.12), 0 12px 30px rgba(15, 27, 38, 0.08);
-    }
-    .face span {
-      font-family: Georgia, serif;
-      font-size: 84px;
-      font-weight: 700;
-      color: #d8fff2;
-      text-shadow: 0 0 22px rgba(45, 212, 160, 0.85);
-      user-select: none;
-    }
-    html.light-theme .face span {
-      color: #087a58;
-      text-shadow: 0 0 18px rgba(10, 143, 104, 0.22);
-    }
-    .face.front  { transform: translateZ(98px); }
-    .face.back   { transform: rotateY(180deg) translateZ(98px); }
-    .face.right  { transform: rotateY(90deg) translateZ(98px); }
-    .face.left   { transform: rotateY(-90deg) translateZ(98px); }
-    .face.top    { transform: rotateX(90deg) translateZ(98px); }
-    .face.bottom { transform: rotateX(-90deg) translateZ(98px); }
+    @media (max-width: 560px) {
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 15px; margin-bottom: 22px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
 
-    .float-card {
-      position: absolute;
-      z-index: 4;
-      min-width: 148px;
-      padding: 11px 13px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      box-shadow: var(--shadow-md);
-      backdrop-filter: blur(12px);
-      animation: cardFloat 5s ease-in-out infinite;
-    }
-    .float-card b {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .float-card i {
-      font-style: normal;
-      color: var(--accent);
-      font-size: 14px;
-    }
-    .float-card small {
-      display: block;
-      font-size: 10.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .fc1 { top: 44px; left: 0; }
-    .fc2 { top: 82px; right: 0; animation-delay: -1.4s; }
-    .fc3 { bottom: 52px; left: 4px; animation-delay: -2.4s; }
-    .fc4 { bottom: 30px; right: 0; animation-delay: -3.2s; }
-    @keyframes cardFloat {
-      50% { translate: 0 -8px; }
-    }
+      .cube-stage { height: 240px; }
+      .cube-glow { width: 190px; height: 190px; }
+      .cube-orbit { width: 200px; height: 200px; }
+      .cube-wrap { width: 124px; height: 124px; }
+      .face span { font-size: 52px; }
+      .face.front  { transform: translateZ(62px); }
+      .face.back   { transform: rotateY(180deg) translateZ(62px); }
+      .face.right  { transform: rotateY(90deg) translateZ(62px); }
+      .face.left   { transform: rotateY(-90deg) translateZ(62px); }
+      .face.top    { transform: rotateX(90deg) translateZ(62px); }
+      .face.bottom { transform: rotateX(-90deg) translateZ(62px); }
 
-    @media (max-width: 640px) {
-      .cube-stage {
-        height: 310px;
-        margin: 4px 0 0;
-        overflow: visible;
-      }
-      .cube-glow {
-        width: 240px;
-        height: 240px;
-      }
-      .cube-orbit {
-        width: 240px;
-        height: 240px;
-      }
-      .cube-wrap {
-        width: 140px;
-        height: 140px;
-      }
-      .face span {
-        font-size: 58px;
-      }
-      .face.front  { transform: translateZ(70px); }
-      .face.back   { transform: rotateY(180deg) translateZ(70px); }
-      .face.right  { transform: rotateY(90deg) translateZ(70px); }
-      .face.left   { transform: rotateY(-90deg) translateZ(70px); }
-      .face.top    { transform: rotateX(90deg) translateZ(70px); }
-      .face.bottom { transform: rotateX(-90deg) translateZ(70px); }
-      .float-card {
-        min-width: 120px;
-        padding: 8px 10px;
-      }
-      .float-card b { font-size: 10.5px; }
-      .float-card small { font-size: 9.5px; }
-      .fc1 { top: 14px; left: 0; }
-      .fc2 { top: 44px; right: 0; }
-      .fc3 { bottom: 26px; left: 0; }
-      .fc4 { bottom: 8px; right: 0; }
+      .section { padding: 32px 0; }
+      .tool-grid { grid-template-columns: 1fr; gap: 10px; }
+      .tool-card { padding: 15px 16px; }
+      .pro-card { flex-direction: column; align-items: stretch; }
+      .pro-card .btn { width: 100%; }
     }
   </style>
 </head>
@@ -1147,80 +354,41 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="SCORPIO TOOLS home">
+      <a class="brand" href="#home">
         <span class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
-            <path d="M12 22V12"/>
-            <path d="M3 7l9 5 9-5"/>
-          </svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M3 7l9 5 9-5"/></svg>
         </span>
-        <span class="brand-text">
-          <span>SCORPIO</span>
-          <small>TOOLS</small>
-        </span>
+        <span class="brand-text"><span>SCORPIO</span><small>TOOLS</small></span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <nav class="nav-links" aria-label="Primary">
         <a href="#tools">Tools</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#how">How it works</a>
-        <a href="#faq">FAQ</a>
-        <a href="#pro">Pricing</a>
-        <div class="nav-drawer-actions">
-          <button class="btn" type="button" id="openLoginMobile">PRO Login</button>
-          <a class="btn btn-primary" href="app.html">Workspace</a>
-        </div>
+        <a href="#pro">PRO</a>
       </nav>
 
       <div class="header-actions">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
-        <button class="btn btn-ghost btn-sm hide-mobile" type="button" id="openLoginBtn">PRO Login</button>
-        <a class="btn btn-primary btn-sm hide-mobile" href="app.html">Open Workspace</a>
-        <button class="btn btn-icon menu-btn" type="button" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+        <a class="btn btn-primary btn-sm" href="app.html">Open App</a>
       </div>
     </div>
   </header>
 
   <main id="home">
-    <!-- Hero -->
+    <!-- Hero with 3D SCORPIO box -->
     <section class="container hero">
-      <div class="hero-content">
-        <div class="hero-eyebrow">Local-first browser workspace</div>
-        <h1>Everyday image &amp; PDF tools, built for speed.</h1>
-        <p class="hero-copy">
-          Enhance photos, strip standard metadata, compress files, inspect perceptual hashes, merge images into PDFs, and unlock authorized documents — right inside your browser with zero file uploads.
-        </p>
+      <div>
+        <h1>Simple tools for images &amp; PDFs.</h1>
+        <p>Fast, clean utilities that run right in your browser. Nothing gets uploaded.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="app.html">
-            Launch Workspace
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <a class="btn btn-lg" href="#tools">Browse all 7 tools</a>
-        </div>
-        <div class="hero-meta">
-          <span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            On-device processing
-          </span>
-          <span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            No signup for free tools
-          </span>
-          <span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            Desktop &amp; Android ready
-          </span>
+          <a class="btn btn-primary btn-lg" href="app.html">Open Workspace →</a>
+          <a class="btn btn-lg" href="#tools">All tools</a>
         </div>
       </div>
 
-      <!-- 3D SCORPIO Box -->
-      <div class="cube-stage" id="cubeStage" aria-label="3D SCORPIO emblem">
+      <div class="cube-stage" id="cubeStage" aria-label="3D SCORPIO box">
         <div class="cube-glow" aria-hidden="true"></div>
         <div class="cube-orbit" aria-hidden="true"></div>
         <div class="cube-wrap">
@@ -1233,370 +401,98 @@
             <div class="face bottom"><span>♏</span></div>
           </div>
         </div>
-        <div class="float-card fc1"><b><i>✦</i> Metadata Cleaner</b><small>Image details, simplified</small></div>
-        <div class="float-card fc2"><b><i>▤</i> PDF Maker</b><small>Photos into one PDF</small></div>
-        <div class="float-card fc3"><b><i>▧</i> Photo Compressor</b><small>Smaller image files</small></div>
-        <div class="float-card fc4"><b><i>◉</i> Fingerprint Check</b><small>Hash &amp; image analysis</small></div>
       </div>
     </section>
 
-    <!-- Value Strip -->
-    <section class="value-strip" aria-label="Platform highlights">
-      <div class="container value-grid">
-        <div class="value-item">
-          <strong>7</strong>
-          <span>Integrated utilities in one workspace</span>
-        </div>
-        <div class="value-item">
-          <strong>0 KB</strong>
-          <span>Uploaded to our servers for local tools</span>
-        </div>
-        <div class="value-item">
-          <strong>Dark / Light</strong>
-          <span>Two precision-tuned themes</span>
-        </div>
-        <div class="value-item">
-          <strong>100%</strong>
-          <span>Responsive on phones and desktops</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Toolkit Grid -->
+    <!-- Tools -->
     <section class="section" id="tools">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="eyebrow">The Toolkit</div>
-            <h2>Seven focused utilities. One workspace.</h2>
-            <p>Select any tool to launch directly into the workspace with drag-and-drop input and instant downloads.</p>
-          </div>
-        </div>
-
-        <div class="toolkit-controls">
-          <div class="filter-pills" role="tablist" aria-label="Filter tools by category">
-            <button class="filter-pill active" type="button" data-filter="all">All tools (7)</button>
-            <button class="filter-pill" type="button" data-filter="image">Images</button>
-            <button class="filter-pill" type="button" data-filter="pdf">PDF</button>
-            <button class="filter-pill" type="button" data-filter="privacy">Privacy &amp; Security</button>
-          </div>
-          <div class="search-box">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input class="input" id="toolSearch" type="search" placeholder="Search tools..." aria-label="Search tools">
-          </div>
-        </div>
-
-        <div class="tool-grid" id="toolGrid">
-          <a class="tool-card reveal" href="app.html#metadata" data-category="image privacy" data-keywords="metadata exif gps camera clean strip remover">
-            <div class="tool-card-top">
-              <div class="tool-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-              </div>
-              <span class="badge badge-accent">Local</span>
-            </div>
-            <h3>AI Metadata Remover</h3>
-            <p>Inspect image properties and re-encode a clean copy to strip ordinary EXIF, GPS, and camera metadata fields.</p>
-            <div class="tool-card-foot">
-              <span>Open tool</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
+        <h2 class="section-title">Choose a tool</h2>
+        <div class="tool-grid">
+          <a class="tool-card" href="app.html#metadata">
+            <div class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div><h3>Metadata Remover</h3><p>Strip ordinary EXIF, GPS, and camera info.</p></div>
           </a>
 
-          <a class="tool-card reveal" href="app.html#enhance" data-category="image" data-keywords="enhance quality photo brightness contrast saturation sharpen">
-            <div class="tool-card-top">
-              <div class="tool-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-              </div>
-              <span class="badge badge-accent">Live Preview</span>
-            </div>
-            <h3>Photo Quality Enhancer</h3>
-            <p>Fine-tune brightness, contrast, saturation, and sharpness with one-click presets and real-time preview.</p>
-            <div class="tool-card-foot">
-              <span>Open tool</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
+          <a class="tool-card" href="app.html#enhance">
+            <div class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></div>
+            <div><h3>Photo Enhancer</h3><p>Adjust light, color, and sharpness live.</p></div>
           </a>
 
-          <a class="tool-card reveal" href="app.html#maker" data-category="pdf image" data-keywords="pdf maker merge images photos document combine a4 letter">
-            <div class="tool-card-top">
-              <div class="tool-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </div>
-              <span class="badge">jsPDF</span>
-            </div>
-            <h3>PDF Maker</h3>
-            <p>Combine multiple images into a single PDF document. Reorder pages visually, pick page size, margins, and orientation.</p>
-            <div class="tool-card-foot">
-              <span>Open tool</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
+          <a class="tool-card" href="app.html#compress">
+            <div class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
+            <div><h3>Photo Compressor</h3><p>Resize and shrink JPG, WebP, or PNG.</p></div>
           </a>
 
-          <a class="tool-card reveal" href="app.html#unlock" data-category="pdf privacy" data-keywords="pdf unlock decrypt password remove protection qpdf wasm">
-            <div class="tool-card-top">
-              <div class="tool-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-              </div>
-              <span class="badge badge-accent">WASM</span>
-            </div>
-            <h3>PDF Unlock</h3>
-            <p>Remove open-password protection from PDFs you own using local qpdf WebAssembly decryption. Supports up to 25 MB.</p>
-            <div class="tool-card-foot">
-              <span>Open tool</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
+          <a class="tool-card" href="app.html#maker">
+            <div class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div><h3>PDF Maker</h3><p>Combine images into one PDF file.</p></div>
           </a>
 
-          <a class="tool-card reveal" href="app.html#compress" data-category="image" data-keywords="compress reduce size photo resize jpg webp png quality">
-            <div class="tool-card-top">
-              <div class="tool-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-              </div>
-              <span class="badge badge-accent">Local</span>
-            </div>
-            <h3>Photo Size Reduction</h3>
-            <p>Shrink large images with quick resolution presets, format conversion (WebP/JPG/PNG), and instant savings readouts.</p>
-            <div class="tool-card-foot">
-              <span>Open tool</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
+          <a class="tool-card" href="app.html#unlock">
+            <div class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></div>
+            <div><h3>PDF Unlock</h3><p>Remove password from PDFs you own.</p></div>
           </a>
 
-          <a class="tool-card reveal" href="app.html#fingerprint" data-category="image privacy" data-keywords="fingerprint hash sha256 ahash perceptual compare integrity">
-            <div class="tool-card-top">
-              <div class="tool-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"/></svg>
-              </div>
-              <span class="badge badge-accent">Local</span>
-            </div>
-            <h3>Image Fingerprint Inspector</h3>
-            <p>Generate SHA-256 and 8×8 perceptual hashes (aHash), copy them in one click, and visually compare two images.</p>
-            <div class="tool-card-foot">
-              <span>Open tool</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
+          <a class="tool-card" href="app.html#fingerprint">
+            <div class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M5 19.5C5.5 18 6 15 6 12"/></svg></div>
+            <div><h3>Image Fingerprint</h3><p>Check SHA-256 and visual similarity.</p></div>
           </a>
 
-          <a class="tool-card reveal" href="app.html#watermark" data-category="image" data-keywords="watermark remover ai inpainting lama batch brush">
-            <div class="tool-card-top">
-              <div class="tool-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              </div>
-              <span class="badge badge-amber">AI / WebGPU</span>
-            </div>
-            <h3>AI Watermark Studio</h3>
-            <p>Repair visible marks on authorized images with brush/box masking, batch subtraction, PatchMatch, and LaMa AI inpainting.</p>
-            <div class="tool-card-foot">
-              <span>Open studio</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
+          <a class="tool-card" href="app.html#watermark">
+            <div class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <div><h3>Watermark Studio</h3><p>Repair visible marks on your images.</p></div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Privacy Standard -->
-    <section class="section section-alt" id="privacy">
-      <div class="container">
-        <div class="split-panel reveal">
-          <div>
-            <div class="eyebrow">Privacy by design</div>
-            <h2>Your files stay on your device.</h2>
-            <p>
-              Supported processing tools execute directly inside your browser tab using Canvas, Web Crypto, and WebAssembly APIs. Some tools fetch open-source libraries or AI model weights from a CDN on first use, while your actual image or PDF bytes never need to be uploaded to a SCORPIO server.
-            </p>
-          </div>
-          <div class="feature-list">
-            <div class="feature-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              <h4>Client-side engines</h4>
-              <span>Zero server upload required for supported tools.</span>
-            </div>
-            <div class="feature-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <h4>Instant feedback</h4>
-              <span>Live previews, savings metrics, and copyable hashes.</span>
-            </div>
-            <div class="feature-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              <h4>Mobile friendly</h4>
-              <span>Ergonomic touch controls built for Android and iOS.</span>
-            </div>
-            <div class="feature-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <h4>Honest claims</h4>
-              <span>Metadata cleaning does not remove invisible watermarks or C2PA credentials.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="section" id="how">
-      <div class="container">
-        <div class="section-header center">
-          <div class="eyebrow">How it works</div>
-          <h2>From file to finished in three steps.</h2>
-          <p>No software installation, no account walls for core tools, no waiting in server queues.</p>
-        </div>
-        <div class="steps-grid">
-          <article class="step-card reveal">
-            <div class="step-num">01</div>
-            <h3>Pick a utility</h3>
-            <p>Choose from image enhancement, compression, metadata cleaning, PDF tools, fingerprinting, or watermark repair.</p>
-          </article>
-          <article class="step-card reveal">
-            <div class="step-num">02</div>
-            <h3>Drop your file &amp; adjust</h3>
-            <p>Drag and drop from your desktop or tap to pick on mobile. Tune settings with real-time visual feedback.</p>
-          </article>
-          <article class="step-card reveal">
-            <div class="step-num">03</div>
-            <h3>Download cleanly</h3>
-            <p>Save the processed file straight to your device and verify dimensions, file size, or hashes immediately.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section section-alt" id="faq">
-      <div class="container">
-        <div class="section-header center">
-          <div class="eyebrow">FAQ</div>
-          <h2>Common questions.</h2>
-        </div>
-        <div class="faq-list reveal">
-          <details open>
-            <summary>Do I need to install an app?</summary>
-            <p>No. SCORPIO TOOLS runs in any modern mobile or desktop browser including Chrome, Edge, Safari, and Firefox.</p>
-          </details>
-          <details>
-            <summary>Are my files uploaded to a server?</summary>
-            <p>No for all supported local tools. PDF Maker loads jsPDF from a CDN, PDF Unlock loads qpdf WebAssembly from a CDN, and AI Watermark Studio caches the optional LaMa model (~208 MB) in your browser on first use.</p>
-          </details>
-          <details>
-            <summary>Does metadata cleaning remove invisible AI watermarks?</summary>
-            <p>No. Re-encoding removes many standard embedded metadata fields such as EXIF, GPS, and camera tags, but does not remove invisible watermarks, AI provenance credentials (like C2PA or SynthID), or platform-side records.</p>
-          </details>
-          <details>
-            <summary>Does PDF Unlock crack unknown passwords?</summary>
-            <p>No. It only removes open-password protection from PDFs you own or are authorized to edit when you already know the correct password.</p>
-          </details>
-          <details>
-            <summary>Can I use SCORPIO TOOLS on Android or iPhone?</summary>
-            <p>Yes. Every layout and tool control adapts cleanly to narrow viewports and touch input, subject to device memory for very large images or PDFs.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRO Pricing -->
+    <!-- Compact PRO -->
     <section class="section" id="pro">
       <div class="container">
-        <div class="section-header center">
-          <div class="eyebrow">SCORPIO PRO</div>
-          <h2>Simple, transparent membership.</h2>
-          <p>Core browser tools stay free with no account required. Upgrade to PRO whenever you want membership access.</p>
-        </div>
-        <div class="pricing-grid">
-          <article class="price-card reveal">
-            <div class="price-card-head">
-              <h3>PRO Monthly</h3>
+        <h2 class="section-title">SCORPIO PRO</h2>
+        <div class="pro-row">
+          <div class="pro-card">
+            <div>
+              <h3>Monthly</h3>
+              <div class="pro-price">₹99 <small>/ month</small></div>
             </div>
-            <div class="price-amount">₹99 <small>/ month</small></div>
-            <p>Flexible recurring subscription billed monthly through Razorpay.</p>
-            <ul class="price-features">
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Full SCORPIO PRO member access</li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Email OTP sign-in across devices</li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Cancel per checkout terms</li>
-            </ul>
-            <button class="btn btn-lg" type="button" data-subscribe="monthly">Subscribe Monthly</button>
-          </article>
-
-          <article class="price-card featured reveal">
-            <div class="price-card-head">
-              <h3>PRO Yearly</h3>
-              <span class="badge badge-amber">Save 33%</span>
+            <button class="btn" type="button" data-subscribe="monthly">Subscribe</button>
+          </div>
+          <div class="pro-card featured">
+            <div>
+              <h3>Yearly</h3>
+              <div class="pro-price">₹799 <small>/ year</small></div>
             </div>
-            <div class="price-amount">₹799 <small>/ year</small></div>
-            <p>Best value for uninterrupted year-round SCORPIO PRO membership.</p>
-            <ul class="price-features">
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Everything in Monthly PRO</li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Equivalent to ~₹67 / month</li>
-              <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Priority access to new utilities</li>
-            </ul>
-            <button class="btn btn-primary btn-lg" type="button" data-subscribe="yearly">Subscribe Yearly</button>
-          </article>
+            <button class="btn btn-primary" type="button" data-subscribe="yearly">Subscribe</button>
+          </div>
         </div>
-        <p class="pricing-note">Payments are processed by Razorpay. Activation is confirmed automatically via webhook. Never share your OTP.</p>
-      </div>
-    </section>
-
-    <!-- Bottom CTA -->
-    <section class="container" style="padding-bottom: 84px;">
-      <div class="cta-banner reveal">
-        <div>
-          <h2>Ready to get more done?</h2>
-          <p>Open the workspace and process your next image or PDF in seconds.</p>
+        <div class="pro-foot">
+          <span>Free tools need no account. Payments via Razorpay.</span>
+          <button class="link-btn" type="button" id="openLoginBtn">Already PRO? Sign in</button>
         </div>
-        <a class="btn btn-primary btn-lg" href="app.html">Open Workspace →</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="#home">
-            <span class="brand-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M3 7l9 5 9-5"/></svg>
-            </span>
-            <span class="brand-text"><span>SCORPIO</span><small>TOOLS</small></span>
-          </a>
-          <p>Practical, privacy-first image and PDF utilities built to run directly in your browser.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Image Tools</h4>
-          <a href="app.html#enhance">Photo Enhancer</a>
-          <a href="app.html#compress">Size Reduction</a>
-          <a href="app.html#metadata">Metadata Remover</a>
-          <a href="app.html#watermark">Watermark Studio</a>
-        </div>
-        <div class="footer-col">
-          <h4>Documents &amp; Check</h4>
-          <a href="app.html#maker">PDF Maker</a>
-          <a href="app.html#unlock">PDF Unlock</a>
-          <a href="app.html#fingerprint">Image Fingerprint</a>
-        </div>
-        <div class="footer-col">
-          <h4>Platform</h4>
-          <a href="#privacy">Privacy</a>
-          <a href="#how">How it works</a>
-          <a href="#faq">FAQ</a>
-          <a href="#pro">SCORPIO PRO</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> SCORPIO TOOLS. All rights reserved.</span>
-        <span>Built for simple, smarter browser workflows.</span>
-      </div>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> SCORPIO TOOLS</span>
+      <span>Private, browser-based utilities.</span>
     </div>
   </footer>
 
-  <!-- Subscribe Modal (replaces prompt/alert) -->
+  <!-- Subscribe Modal -->
   <div class="modal-backdrop" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
       <h3 id="subModalTitle">Start SCORPIO PRO</h3>
-      <p class="modal-sub" id="subModalDesc">Enter your email address to continue to secure Razorpay checkout.</p>
+      <p class="modal-sub">Enter your email to continue to Razorpay checkout.</p>
       <label class="field-label" for="subEmail">Email address</label>
       <input class="input" id="subEmail" type="email" autocomplete="email" placeholder="you@example.com">
       <div class="modal-actions">
         <button class="btn" type="button" data-close-modal>Cancel</button>
-        <button class="btn btn-primary" type="button" id="subSubmitBtn">Continue to Checkout</button>
+        <button class="btn btn-primary" type="button" id="subSubmitBtn">Continue</button>
       </div>
       <div class="modal-status" id="subStatus" aria-live="polite"></div>
     </div>
@@ -1606,17 +502,17 @@
   <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
-      <h3 id="loginModalTitle">SCORPIO PRO Login</h3>
-      <p class="modal-sub">Sign in with a one-time password sent to your registered subscription email.</p>
-      <label class="field-label" for="proLoginEmail">Registered email</label>
-      <input class="input" id="proLoginEmail" type="email" autocomplete="email" placeholder="Enter your subscription email">
+      <h3 id="loginModalTitle">PRO Sign In</h3>
+      <p class="modal-sub">Use your subscription email to receive a one-time code.</p>
+      <label class="field-label" for="proLoginEmail">Email address</label>
+      <input class="input" id="proLoginEmail" type="email" autocomplete="email" placeholder="you@example.com">
       <div id="proOtpRow" style="display:none; margin-top:14px;">
         <label class="field-label" for="proOtp">6-digit OTP</label>
         <input class="input" id="proOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
       </div>
       <div class="modal-actions">
-        <button class="btn btn-primary" type="button" id="proSendOtp">Send login OTP</button>
-        <button class="btn btn-primary" type="button" id="proVerifyOtp" style="display:none;">Verify &amp; Login</button>
+        <button class="btn btn-primary" type="button" id="proSendOtp">Send OTP</button>
+        <button class="btn btn-primary" type="button" id="proVerifyOtp" style="display:none;">Verify</button>
       </div>
       <div class="modal-status" id="proLoginStatus" aria-live="polite"></div>
     </div>
@@ -1628,216 +524,64 @@
     const SCORPIO_BILLING_API = 'https://scorpio-tools-billing.krishnainfotech1210.workers.dev';
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Toast helper
-    function showToast(message, type = 'info') {
+    function showToast(msg, type = 'info') {
       const box = document.getElementById('toasts');
       const el = document.createElement('div');
       el.className = 'toast ' + type;
       el.innerHTML = '<span class="toast-dot"></span><span></span>';
-      el.lastChild.textContent = message;
+      el.lastChild.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(8px)';
-        el.style.transition = 'opacity 0.2s, transform 0.2s';
-        setTimeout(() => el.remove(), 220);
-      }, 4000);
+      setTimeout(() => el.remove(), 3500);
     }
 
-    // Theme toggle
-    const themeBtn = document.querySelector('[data-theme-toggle]');
-    function applyTheme(theme) {
-      document.documentElement.classList.toggle('light-theme', theme === 'light');
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8fa' : '#080c11');
-      try { localStorage.setItem('scorpio_theme', theme); } catch (e) {}
-    }
-    themeBtn?.addEventListener('click', () => {
-      const next = document.documentElement.classList.contains('light-theme') ? 'dark' : 'light';
-      applyTheme(next);
+    // Theme
+    document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+      const light = !document.documentElement.classList.contains('light-theme');
+      document.documentElement.classList.toggle('light-theme', light);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f6f8fa' : '#080c11');
+      try { localStorage.setItem('scorpio_theme', light ? 'light' : 'dark'); } catch (e) {}
     });
 
-    // Mobile nav
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn?.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuBtn?.setAttribute('aria-expanded', 'false');
-    }));
-
-    // Interactive Hero Preview Tabs
-    const previews = {
-      compress: {
-        title: 'Photo Size Reduction',
-        desc: 'Resize and recompress JPG, WebP, or PNG with live savings metrics.',
-        badge: 'Local',
-        metrics: [['Original', '4.2 MB', false], ['Output', '860 KB', true], ['Saved', '−79%', true]],
-        label: 'Size reduction',
-        pct: 79,
-        engine: 'Canvas API',
-        href: 'app.html#compress'
-      },
-      enhance: {
-        title: 'Photo Quality Enhancer',
-        desc: 'Tune brightness, contrast, saturation, and sharpness with instant preview.',
-        badge: 'Live Preview',
-        metrics: [['Contrast', '+14%', true], ['Sharpness', 'Lvl 2', false], ['Export', 'WebP 92%', false]],
-        label: 'Clarity adjustment',
-        pct: 68,
-        engine: '2D Convolution',
-        href: 'app.html#enhance'
-      },
-      metadata: {
-        title: 'AI Metadata Remover',
-        desc: 'Re-encode images to drop ordinary EXIF, GPS, and camera tags.',
-        badge: 'Local',
-        metrics: [['EXIF / GPS', 'Stripped', true], ['Dimensions', 'Kept', false], ['Uploads', '0 bytes', true]],
-        label: 'Local re-encoding',
-        pct: 100,
-        engine: 'Canvas Export',
-        href: 'app.html#metadata'
-      },
-      maker: {
-        title: 'PDF Maker',
-        desc: 'Combine multiple photos into one ordered PDF document.',
-        badge: 'jsPDF',
-        metrics: [['Pages', '6 images', false], ['Layout', 'A4 Portrait', false], ['Margins', 'Small', true]],
-        label: 'Document assembly',
-        pct: 100,
-        engine: 'jsPDF Engine',
-        href: 'app.html#maker'
-      },
-      fingerprint: {
-        title: 'Image Fingerprint',
-        desc: 'Compute SHA-256 and 8×8 perceptual hashes to verify or compare images.',
-        badge: 'Local',
-        metrics: [['SHA-256', '64 hex', false], ['aHash', '16 hex', false], ['Match', '96.9%', true]],
-        label: 'Visual similarity',
-        pct: 97,
-        engine: 'Web Crypto API',
-        href: 'app.html#fingerprint'
-      }
-    };
-
-    document.querySelectorAll('.preview-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.preview-tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-        tab.setAttribute('aria-selected', 'true');
-        const p = previews[tab.dataset.preview];
-        if (!p) return;
-        document.getElementById('pvTitle').textContent = p.title;
-        document.getElementById('pvDesc').textContent = p.desc;
-        document.getElementById('pvBadge').textContent = p.badge;
-        document.getElementById('pvMetrics').innerHTML = p.metrics.map(
-          ([k, v, hi]) => `<div class="metric-box${hi ? ' highlight' : ''}"><small>${k}</small><strong>${v}</strong></div>`
-        ).join('');
-        document.getElementById('pvBarLabel').textContent = p.label;
-        document.getElementById('pvBarFill').style.width = p.pct + '%';
-        document.getElementById('pvBarPct').textContent = p.pct + '%';
-        document.getElementById('pvEngine').textContent = p.engine;
-        document.getElementById('pvLink').href = p.href;
+    // 3D cube pointer tilt (desktop)
+    const cubeStage = document.getElementById('cubeStage');
+    if (cubeStage && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cubeStage.addEventListener('pointermove', e => {
+        const r = cubeStage.getBoundingClientRect();
+        cubeStage.style.transform = `rotateY(${((e.clientX - r.left) / r.width - 0.5) * 9}deg) rotateX(${-((e.clientY - r.top) / r.height - 0.5) * 7}deg)`;
       });
-    });
-
-    // Toolkit Filter & Live Search
-    let activeFilter = 'all';
-    const toolSearch = document.getElementById('toolSearch');
-    const toolCards = [...document.querySelectorAll('#toolGrid .tool-card')];
-
-    function filterTools() {
-      const q = (toolSearch.value || '').trim().toLowerCase();
-      let shown = 0;
-      toolCards.forEach(card => {
-        const cats = (card.dataset.category || '').split(' ');
-        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
-        const okCat = activeFilter === 'all' || cats.includes(activeFilter);
-        const okQuery = !q || text.includes(q);
-        const vis = okCat && okQuery;
-        card.hidden = !vis;
-        if (vis) shown++;
-      });
-      let empty = document.getElementById('toolEmpty');
-      if (!shown) {
-        if (!empty) {
-          empty = document.createElement('div');
-          empty.id = 'toolEmpty';
-          empty.className = 'tool-empty';
-          empty.textContent = 'No tools match your search. Try clearing the filter.';
-          document.getElementById('toolGrid').appendChild(empty);
-        }
-      } else if (empty) {
-        empty.remove();
-      }
+      cubeStage.addEventListener('pointerleave', () => { cubeStage.style.transform = ''; });
     }
 
-    document.querySelectorAll('.filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeFilter = btn.dataset.filter;
-        filterTools();
-      });
-    });
-    toolSearch?.addEventListener('input', filterTools);
+    // Modals
+    function openModal(id) { document.getElementById(id)?.classList.add('open'); }
+    function closeModals() { document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); }
+    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', closeModals));
+    document.querySelectorAll('.modal-backdrop').forEach(b => b.addEventListener('click', e => { if (e.target === b) closeModals(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 
-    // Reveal on scroll
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Modal helpers
-    function openModal(id) {
-      document.getElementById(id)?.classList.add('open');
-    }
-    function closeAllModals() {
-      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
-    }
-    document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeAllModals));
-    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-      backdrop.addEventListener('click', e => {
-        if (e.target === backdrop) closeAllModals();
-      });
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeAllModals();
-    });
-
-    // Subscribe modal
+    // Subscribe
     let pendingPlan = 'monthly';
     document.querySelectorAll('[data-subscribe]').forEach(btn => {
       btn.addEventListener('click', () => {
         pendingPlan = btn.dataset.subscribe;
-        document.getElementById('subModalTitle').textContent = pendingPlan === 'yearly' ? 'SCORPIO PRO Yearly (₹799/yr)' : 'SCORPIO PRO Monthly (₹99/mo)';
+        document.getElementById('subModalTitle').textContent = pendingPlan === 'yearly' ? 'PRO Yearly — ₹799/yr' : 'PRO Monthly — ₹99/mo';
         document.getElementById('subStatus').textContent = '';
-        document.getElementById('subStatus').className = 'modal-status';
         openModal('subscribeModal');
-        setTimeout(() => document.getElementById('subEmail').focus(), 80);
       });
     });
 
     document.getElementById('subSubmitBtn').addEventListener('click', async () => {
       const email = (document.getElementById('subEmail').value || '').trim().toLowerCase();
-      const status = document.getElementById('subStatus');
+      const s = document.getElementById('subStatus');
       const btn = document.getElementById('subSubmitBtn');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.textContent = 'Please enter a valid email address.';
-        status.className = 'modal-status err';
+        s.textContent = 'Enter a valid email address.';
+        s.className = 'modal-status err';
         return;
       }
       btn.disabled = true;
-      btn.textContent = 'Preparing checkout…';
-      status.textContent = 'Connecting to payment provider…';
-      status.className = 'modal-status';
+      s.textContent = 'Opening checkout…';
+      s.className = 'modal-status';
       try {
         const r = await fetch(SCORPIO_BILLING_API + '/api/subscribe', {
           method: 'POST',
@@ -1846,39 +590,29 @@
         });
         const d = await r.json();
         if (!r.ok) throw Error(d.error || 'Could not start subscription');
-        if (!d.checkout_url) throw Error('Checkout URL was not returned.');
+        if (!d.checkout_url) throw Error('Checkout URL missing.');
         location.href = d.checkout_url;
       } catch (e) {
-        status.textContent = e.message;
-        status.className = 'modal-status err';
+        s.textContent = e.message;
+        s.className = 'modal-status err';
         showToast(e.message, 'error');
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Continue to Checkout';
       }
     });
 
-    // PRO Login modal
-    document.getElementById('openLoginBtn')?.addEventListener('click', () => {
-      openModal('loginModal');
-      setTimeout(() => document.getElementById('proLoginEmail').focus(), 80);
-    });
-    document.getElementById('openLoginMobile')?.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuBtn?.setAttribute('aria-expanded', 'false');
-      openModal('loginModal');
-      setTimeout(() => document.getElementById('proLoginEmail').focus(), 80);
-    });
+    // Login
+    document.getElementById('openLoginBtn')?.addEventListener('click', () => openModal('loginModal'));
 
     document.getElementById('proSendOtp').addEventListener('click', async () => {
       const email = (document.getElementById('proLoginEmail').value || '').trim().toLowerCase();
       const s = document.getElementById('proLoginStatus');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        s.textContent = 'Please enter your registered email address.';
+        s.textContent = 'Enter your registered email.';
         s.className = 'modal-status err';
         return;
       }
-      s.textContent = 'Checking subscription and sending OTP…';
+      s.textContent = 'Sending OTP…';
       s.className = 'modal-status';
       try {
         const r = await fetch(SCORPIO_BILLING_API + '/api/send-otp', {
@@ -1890,8 +624,8 @@
         if (!r.ok) throw Error(d.error || 'Could not send OTP');
         document.getElementById('proOtpRow').style.display = 'block';
         document.getElementById('proVerifyOtp').style.display = 'inline-flex';
-        document.getElementById('proSendOtp').textContent = 'Resend OTP';
-        s.textContent = d.message || 'OTP sent. Check your inbox and spam folder.';
+        document.getElementById('proSendOtp').textContent = 'Resend';
+        s.textContent = d.message || 'OTP sent. Check your email.';
         s.className = 'modal-status ok';
       } catch (e) {
         s.textContent = e.message;
@@ -1908,8 +642,7 @@
         s.className = 'modal-status err';
         return;
       }
-      s.textContent = 'Verifying OTP…';
-      s.className = 'modal-status';
+      s.textContent = 'Verifying…';
       try {
         const r = await fetch(SCORPIO_BILLING_API + '/api/verify-otp', {
           method: 'POST',
@@ -1917,30 +650,16 @@
           body: JSON.stringify({ email, otp })
         });
         const d = await r.json();
-        if (!r.ok) throw Error(d.error || 'OTP verification failed');
+        if (!r.ok) throw Error(d.error || 'Verification failed');
         localStorage.setItem('scorpio_pro_token', d.token);
-        s.textContent = 'Login successful. Your SCORPIO PRO session is active.';
+        s.textContent = 'Signed in ✓';
         s.className = 'modal-status ok';
-        document.getElementById('proVerifyOtp').textContent = 'Logged in ✓';
-        showToast('SCORPIO PRO session activated.', 'success');
+        showToast('PRO session active.', 'success');
       } catch (e) {
         s.textContent = e.message;
         s.className = 'modal-status err';
       }
     });
-    // 3D cube pointer tilt (desktop only)
-    const cubeStage = document.getElementById('cubeStage');
-    if (cubeStage && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      cubeStage.addEventListener('pointermove', e => {
-        const r = cubeStage.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        cubeStage.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 7}deg)`;
-      });
-      cubeStage.addEventListener('pointerleave', () => {
-        cubeStage.style.transform = '';
-      });
-    }
   </script>
 </body>
 </html>

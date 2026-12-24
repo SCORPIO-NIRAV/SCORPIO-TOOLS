@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080c11">
-  <meta name="description" content="SCORPIO TOOLS workspace — process images and PDFs locally inside your browser.">
+  <meta name="description" content="SCORPIO TOOLS workspace — simple, fast browser tools for images and PDFs.">
   <title>Workspace — SCORPIO TOOLS</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080c11'/%3E%3Cpath d='M16 6l8 4.6v9.2L16 24.4l-8-4.6v-9.2L16 6z' fill='none' stroke='%232dd4a0' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 24.4V15.2M8 10.6l8 4.6 8-4.6' fill='none' stroke='%232dd4a0' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,188 +19,84 @@
     } catch (e) {}
   </script>
   <style>
-    /* ======================================================================
-       App Shell & Workspace Styles
-       ====================================================================== */
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    .container { max-width: 780px; }
+    .container.wide { max-width: 1120px; }
 
-    .app-breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-left: 8px;
-      padding-left: 16px;
-      border-left: 1px solid var(--border);
-    }
-
-    .app-breadcrumb strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .shell {
-      flex: 1;
-      width: 100%;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 248px minmax(0, 1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    /* Sidebar Tool Rail */
-    .sidebar {
+    /* Clean sticky tool tabs */
+    .tool-tabs-wrap {
       position: sticky;
-      top: calc(var(--header-h) + 24px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .sidebar-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      padding: 8px 12px 6px;
-    }
-
-    .rail-item {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      text-align: left;
-      cursor: pointer;
-      transition: background-color 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
-    }
-
-    .rail-item:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .rail-item.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--text);
-    }
-
-    .rail-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: var(--radius-sm);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
-    }
-
-    .rail-item.active .rail-icon {
-      color: var(--accent);
-      border-color: var(--accent-border);
-      background: var(--bg);
-    }
-
-    .rail-meta {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .rail-meta b {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .rail-meta small {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Main Workspace Card */
-    .workspace {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 28px;
-      min-width: 0;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .workspace.watermark-mode {
-      padding: 20px;
-    }
-
-    .ws-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 20px;
-      margin-bottom: 24px;
+      top: var(--header-h);
+      z-index: 30;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
-    .ws-head h1 {
-      font-size: clamp(22px, 2.5vw, 28px);
+    .tool-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tool-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      scroll-snap-align: center;
+      transition: all 0.15s var(--ease);
+    }
+    .tab-btn:hover { color: var(--text); background: var(--surface); }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Main Workspace */
+    .ws-main {
+      padding: 32px 0 max(48px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .ws-title {
+      margin-bottom: 24px;
+    }
+    .ws-title h1 {
+      font-size: clamp(24px, 4vw, 30px);
       font-weight: 800;
-      letter-spacing: -0.025em;
       margin-bottom: 6px;
     }
-
-    .ws-head p {
-      font-size: 13.5px;
+    .ws-title p {
+      font-size: 14px;
       color: var(--text-secondary);
-      max-width: 640px;
     }
 
-    /* Two-column tool layout */
-    .tool-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .tool-panel {
+    .stack {
       display: flex;
       flex-direction: column;
       gap: 18px;
-      min-width: 0;
     }
 
-    /* Dropzone */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Minimal Dropzone */
     .dropzone {
       position: relative;
       display: flex;
@@ -208,21 +104,19 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 10px;
-      padding: 32px 20px;
+      gap: 6px;
+      padding: 40px 20px;
       border-radius: var(--radius-lg);
       border: 1.5px dashed var(--border-strong);
-      background: var(--bg-subtle);
+      background: var(--surface);
       cursor: pointer;
-      transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+      transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
     }
-
     .dropzone:hover,
     .dropzone.dragover {
       border-color: var(--accent);
       background: var(--accent-soft);
     }
-
     .dropzone input[type="file"] {
       position: absolute;
       inset: 0;
@@ -231,269 +125,125 @@
       width: 100%;
       height: 100%;
     }
+    .dropzone strong { font-size: 15px; color: var(--text); }
+    .dropzone span { font-size: 13px; color: var(--text-muted); }
 
-    .dropzone-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-md);
+    /* Preview Area */
+    .preview-box {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-    }
-
-    .dropzone strong {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .dropzone span {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    /* Compact File Pill */
-    .file-chip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-    }
-
-    .file-chip-info {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .file-chip-info b {
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .file-chip-info small {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* Controls Grid */
-    .control-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .control-card {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       padding: 14px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 10px;
     }
-
-    .preset-row {
+    .preview-box img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+    }
+    .preview-bar {
+      width: 100%;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .preview-tag {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 12, 17, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
     }
 
-    .preset-btn {
-      height: 30px;
-      padding: 0 11px;
+    /* Simple flat slider/field rows */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      height: 36px;
+      padding: 0 14px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s var(--ease);
     }
-
-    .preset-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
-    .preset-btn.active {
+    .chip-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent-border);
       color: var(--accent);
     }
 
-    .action-row {
+    .actions {
       display: flex;
+      gap: 10px;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
     }
+    .actions .btn-primary { flex: 1; min-width: 180px; }
 
-    .action-row .btn-primary {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    /* Preview Canvas Box */
-    .preview-stage {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      min-height: 280px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .preview-stage img {
-      max-width: 100%;
-      max-height: 380px;
-      border-radius: var(--radius-sm);
-      object-fit: contain;
-      display: block;
-    }
-
-    .preview-empty {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-      padding: 24px 12px;
-    }
-
-    .preview-empty svg {
-      margin-bottom: 10px;
-      opacity: 0.45;
-    }
-
-    .preview-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      background: rgba(8, 12, 17, 0.78);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 500;
-      backdrop-filter: blur(6px);
-    }
-
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      width: 100%;
-    }
-
-    .stat-tile {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px;
-    }
-
-    .stat-tile small {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .stat-tile strong {
-      font-family: var(--font-mono);
+    .status {
       font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      word-break: break-word;
-    }
-
-    .stat-tile.good strong { color: var(--accent); }
-    .stat-tile.warn strong { color: var(--amber); }
-
-    /* Status & Progress */
-    .status-line {
-      font-size: 13px;
       color: var(--text-secondary);
       min-height: 20px;
+    }
+    .status.ok { color: var(--accent); font-weight: 600; }
+    .status.err { color: var(--danger); font-weight: 500; }
+
+    .note {
+      font-size: 12.5px;
+      color: var(--text-muted);
       line-height: 1.5;
     }
-    .status-line.ok { color: var(--accent); font-weight: 500; }
-    .status-line.err { color: var(--danger); font-weight: 500; }
 
-    .progress-bar {
+    .prog {
       width: 100%;
       height: 6px;
       border-radius: 99px;
       background: var(--border);
       overflow: hidden;
     }
-
-    .progress-bar > span {
+    .prog > span {
       display: block;
       height: 100%;
       width: 0;
       background: var(--accent);
-      border-radius: 99px;
       transition: width 0.2s var(--ease);
     }
+    .prog.over > span { background: var(--danger); }
 
-    .progress-bar.over > span {
-      background: var(--danger);
-    }
-
-    /* PDF Maker Thumbnail Grid */
+    /* PDF thumbnails */
     .thumb-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
       gap: 10px;
-      width: 100%;
     }
-
     .thumb-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
-
-    .thumb-img-wrap {
+    .thumb-img {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: var(--bg);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
+      background: var(--bg-subtle);
     }
-
-    .thumb-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .thumb-page {
+    .thumb-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-num {
       position: absolute;
       top: 6px;
       left: 6px;
@@ -501,272 +251,107 @@
       border-radius: 6px;
       background: rgba(8, 12, 17, 0.78);
       color: #fff;
+      font-size: 10.5px;
       font-family: var(--font-mono);
-      font-size: 10px;
     }
-
-    .thumb-actions {
+    .thumb-btns {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding: 5px 6px;
-      gap: 4px;
+      padding: 5px;
       border-top: 1px solid var(--border);
     }
-
-    .thumb-actions button {
+    .thumb-btns button {
+      width: 30px;
+      height: 28px;
       border: 0;
+      border-radius: 6px;
       background: var(--surface-elevated);
       color: var(--text-secondary);
-      border-radius: 6px;
-      width: 26px;
-      height: 24px;
-      display: grid;
-      place-items: center;
       cursor: pointer;
-      font-size: 12px;
     }
+    .thumb-btns button:disabled { opacity: 0.3; cursor: not-allowed; }
+    .thumb-btns button.del:hover { background: var(--danger-soft); color: var(--danger); }
 
-    .thumb-actions button:hover:not(:disabled) {
-      background: var(--surface-hover);
-      color: var(--text);
-    }
-
-    .thumb-actions button:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .thumb-actions button.del:hover {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    /* Password wrapper */
-    .pass-wrap {
-      position: relative;
-    }
-    .pass-wrap input {
-      padding-right: 44px;
-    }
-    .pass-toggle {
+    /* Password field */
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-right: 46px; }
+    .pass-eye {
       position: absolute;
       right: 6px;
       top: 50%;
       transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border: 0;
       background: transparent;
       color: var(--text-muted);
+      cursor: pointer;
       display: grid;
       place-items: center;
-      cursor: pointer;
-      border-radius: var(--radius-sm);
-    }
-    .pass-toggle:hover {
-      color: var(--text);
-      background: var(--surface-hover);
     }
 
-    /* Hash Copy Card */
-    .hash-card {
-      background: var(--bg-subtle);
+    /* Fingerprint */
+    .hash-box {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 13px 14px;
-      width: 100%;
+      padding: 12px 14px;
     }
-
-    .hash-head {
+    .hash-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .hash-head span {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      margin-bottom: 4px;
+      font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
-
-    .hash-value {
+    .hash-val {
       font-family: var(--font-mono);
       font-size: 12.5px;
-      color: var(--text);
       word-break: break-all;
-      line-height: 1.5;
+      color: var(--text);
     }
-
+    .fp-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .ahash-grid {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       gap: 3px;
-      width: 136px;
-      height: 136px;
-      padding: 8px;
-      background: var(--bg);
+      width: 120px;
+      height: 120px;
+      padding: 6px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      flex-shrink: 0;
     }
-
-    .ahash-cell {
-      border-radius: 2px;
-      background: var(--surface-elevated);
-    }
-
-    .ahash-cell.on {
-      background: var(--accent);
-    }
-
-    .fp-visual-row {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
+    .ahash-cell { border-radius: 2px; background: var(--surface-elevated); }
+    .ahash-cell.on { background: var(--accent); }
 
     /* Watermark iframe */
     .wm-frame {
       display: block;
       width: 100%;
-      height: min(920px, calc(100vh - 150px));
-      min-height: 680px;
+      height: min(860px, calc(100dvh - 180px));
+      min-height: 540px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      background: var(--bg-subtle);
-    }
-
-    /* Responsive */
-    @media (max-width: 980px) {
-      .shell {
-        grid-template-columns: 1fr;
-        padding: 12px 14px max(28px, env(safe-area-inset-bottom, 0px));
-        gap: 14px;
-      }
-
-      /* Sticky horizontal snap-scroll tool switcher */
-      .sidebar {
-        position: sticky;
-        top: calc(var(--header-h) + 8px);
-        z-index: 25;
-        flex-direction: row;
-        overflow-x: auto;
-        padding: 6px;
-        gap: 6px;
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-sm);
-        scrollbar-width: none;
-        scroll-snap-type: x proximity;
-        -webkit-overflow-scrolling: touch;
-      }
-      .sidebar::-webkit-scrollbar { display: none; }
-      .sidebar-label { display: none; }
-      .rail-item {
-        width: auto;
-        flex: 0 0 auto;
-        min-height: 44px;
-        padding: 7px 12px 7px 8px;
-        scroll-snap-align: center;
-      }
-      .rail-meta small { display: none; }
-      .tool-layout {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
+      background: var(--surface);
     }
 
     @media (max-width: 680px) {
-      .sidebar {
-        top: calc(58px + env(safe-area-inset-top, 0px) + 6px);
-      }
-      .app-breadcrumb { display: none; }
-      .workspace {
-        padding: 18px 14px;
-        border-radius: var(--radius-lg);
-      }
-      .workspace.watermark-mode {
-        padding: 12px 10px;
-      }
-      .ws-head {
-        padding-bottom: 14px;
-        margin-bottom: 16px;
-        gap: 10px;
-      }
-      .ws-head h1 { font-size: 21px; }
-      .ws-head p { font-size: 13px; }
-
-      .dropzone {
-        padding: 22px 16px;
-      }
-      .dropzone strong { font-size: 13.5px; }
-
-      .control-grid { grid-template-columns: 1fr; gap: 12px; }
-      .control-card { padding: 13px; }
-
-      .preset-row { gap: 7px; }
-      .preset-btn {
-        height: 42px;
-        padding: 0 14px;
-        font-size: 12.5px;
-      }
-
-      .action-row {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .action-row .btn,
-      .action-row .btn-primary {
-        width: 100%;
-      }
-
-      /* Bigger tap targets for PDF page reordering */
-      .thumb-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-      .thumb-actions button {
-        width: 38px;
-        height: 36px;
-        font-size: 14px;
-      }
-
-      .preview-stage {
-        min-height: 220px;
-        padding: 12px;
-      }
-      .preview-stage img {
-        max-height: 300px;
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .ahash-grid {
-        width: 120px;
-        height: 120px;
-      }
-
-      .wm-frame {
-        height: min(820px, calc(100dvh - 130px));
-        min-height: 520px;
-        border-radius: var(--radius-md);
-      }
-
-      .pass-toggle {
-        width: 40px;
-        height: 40px;
-      }
-      .pass-wrap input {
-        padding-right: 48px;
-      }
+      .tool-tabs-wrap { top: calc(58px + env(safe-area-inset-top, 0px)); }
+      .tab-btn { height: 42px; padding: 0 15px; }
+      .ws-main { padding: 20px 0 max(40px, env(safe-area-inset-bottom, 0px)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; }
+      .actions .btn { width: 100%; }
+      .chip-btn { height: 42px; }
+      .thumb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .thumb-btns button { width: 38px; height: 34px; }
+      .dropzone { padding: 30px 16px; }
+      .wm-frame { min-height: 520px; height: calc(100dvh - 160px); }
     }
   </style>
 </head>
@@ -774,23 +359,16 @@
   <div class="ambient-glow" aria-hidden="true"></div>
 
   <header class="site-header">
-    <div class="container header-inner" style="max-width: 1360px;">
-      <div style="display:flex; align-items:center;">
-        <a class="brand" href="index.html" aria-label="SCORPIO TOOLS home">
-          <span class="brand-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M3 7l9 5 9-5"/></svg>
-          </span>
-          <span class="brand-text"><span>SCORPIO</span><small>TOOLS</small></span>
-        </a>
-        <div class="app-breadcrumb">
-          <span>Workspace</span>
-          <span>/</span>
-          <strong id="crumbTitle">AI Metadata Remover</strong>
-        </div>
-      </div>
+    <div class="container header-inner" style="max-width: 1120px;">
+      <a class="brand" href="index.html">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M3 7l9 5 9-5"/></svg>
+        </span>
+        <span class="brand-text"><span>SCORPIO</span><small>TOOLS</small></span>
+      </a>
 
       <div class="header-actions">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
@@ -799,82 +377,40 @@
     </div>
   </header>
 
-  <div class="shell">
-    <nav class="sidebar" aria-label="Workspace tools">
-      <div class="sidebar-label">Utilities</div>
-
-      <button class="rail-item" type="button" data-tool="metadata">
-        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <span class="rail-meta"><b>Metadata Remover</b><small>Clean standard EXIF</small></span>
-      </button>
-
-      <button class="rail-item" type="button" data-tool="enhance">
-        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
-        <span class="rail-meta"><b>Photo Enhancer</b><small>Live clarity &amp; tone</small></span>
-      </button>
-
-      <button class="rail-item" type="button" data-tool="compress">
-        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
-        <span class="rail-meta"><b>Photo Reduction</b><small>Resize &amp; compress</small></span>
-      </button>
-
-      <button class="rail-item" type="button" data-tool="maker">
-        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
-        <span class="rail-meta"><b>PDF Maker</b><small>Images to PDF</small></span>
-      </button>
-
-      <button class="rail-item" type="button" data-tool="unlock">
-        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></span>
-        <span class="rail-meta"><b>PDF Unlock</b><small>Authorized PDFs</small></span>
-      </button>
-
-      <button class="rail-item" type="button" data-tool="fingerprint">
-        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/></svg></span>
-        <span class="rail-meta"><b>Image Fingerprint</b><small>SHA-256 &amp; aHash</small></span>
-      </button>
-
-      <button class="rail-item" type="button" data-tool="watermark">
-        <span class="rail-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
-        <span class="rail-meta"><b>Watermark Studio</b><small>AI &amp; batch repair</small></span>
-      </button>
-    </nav>
-
-    <main class="workspace" id="workspace"></main>
+  <div class="tool-tabs-wrap">
+    <div class="container" style="max-width: 1120px;">
+      <nav class="tool-tabs" id="toolTabs" aria-label="Tools">
+        <button class="tab-btn" type="button" data-tool="metadata">Metadata</button>
+        <button class="tab-btn" type="button" data-tool="enhance">Enhance</button>
+        <button class="tab-btn" type="button" data-tool="compress">Compress</button>
+        <button class="tab-btn" type="button" data-tool="maker">PDF Maker</button>
+        <button class="tab-btn" type="button" data-tool="unlock">PDF Unlock</button>
+        <button class="tab-btn" type="button" data-tool="fingerprint">Fingerprint</button>
+        <button class="tab-btn" type="button" data-tool="watermark">Watermark</button>
+      </nav>
+    </div>
   </div>
+
+  <main class="ws-main">
+    <div class="container" id="wsWrap">
+      <section id="workspace"></section>
+    </div>
+  </main>
 
   <div class="toast-container" id="toasts" aria-live="polite"></div>
 
   <script>
     const ws = document.getElementById('workspace');
-    const crumbTitle = document.getElementById('crumbTitle');
+    const wsWrap = document.getElementById('wsWrap');
 
-    const toolNames = {
-      metadata: 'AI Metadata Remover',
-      enhance: 'Photo Quality Enhancer',
-      compress: 'Photo Size Reduction',
-      maker: 'PDF Maker',
-      unlock: 'PDF Unlock',
-      fingerprint: 'Image Fingerprint Inspector',
-      watermark: 'AI Watermark Studio'
-    };
-
-    const uploadIcon = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
-    const imageIcon = `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
-    const infoIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
-
-    function showToast(message, type = 'info') {
+    function showToast(msg, type = 'info') {
       const box = document.getElementById('toasts');
       const el = document.createElement('div');
       el.className = 'toast ' + type;
       el.innerHTML = '<span class="toast-dot"></span><span></span>';
-      el.lastChild.textContent = message;
+      el.lastChild.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(8px)';
-        el.style.transition = 'opacity 0.2s, transform 0.2s';
-        setTimeout(() => el.remove(), 220);
-      }, 3600);
+      setTimeout(() => el.remove(), 3500);
     }
 
     function download(blob, name) {
@@ -891,34 +427,21 @@
         const u = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => { URL.revokeObjectURL(u); resolve(img); };
-        img.onerror = () => { URL.revokeObjectURL(u); reject(new Error('Could not decode image.')); };
+        img.onerror = () => { URL.revokeObjectURL(u); reject(new Error('Could not read image.')); };
         img.src = u;
       });
     }
 
-    function canvasBlob(c, t, q) {
-      return new Promise(r => c.toBlob(r, t, q));
-    }
-
+    function canvasBlob(c, t, q) { return new Promise(r => c.toBlob(r, t, q)); }
     function fileSize(n) {
-      return n < 1024 ? n + ' B' : n < 1024 * 1024 ? (n / 1024).toFixed(1) + ' KB' : (n / 1024 / 1024).toFixed(2) + ' MB';
+      return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
     }
 
-    function bindDropzone(zoneEl, inputEl, onFiles) {
-      ['dragenter', 'dragover'].forEach(ev => zoneEl.addEventListener(ev, e => {
-        e.preventDefault();
-        zoneEl.classList.add('dragover');
-      }));
-      ['dragleave', 'drop'].forEach(ev => zoneEl.addEventListener(ev, e => {
-        e.preventDefault();
-        zoneEl.classList.remove('dragover');
-      }));
-      zoneEl.addEventListener('drop', e => {
-        if (e.dataTransfer?.files?.length) onFiles([...e.dataTransfer.files]);
-      });
-      inputEl.addEventListener('change', () => {
-        if (inputEl.files?.length) onFiles([...inputEl.files]);
-      });
+    function bindDrop(zone, input, onFiles) {
+      ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('dragover'); }));
+      ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('dragover'); }));
+      zone.addEventListener('drop', e => { if (e.dataTransfer?.files?.length) onFiles([...e.dataTransfer.files]); });
+      input.addEventListener('change', () => { if (input.files?.length) onFiles([...input.files]); });
     }
 
     async function computeHashes(file) {
@@ -927,1027 +450,563 @@
       const sha = [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2, '0')).join('');
       const im = await loadImage(file);
       const c = document.createElement('canvas');
-      c.width = 8;
-      c.height = 8;
+      c.width = 8; c.height = 8;
       const ctx = c.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(im, 0, 0, 8, 8);
       const d = ctx.getImageData(0, 0, 8, 8).data;
       const gray = [];
-      for (let i = 0; i < 64; i++) {
-        gray.push((d[i * 4] * 299 + d[i * 4 + 1] * 587 + d[i * 4 + 2] * 114) / 1000);
-      }
+      for (let i = 0; i < 64; i++) gray.push((d[i * 4] * 299 + d[i * 4 + 1] * 587 + d[i * 4 + 2] * 114) / 1000);
       const avg = gray.reduce((a, b) => a + b, 0) / 64;
       let bits = '';
       gray.forEach(v => bits += v >= avg ? '1' : '0');
       let ah = '';
       for (let i = 0; i < 64; i += 4) ah += parseInt(bits.slice(i, i + 4), 2).toString(16);
-      return { sha, ah, bits, width: im.naturalWidth, height: im.naturalHeight };
+      return { sha, ah, bits };
     }
 
     function hamming(a, b) {
-      let diff = 0;
-      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
-      return diff;
+      let d = 0;
+      for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) d++;
+      return d;
     }
 
     const templates = {
       metadata: `
-        <div class="ws-head">
-          <div>
-            <h1>AI Metadata Remover</h1>
-            <p>Inspect basic image details and re-encode a clean copy locally to strip ordinary EXIF, GPS, and camera metadata fields.</p>
-          </div>
-          <span class="badge badge-accent">On-device</span>
+        <div class="ws-title">
+          <h1>Metadata Remover</h1>
+          <p>Strip ordinary EXIF, GPS, and camera info locally.</p>
         </div>
-        <div class="tool-layout">
-          <div class="tool-panel">
-            <label class="dropzone" id="metaDrop">
-              <input id="metaFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp">
-              <div class="dropzone-icon">${uploadIcon}</div>
-              <strong>Drop an image here or click to browse</strong>
-              <span>JPG, PNG, WebP, or BMP</span>
-            </label>
-            <div class="control-card">
-              <label class="field-label" for="metaFormat">Output format</label>
-              <select class="select" id="metaFormat">
-                <option value="auto">Keep compatible format</option>
-                <option value="image/jpeg">JPG (smaller file)</option>
-                <option value="image/png">PNG (lossless)</option>
-                <option value="image/webp">WebP (modern)</option>
-              </select>
+        <div class="stack">
+          <label class="dropzone" id="metaDrop">
+            <input id="metaFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp">
+            <strong>Choose an image</strong>
+            <span>JPG, PNG, WebP, or BMP</span>
+          </label>
+          <div class="preview-box" id="metaBox" hidden>
+            <img id="metaPreview" alt="Selected image">
+            <div class="preview-bar">
+              <span id="metaInfo"></span>
+              <button class="btn btn-sm" type="button" id="metaChange">Change</button>
             </div>
-            <div class="action-row">
-              <button class="btn btn-primary btn-lg" id="metaRun" disabled>Clean metadata &amp; download</button>
-            </div>
-            <div class="status-line" id="metaStatus" aria-live="polite"></div>
-            <div class="callout">${infoIcon}<span>Re-encoding removes many ordinary metadata fields (like EXIF/GPS), but does not remove invisible watermarks, AI provenance credentials (C2PA/SynthID), or platform-side records.</span></div>
           </div>
-          <div class="tool-panel">
-            <div class="preview-stage" id="metaStage">
-              <div class="preview-empty">${imageIcon}<br>Select an image to inspect properties</div>
-              <img id="metaPreview" alt="Metadata preview" hidden>
-            </div>
-            <div class="stats-grid" id="metaStats" hidden></div>
+          <div class="field">
+            <label class="field-label" for="metaFormat">Output format</label>
+            <select class="select" id="metaFormat">
+              <option value="auto">Same compatible format</option>
+              <option value="image/jpeg">JPG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
           </div>
+          <button class="btn btn-primary btn-lg" id="metaRun" disabled>Clean &amp; Download</button>
+          <div class="status" id="metaStatus" aria-live="polite"></div>
+          <p class="note">Does not remove invisible watermarks, C2PA credentials, or platform records.</p>
         </div>
       `,
 
       enhance: `
-        <div class="ws-head">
-          <div>
-            <h1>Photo Quality Enhancer</h1>
-            <p>Adjust brightness, contrast, saturation, and sharpness with instant live preview. Hold Compare to inspect the original.</p>
-          </div>
-          <span class="badge badge-accent">Live Preview</span>
+        <div class="ws-title">
+          <h1>Photo Enhancer</h1>
+          <p>Adjust light, contrast, and color with live preview.</p>
         </div>
-        <div class="tool-layout">
-          <div class="tool-panel">
-            <label class="dropzone" id="enhDrop">
-              <input id="enhFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp">
-              <div class="dropzone-icon">${uploadIcon}</div>
-              <strong>Drop a photo here or click to browse</strong>
-              <span>JPG, PNG, WebP, or BMP · Up to 24 MP</span>
-            </label>
-            <div class="control-card">
-              <div class="field-label"><span>Quick presets</span></div>
-              <div class="preset-row">
-                <button class="preset-btn active" type="button" data-preset="reset">Original</button>
-                <button class="preset-btn" type="button" data-preset="pop">Auto Pop</button>
-                <button class="preset-btn" type="button" data-preset="crisp">Crisp Detail</button>
-                <button class="preset-btn" type="button" data-preset="bright">Brighten</button>
-                <button class="preset-btn" type="button" data-preset="bw">Mono B&amp;W</button>
-              </div>
+        <div class="stack">
+          <label class="dropzone" id="enhDrop">
+            <input id="enhFile" type="file" accept="image/jpeg,image/png,image/webp,image/bmp">
+            <strong>Choose a photo</strong>
+            <span>JPG, PNG, WebP, or BMP</span>
+          </label>
+          <div class="preview-box" id="enhBox" hidden>
+            <span class="preview-tag" id="enhTag">Edited</span>
+            <img id="enhPreview" alt="Enhanced preview">
+            <div class="preview-bar">
+              <button class="btn btn-sm" type="button" id="enhCompare">Hold for original</button>
+              <button class="btn btn-sm" type="button" id="enhChange">Change</button>
             </div>
-            <div class="control-grid">
-              <div class="control-card">
-                <label class="field-label" for="bright"><span>Brightness</span><output id="brightLabel">100%</output></label>
-                <input id="bright" type="range" min="70" max="140" value="100">
-              </div>
-              <div class="control-card">
-                <label class="field-label" for="contrast"><span>Contrast</span><output id="contrastLabel">100%</output></label>
-                <input id="contrast" type="range" min="70" max="145" value="100">
-              </div>
-              <div class="control-card">
-                <label class="field-label" for="sat"><span>Saturation</span><output id="satLabel">100%</output></label>
-                <input id="sat" type="range" min="0" max="160" value="100">
-              </div>
-              <div class="control-card">
-                <label class="field-label" for="sharp"><span>Sharpness (on export)</span><output id="sharpLabel">0</output></label>
-                <input id="sharp" type="range" min="0" max="3" value="0" step="1">
-              </div>
-            </div>
-            <div class="control-grid">
-              <div class="control-card">
-                <label class="field-label" for="enhFormat">Output format</label>
-                <select class="select" id="enhFormat">
-                  <option value="image/jpeg">JPG</option>
-                  <option value="image/webp">WebP</option>
-                  <option value="image/png">PNG</option>
-                </select>
-              </div>
-              <div class="control-card">
-                <label class="field-label" for="enhQuality"><span>Export quality</span><output id="enhQualityLabel">92%</output></label>
-                <input id="enhQuality" type="range" min="60" max="100" value="92">
-              </div>
-            </div>
-            <div class="action-row">
-              <button class="btn btn-primary btn-lg" id="enhRun" disabled>Enhance &amp; download</button>
-              <button class="btn btn-lg" type="button" id="enhReset">Reset</button>
-            </div>
-            <div class="status-line" id="enhStatus" aria-live="polite"></div>
           </div>
-          <div class="tool-panel">
-            <div class="preview-stage" id="enhStage">
-              <div class="preview-empty">${imageIcon}<br>Upload a photo to see live edits</div>
-              <span class="preview-badge" id="enhBadge" hidden>Enhanced</span>
-              <img id="enhPreview" alt="Enhanced preview" hidden>
-            </div>
-            <div class="action-row" style="justify-content: space-between;">
-              <button class="btn btn-sm" type="button" id="enhCompare" disabled>Hold to compare original</button>
-              <span class="field-value" id="enhDims"></span>
-            </div>
-            <div class="callout callout-info">${infoIcon}<span>Enhancement adjusts visual appearance only and does not alter AI provenance credentials or watermarks.</span></div>
+          <div class="preset-row">
+            <button class="chip-btn active" type="button" data-preset="reset">Original</button>
+            <button class="chip-btn" type="button" data-preset="pop">Pop</button>
+            <button class="chip-btn" type="button" data-preset="crisp">Crisp</button>
+            <button class="chip-btn" type="button" data-preset="bright">Bright</button>
+            <button class="chip-btn" type="button" data-preset="bw">B&amp;W</button>
           </div>
+          <div class="grid-2">
+            <div class="field"><label class="field-label" for="bright"><span>Brightness</span><output id="brightLabel">100%</output></label><input id="bright" type="range" min="70" max="140" value="100"></div>
+            <div class="field"><label class="field-label" for="contrast"><span>Contrast</span><output id="contrastLabel">100%</output></label><input id="contrast" type="range" min="70" max="145" value="100"></div>
+            <div class="field"><label class="field-label" for="sat"><span>Saturation</span><output id="satLabel">100%</output></label><input id="sat" type="range" min="0" max="160" value="100"></div>
+            <div class="field"><label class="field-label" for="sharp"><span>Sharpness</span><output id="sharpLabel">0</output></label><input id="sharp" type="range" min="0" max="3" value="0" step="1"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="enhFormat">Format</label>
+              <select class="select" id="enhFormat"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select>
+            </div>
+            <div class="field"><label class="field-label" for="enhQuality"><span>Quality</span><output id="enhQualityLabel">92%</output></label><input id="enhQuality" type="range" min="60" max="100" value="92"></div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary btn-lg" id="enhRun" disabled>Enhance &amp; Download</button>
+            <button class="btn btn-lg" type="button" id="enhReset">Reset</button>
+          </div>
+          <div class="status" id="enhStatus" aria-live="polite"></div>
         </div>
       `,
 
       compress: `
-        <div class="ws-head">
-          <div>
-            <h1>Photo Size Reduction</h1>
-            <p>Resize and recompress images locally with resolution presets and instant before/after file size metrics.</p>
-          </div>
-          <span class="badge badge-accent">On-device</span>
+        <div class="ws-title">
+          <h1>Photo Compressor</h1>
+          <p>Resize and reduce image file size locally.</p>
         </div>
-        <div class="tool-layout">
-          <div class="tool-panel">
-            <label class="dropzone" id="compDrop">
-              <input id="compFile" type="file" accept="image/*">
-              <div class="dropzone-icon">${uploadIcon}</div>
-              <strong>Drop a photo here or click to browse</strong>
-              <span>JPG, WebP, PNG, or BMP</span>
-            </label>
-            <div class="control-card">
-              <div class="field-label"><span>Quick width presets</span></div>
-              <div class="preset-row">
-                <button class="preset-btn" type="button" data-width="800">Compact (800px)</button>
-                <button class="preset-btn active" type="button" data-width="1200">Web (1200px)</button>
-                <button class="preset-btn" type="button" data-width="1920">HD (1920px)</button>
-                <button class="preset-btn" type="button" data-width="10000">Original</button>
-              </div>
+        <div class="stack">
+          <label class="dropzone" id="compDrop">
+            <input id="compFile" type="file" accept="image/*">
+            <strong>Choose a photo</strong>
+            <span>JPG, WebP, PNG, or BMP</span>
+          </label>
+          <div class="preview-box" id="compBox" hidden>
+            <img id="compPreview" alt="Compression preview">
+            <div class="preview-bar">
+              <span id="compInfo"></span>
+              <button class="btn btn-sm" type="button" id="compChange">Change</button>
             </div>
-            <div class="control-grid">
-              <div class="control-card">
-                <label class="field-label" for="compFormat">Output format</label>
-                <select class="select" id="compFormat">
-                  <option value="image/webp">WebP (smallest)</option>
-                  <option value="image/jpeg">JPG (compatible)</option>
-                  <option value="image/png">PNG (lossless)</option>
-                </select>
-              </div>
-              <div class="control-card">
-                <label class="field-label" for="maxWidth">Max width (px)</label>
-                <input class="input" id="maxWidth" type="number" min="100" max="10000" value="1200">
-              </div>
-            </div>
-            <div class="control-card">
-              <label class="field-label" for="quality"><span>Compression quality</span><output id="qualityLabel">78%</output></label>
-              <input id="quality" type="range" min="20" max="95" value="78">
-            </div>
-            <div class="action-row">
-              <button class="btn btn-primary btn-lg" id="compressRun" disabled>Compress &amp; download</button>
-            </div>
-            <div class="status-line" id="compStatus" aria-live="polite"></div>
           </div>
-          <div class="tool-panel">
-            <div class="preview-stage" id="compStage">
-              <div class="preview-empty">${imageIcon}<br>Preview appears here</div>
-              <img id="compPreview" alt="Compression preview" hidden>
-            </div>
-            <div class="stats-grid" id="compStats" hidden></div>
+          <div class="preset-row">
+            <button class="chip-btn" type="button" data-width="800">800px</button>
+            <button class="chip-btn active" type="button" data-width="1200">1200px</button>
+            <button class="chip-btn" type="button" data-width="1920">1920px</button>
+            <button class="chip-btn" type="button" data-width="10000">Original</button>
           </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="compFormat">Format</label>
+              <select class="select" id="compFormat"><option value="image/webp">WebP</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="maxWidth">Max width (px)</label>
+              <input class="input" id="maxWidth" type="number" min="100" max="10000" value="1200">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="quality"><span>Quality</span><output id="qualityLabel">78%</output></label>
+            <input id="quality" type="range" min="20" max="95" value="78">
+          </div>
+          <button class="btn btn-primary btn-lg" id="compressRun" disabled>Compress &amp; Download</button>
+          <div class="status" id="compStatus" aria-live="polite"></div>
         </div>
       `,
 
       maker: `
-        <div class="ws-head">
-          <div>
-            <h1>PDF Maker</h1>
-            <p>Combine multiple images into a single ordered PDF document. Reorder pages visually before exporting. Requires internet to load jsPDF.</p>
-          </div>
-          <span class="badge">jsPDF CDN</span>
+        <div class="ws-title">
+          <h1>PDF Maker</h1>
+          <p>Combine multiple images into a single PDF.</p>
         </div>
-        <div class="tool-layout">
-          <div class="tool-panel">
-            <label class="dropzone" id="pdfDrop">
-              <input id="pdfFiles" type="file" accept="image/*" multiple>
-              <div class="dropzone-icon">${uploadIcon}</div>
-              <strong>Drop images here or click to add pages</strong>
-              <span>Select multiple JPG, PNG, or WebP files</span>
-            </label>
-            <div class="control-grid">
-              <div class="control-card">
-                <label class="field-label" for="pageSize">Page size</label>
-                <select class="select" id="pageSize">
-                  <option value="a4">A4 (210 × 297 mm)</option>
-                  <option value="letter">US Letter (8.5 × 11 in)</option>
-                </select>
-              </div>
-              <div class="control-card">
-                <label class="field-label" for="orientation">Orientation</label>
-                <select class="select" id="orientation">
-                  <option value="portrait">Portrait</option>
-                  <option value="landscape">Landscape</option>
-                </select>
-              </div>
+        <div class="stack">
+          <label class="dropzone" id="pdfDrop">
+            <input id="pdfFiles" type="file" accept="image/*" multiple>
+            <strong>Add images</strong>
+            <span>Tap to select one or more photos</span>
+          </label>
+          <div class="thumb-grid" id="pdfThumbs" hidden></div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="pageSize">Page size</label>
+              <select class="select" id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option></select>
             </div>
-            <div class="control-card">
-              <label class="field-label" for="pdfMargin">Page margin</label>
-              <select class="select" id="pdfMargin">
-                <option value="0">None (edge to edge)</option>
-                <option value="8" selected>Small (8 mm)</option>
-                <option value="16">Comfortable (16 mm)</option>
-              </select>
-            </div>
-            <div class="action-row">
-              <button class="btn btn-primary btn-lg" id="makePdf" disabled>Create PDF</button>
-              <button class="btn btn-lg" type="button" id="pdfClear" disabled>Clear all</button>
-            </div>
-            <div class="progress-bar" id="pdfProgWrap" hidden><span id="pdfProgBar"></span></div>
-            <div class="status-line" id="pdfStatus" aria-live="polite"></div>
-          </div>
-          <div class="tool-panel">
-            <div class="field-label"><span>Pages queue</span><output id="pdfCount">0 pages</output></div>
-            <div class="preview-stage" id="pdfQueueStage" style="align-items:stretch; justify-content:flex-start;">
-              <div class="preview-empty" id="pdfEmpty">${imageIcon}<br>Added images will appear here for reordering</div>
-              <div class="thumb-grid" id="pdfThumbs"></div>
+            <div class="field">
+              <label class="field-label" for="orientation">Orientation</label>
+              <select class="select" id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select>
             </div>
           </div>
+          <div class="field">
+            <label class="field-label" for="pdfMargin">Margin</label>
+            <select class="select" id="pdfMargin"><option value="0">None</option><option value="8" selected>Small (8 mm)</option><option value="16">Large (16 mm)</option></select>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary btn-lg" id="makePdf" disabled>Create PDF</button>
+            <button class="btn btn-lg" type="button" id="pdfClear" hidden>Clear</button>
+          </div>
+          <div class="prog" id="pdfProgWrap" hidden><span id="pdfProgBar"></span></div>
+          <div class="status" id="pdfStatus" aria-live="polite"></div>
         </div>
       `,
 
       unlock: `
-        <div class="ws-head">
-          <div>
-            <h1>PDF Unlock</h1>
-            <p>Remove open-password protection from a PDF you own or are authorized to modify. Decryption runs locally via qpdf WebAssembly.</p>
-          </div>
-          <span class="badge badge-accent">WASM Local</span>
+        <div class="ws-title">
+          <h1>PDF Unlock</h1>
+          <p>Remove open-password from a PDF you own. Runs locally.</p>
         </div>
-        <div class="tool-layout">
-          <div class="tool-panel">
-            <label class="dropzone" id="unlockDrop">
-              <input type="file" id="unlockFile" accept="application/pdf,.pdf">
-              <div class="dropzone-icon">${uploadIcon}</div>
-              <strong>Drop a protected PDF here or click to browse</strong>
-              <span>Maximum file size: 25 MB</span>
-            </label>
-            <div id="unlockChip" class="file-chip" hidden>
-              <div class="file-chip-info">
-                <b id="unlockFileName"></b>
-                <small id="unlockFileMeta"></small>
-              </div>
-              <button class="btn btn-sm btn-ghost" type="button" id="unlockClear">Clear</button>
+        <div class="stack">
+          <label class="dropzone" id="unlockDrop">
+            <input type="file" id="unlockFile" accept="application/pdf,.pdf">
+            <strong id="unlockLabel">Choose a PDF file</strong>
+            <span id="unlockMeta">Max 25 MB</span>
+          </label>
+          <div class="prog" id="unlockProg" hidden><span></span></div>
+          <div class="field">
+            <label class="field-label" for="unlockPass">Known password</label>
+            <div class="pass-wrap">
+              <input class="input" type="password" id="unlockPass" autocomplete="off" placeholder="Enter PDF password">
+              <button class="pass-eye" type="button" id="togglePass" aria-label="Show password">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
-            <div id="unlockSizeWrap" hidden>
-              <div class="field-label"><span>Mobile memory budget</span><output id="unlockSizePct">0%</output></div>
-              <div class="progress-bar" id="unlockSizeBar"><span></span></div>
-            </div>
-            <div class="control-card">
-              <label class="field-label" for="unlockPass">Known PDF password</label>
-              <div class="pass-wrap">
-                <input class="input" type="password" id="unlockPass" autocomplete="off" placeholder="Enter the document password">
-                <button class="pass-toggle" type="button" id="togglePass" aria-label="Show password">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-            </div>
-            <div class="action-row">
-              <button class="btn btn-primary btn-lg" id="unlockRun">Unlock PDF &amp; download</button>
-            </div>
-            <div class="status-line" id="unlockStatus" aria-live="polite"></div>
           </div>
-          <div class="tool-panel">
-            <div class="callout">${infoIcon}<div><strong>Authorized use only</strong><br>This tool cannot crack or recover an unknown password. Rewriting a PDF may invalidate existing digital signatures. Large PDFs require significant device memory.</div></div>
-            <div class="callout callout-info">${infoIcon}<div><strong>Privacy note</strong><br>Your PDF and password stay inside this browser tab. An internet connection is needed once to fetch the qpdf WebAssembly module from jsDelivr/esm.sh.</div></div>
-          </div>
+          <button class="btn btn-primary btn-lg" id="unlockRun">Unlock &amp; Download</button>
+          <div class="status" id="unlockStatus" aria-live="polite"></div>
+          <p class="note">Cannot recover unknown passwords. Your file and password never leave this browser.</p>
         </div>
       `,
 
       fingerprint: `
-        <div class="ws-head">
-          <div>
-            <h1>Image Fingerprint Inspector</h1>
-            <p>Generate exact SHA-256 and 8×8 perceptual hashes (aHash) with one-click copy, visual grid rendering, and optional image comparison.</p>
-          </div>
-          <span class="badge badge-accent">Web Crypto</span>
+        <div class="ws-title">
+          <h1>Image Fingerprint</h1>
+          <p>Generate SHA-256 and perceptual hash (aHash) locally.</p>
         </div>
-        <div class="tool-layout">
-          <div class="tool-panel">
-            <label class="dropzone" id="fpDrop">
-              <input id="fpFile" type="file" accept="image/*">
-              <div class="dropzone-icon">${uploadIcon}</div>
-              <strong>Drop primary image here or click to browse</strong>
-              <span>SHA-256 + 8×8 aHash computed locally</span>
-            </label>
-            <div class="control-card">
-              <div class="field-label"><span>Compare with a second image (optional)</span></div>
-              <input class="input" id="fpFile2" type="file" accept="image/*" style="height:auto; padding:9px;">
-              <div id="fpCompareOut" class="status-line"></div>
+        <div class="stack">
+          <label class="dropzone" id="fpDrop">
+            <input id="fpFile" type="file" accept="image/*">
+            <strong>Choose an image</strong>
+            <span>Runs locally with Web Crypto</span>
+          </label>
+          <div id="fpOut" hidden class="stack">
+            <div class="fp-row">
+              <div class="ahash-grid" id="ahashGrid"></div>
+              <img id="fpPreview" alt="Fingerprint preview" style="max-height:120px; border-radius:10px; border:1px solid var(--border);">
             </div>
-            <div class="callout callout-info">${infoIcon}<span>SHA-256 identifies the exact file bytes. The perceptual hash (aHash) is a lightweight visual similarity check and not proof of ownership or authenticity.</span></div>
-          </div>
-          <div class="tool-panel">
-            <div id="fpEmpty" class="preview-stage">
-              <div class="preview-empty">${imageIcon}<br>Select an image to inspect its fingerprint</div>
+            <div class="hash-box">
+              <div class="hash-top"><span>SHA-256</span><button class="btn btn-sm btn-ghost" type="button" id="copySha">Copy</button></div>
+              <div class="hash-val" id="shaVal"></div>
             </div>
-            <div id="fpOutput" hidden style="display:flex; flex-direction:column; gap:14px;">
-              <div class="fp-visual-row">
-                <div class="ahash-grid" id="ahashGrid" aria-label="8 by 8 perceptual hash visualization"></div>
-                <div style="flex:1; min-width:160px;">
-                  <img id="fpPreview" alt="Fingerprint preview" style="max-height:136px; border-radius:10px; border:1px solid var(--border); display:block;">
-                </div>
-              </div>
-              <div class="hash-card">
-                <div class="hash-head">
-                  <span>SHA-256 File Hash</span>
-                  <button class="btn btn-sm btn-ghost" type="button" id="copySha">Copy</button>
-                </div>
-                <div class="hash-value" id="shaVal">—</div>
-              </div>
-              <div class="hash-card">
-                <div class="hash-head">
-                  <span>Perceptual Hash (aHash · 64-bit)</span>
-                  <button class="btn btn-sm btn-ghost" type="button" id="copyAh">Copy</button>
-                </div>
-                <div class="hash-value" id="ahVal">—</div>
-              </div>
+            <div class="hash-box">
+              <div class="hash-top"><span>aHash (64-bit)</span><button class="btn btn-sm btn-ghost" type="button" id="copyAh">Copy</button></div>
+              <div class="hash-val" id="ahVal"></div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="fpFile2">Compare with another image (optional)</label>
+              <input class="input" id="fpFile2" type="file" accept="image/*" style="height:auto; padding:10px;">
+              <div class="status" id="fpCmp"></div>
             </div>
           </div>
         </div>
       `,
 
       watermark: `
-        <div class="ws-head" style="padding-bottom:16px; margin-bottom:16px;">
-          <div>
-            <h1>AI Watermark Studio</h1>
-            <p>Mask visible marks on authorized images using brush, box, auto-detect, or batch subtraction with PatchMatch and optional LaMa AI inpainting.</p>
-          </div>
-          <span class="badge badge-amber">AI / WebGPU</span>
+        <div class="ws-title">
+          <h1>Watermark Studio</h1>
+          <p>Remove visible marks on authorized images locally.</p>
         </div>
-        <div class="callout" style="margin-bottom:16px;">${infoIcon}<span>For images you own or are licensed to edit only. Processing runs locally; the optional LaMa AI model (~208 MB) downloads once and caches in your browser. Does not remove hidden provenance signals like C2PA or SynthID.</span></div>
-        <iframe id="wmFrame" class="wm-frame" title="SCORPIO AI Watermark Studio" src="watermark/index.html?v=20261224-redesign" loading="lazy"></iframe>
+        <iframe id="wmFrame" class="wm-frame" title="SCORPIO AI Watermark Studio" src="watermark/index.html?v=20261224-simple" loading="lazy"></iframe>
+        <p class="note" style="margin-top:10px;">First AI use downloads ~208 MB and caches locally. Does not remove hidden C2PA/SynthID signals.</p>
       `
     };
 
     function syncIframeTheme() {
-      const frame = document.getElementById('wmFrame');
-      if (!frame || !frame.contentWindow) return;
+      const f = document.getElementById('wmFrame');
+      if (!f?.contentWindow) return;
       const theme = document.documentElement.classList.contains('light-theme') ? 'light' : 'dark';
-      try {
-        frame.contentWindow.postMessage({ type: 'scorpio-theme', theme }, '*');
-      } catch (e) {}
+      try { f.contentWindow.postMessage({ type: 'scorpio-theme', theme }, '*'); } catch (e) {}
     }
 
     function render(name) {
       if (!templates[name]) name = 'metadata';
-      document.querySelectorAll('.rail-item').forEach(btn => {
-        const isActive = btn.dataset.tool === name;
-        btn.classList.toggle('active', isActive);
-        if (isActive && window.innerWidth <= 980) {
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tool === name;
+        b.classList.toggle('active', active);
+        if (active) b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
-      crumbTitle.textContent = toolNames[name] || name;
-      ws.classList.toggle('watermark-mode', name === 'watermark');
+      wsWrap.classList.toggle('wide', name === 'watermark');
       ws.innerHTML = templates[name];
-      try {
-        wire(name);
-      } catch (err) {
-        console.error('SCORPIO tool error:', name, err);
-        showToast('Could not start tool controls: ' + (err?.message || 'Unknown error'), 'error');
-      }
+      try { wire(name); } catch (e) { showToast(e.message || 'Tool error', 'error'); }
       history.replaceState(null, '', '#' + name);
     }
 
-    document.querySelectorAll('.rail-item').forEach(btn => {
-      btn.addEventListener('click', () => render(btn.dataset.tool));
-    });
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => render(b.dataset.tool)));
 
     function wire(n) {
-      // ---------- METADATA ----------
       if (n === 'metadata') {
-        const drop = document.getElementById('metaDrop');
-        const input = document.getElementById('metaFile');
-        const preview = document.getElementById('metaPreview');
-        const stage = document.getElementById('metaStage');
-        const stats = document.getElementById('metaStats');
-        const btn = document.getElementById('metaRun');
+        const drop = document.getElementById('metaDrop'), input = document.getElementById('metaFile');
+        const box = document.getElementById('metaBox'), img = document.getElementById('metaPreview');
+        const info = document.getElementById('metaInfo'), btn = document.getElementById('metaRun');
         const status = document.getElementById('metaStatus');
-        const fmt = document.getElementById('metaFormat');
-        let currentFile = null, currentImg = null;
-
-        async function handleFile(files) {
-          const file = files[0];
-          if (!file) return;
-          if (!['image/jpeg', 'image/png', 'image/webp', 'image/bmp'].includes(file.type)) {
-            showToast('Please choose a JPG, PNG, WebP, or BMP image.', 'error');
-            return;
-          }
-          try {
-            currentImg = await loadImage(file);
-            currentFile = file;
-            preview.src = URL.createObjectURL(file);
-            preview.hidden = false;
-            stage.querySelector('.preview-empty').hidden = true;
-            const mp = ((currentImg.naturalWidth * currentImg.naturalHeight) / 1e6).toFixed(1);
-            stats.hidden = false;
-            stats.innerHTML = `
-              <div class="stat-tile"><small>Size</small><strong>${fileSize(file.size)}</strong></div>
-              <div class="stat-tile"><small>Dimensions</small><strong>${currentImg.naturalWidth} × ${currentImg.naturalHeight}</strong></div>
-              <div class="stat-tile"><small>Megapixels</small><strong>${mp} MP</strong></div>
-              <div class="stat-tile good"><small>Format</small><strong>${(file.type.split('/')[1] || '').toUpperCase()}</strong></div>
-            `;
-            btn.disabled = false;
-            status.textContent = 'Ready to re-encode ' + file.name;
-            status.className = 'status-line';
-          } catch (e) {
-            status.textContent = e.message;
-            status.className = 'status-line err';
-          }
-        }
-        bindDropzone(drop, input, handleFile);
-
-        btn.addEventListener('click', async () => {
-          if (!currentFile || !currentImg) return;
+        let file = null, loaded = null;
+        document.getElementById('metaChange').onclick = () => input.click();
+        bindDrop(drop, input, async files => {
+          const f = files[0]; if (!f) return;
+          if (!['image/jpeg', 'image/png', 'image/webp', 'image/bmp'].includes(f.type)) return showToast('Use JPG, PNG, WebP, or BMP.', 'error');
+          loaded = await loadImage(f); file = f;
+          img.src = URL.createObjectURL(f);
+          info.textContent = `${loaded.naturalWidth} × ${loaded.naturalHeight} px · ${fileSize(f.size)}`;
+          drop.hidden = true; box.hidden = false; btn.disabled = false; status.textContent = '';
+        });
+        btn.onclick = async () => {
+          if (!file || !loaded) return;
           btn.disabled = true;
           try {
-            const c = document.createElement('canvas');
-            c.width = currentImg.naturalWidth;
-            c.height = currentImg.naturalHeight;
-            c.getContext('2d').drawImage(currentImg, 0, 0);
-            const chosen = fmt.value;
-            const t = chosen === 'auto' ? (currentFile.type === 'image/png' ? 'image/png' : 'image/jpeg') : chosen;
+            const c = document.createElement('canvas'); c.width = loaded.naturalWidth; c.height = loaded.naturalHeight;
+            c.getContext('2d').drawImage(loaded, 0, 0);
+            const v = document.getElementById('metaFormat').value;
+            const t = v === 'auto' ? (file.type === 'image/png' ? 'image/png' : 'image/jpeg') : v;
             const b = await canvasBlob(c, t, 0.94);
-            if (!b) throw new Error('Could not re-encode this image.');
-            const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[t] || 'jpg';
-            download(b, 'scorpio-clean-image.' + ext);
-            status.textContent = `Cleaned & downloaded: ${fileSize(currentFile.size)} → ${fileSize(b.size)} (${ext.toUpperCase()})`;
-            status.className = 'status-line ok';
-            showToast('Clean image downloaded.', 'success');
-          } catch (e) {
-            status.textContent = e.message;
-            status.className = 'status-line err';
-          } finally {
-            btn.disabled = false;
-          }
-        });
+            const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[t];
+            download(b, 'scorpio-clean.' + ext);
+            status.textContent = `Done: ${fileSize(file.size)} → ${fileSize(b.size)}`;
+            status.className = 'status ok';
+          } catch (e) { status.textContent = e.message; status.className = 'status err'; }
+          finally { btn.disabled = false; }
+        };
       }
 
-      // ---------- ENHANCE ----------
       if (n === 'enhance') {
-        const drop = document.getElementById('enhDrop');
-        const input = document.getElementById('enhFile');
-        const preview = document.getElementById('enhPreview');
-        const stage = document.getElementById('enhStage');
-        const badge = document.getElementById('enhBadge');
-        const dims = document.getElementById('enhDims');
-        const compareBtn = document.getElementById('enhCompare');
-        const runBtn = document.getElementById('enhRun');
-        const status = document.getElementById('enhStatus');
+        const drop = document.getElementById('enhDrop'), input = document.getElementById('enhFile');
+        const box = document.getElementById('enhBox'), img = document.getElementById('enhPreview');
+        const tag = document.getElementById('enhTag'), cmp = document.getElementById('enhCompare');
+        const run = document.getElementById('enhRun'), status = document.getElementById('enhStatus');
         let source = null;
-
-        const sliders = {
-          bright: { el: document.getElementById('bright'), out: document.getElementById('brightLabel'), unit: '%' },
-          contrast: { el: document.getElementById('contrast'), out: document.getElementById('contrastLabel'), unit: '%' },
-          sat: { el: document.getElementById('sat'), out: document.getElementById('satLabel'), unit: '%' },
-          sharp: { el: document.getElementById('sharp'), out: document.getElementById('sharpLabel'), unit: '' },
-          quality: { el: document.getElementById('enhQuality'), out: document.getElementById('enhQualityLabel'), unit: '%' }
+        const s = {
+          bright: [document.getElementById('bright'), document.getElementById('brightLabel'), '%'],
+          contrast: [document.getElementById('contrast'), document.getElementById('contrastLabel'), '%'],
+          sat: [document.getElementById('sat'), document.getElementById('satLabel'), '%'],
+          sharp: [document.getElementById('sharp'), document.getElementById('sharpLabel'), ''],
+          quality: [document.getElementById('enhQuality'), document.getElementById('enhQualityLabel'), '%']
         };
-
-        const presets = {
-          reset: { bright: 100, contrast: 100, sat: 100, sharp: 0 },
-          pop: { bright: 104, contrast: 112, sat: 118, sharp: 1 },
-          crisp: { bright: 102, contrast: 118, sat: 105, sharp: 2 },
-          bright: { bright: 118, contrast: 106, sat: 104, sharp: 0 },
-          bw: { bright: 105, contrast: 120, sat: 0, sharp: 1 }
+        const presets = { reset: [100, 100, 100, 0], pop: [104, 112, 118, 1], crisp: [102, 118, 105, 2], bright: [118, 106, 104, 0], bw: [105, 120, 0, 1] };
+        const apply = (orig = false) => {
+          img.style.filter = orig ? 'none' : `brightness(${s.bright[0].value}%) contrast(${s.contrast[0].value}%) saturate(${s.sat[0].value}%)`;
+          tag.textContent = orig ? 'Original' : 'Edited';
         };
-
-        function applyLiveFilter(originalOnly = false) {
-          if (!source) return;
-          if (originalOnly) {
-            preview.style.filter = 'none';
-            badge.textContent = 'Original';
-          } else {
-            preview.style.filter = `brightness(${sliders.bright.el.value}%) contrast(${sliders.contrast.el.value}%) saturate(${sliders.sat.el.value}%)`;
-            badge.textContent = 'Enhanced';
-          }
-        }
-
-        function syncLabels() {
-          Object.values(sliders).forEach(s => {
-            s.out.textContent = s.el.value + s.unit;
-          });
-          applyLiveFilter(false);
-        }
-
-        Object.values(sliders).forEach(s => s.el.addEventListener('input', () => {
-          document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
-          syncLabels();
-        }));
-
-        document.querySelectorAll('[data-preset]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const p = presets[btn.dataset.preset];
-            Object.entries(p).forEach(([k, v]) => { sliders[k].el.value = v; });
-            syncLabels();
-          });
+        const sync = () => { Object.values(s).forEach(([el, out, u]) => out.textContent = el.value + u); apply(false); };
+        Object.values(s).forEach(([el]) => el.oninput = () => { document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active')); sync(); });
+        document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+          document.querySelectorAll('[data-preset]').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          const [br, co, sa, sh] = presets[b.dataset.preset];
+          s.bright[0].value = br; s.contrast[0].value = co; s.sat[0].value = sa; s.sharp[0].value = sh;
+          sync();
         });
-
-        document.getElementById('enhReset').addEventListener('click', () => {
-          document.querySelector('[data-preset="reset"]').click();
-          sliders.quality.el.value = 92;
-          syncLabels();
-          status.textContent = 'Adjustments reset.';
-          status.className = 'status-line';
+        document.getElementById('enhReset').onclick = () => { document.querySelector('[data-preset="reset"]').click(); s.quality[0].value = 92; sync(); };
+        document.getElementById('enhChange').onclick = () => input.click();
+        ['pointerdown', 'touchstart'].forEach(ev => cmp.addEventListener(ev, () => apply(true)));
+        ['pointerup', 'pointerleave', 'touchend', 'touchcancel'].forEach(ev => cmp.addEventListener(ev, () => apply(false)));
+        bindDrop(drop, input, async files => {
+          const f = files[0]; if (!f) return;
+          source = await loadImage(f);
+          img.src = URL.createObjectURL(f);
+          drop.hidden = true; box.hidden = false; run.disabled = false; apply(false); status.textContent = '';
         });
-
-        ['pointerdown', 'touchstart'].forEach(ev => compareBtn.addEventListener(ev, () => applyLiveFilter(true)));
-        ['pointerup', 'pointerleave', 'touchend', 'touchcancel'].forEach(ev => compareBtn.addEventListener(ev, () => applyLiveFilter(false)));
-
-        bindDropzone(drop, input, async files => {
-          const file = files[0];
-          if (!file) return;
-          try {
-            source = await loadImage(file);
-            preview.src = URL.createObjectURL(file);
-            preview.hidden = false;
-            badge.hidden = false;
-            stage.querySelector('.preview-empty').hidden = true;
-            dims.textContent = `${source.naturalWidth} × ${source.naturalHeight} px · ${fileSize(file.size)}`;
-            runBtn.disabled = false;
-            compareBtn.disabled = false;
-            applyLiveFilter(false);
-            status.textContent = 'Loaded ' + file.name;
-            status.className = 'status-line';
-          } catch (e) {
-            status.textContent = e.message;
-            status.className = 'status-line err';
-          }
-        });
-
-        runBtn.addEventListener('click', async () => {
+        run.onclick = async () => {
           if (!source) return;
           const w = source.naturalWidth, h = source.naturalHeight;
-          if (w * h > 24000000) {
-            status.textContent = 'Image is over 24 MP — too large for safe mobile processing.';
-            status.className = 'status-line err';
-            return;
-          }
-          runBtn.disabled = true;
-          status.textContent = 'Rendering enhanced image…';
-          status.className = 'status-line';
+          if (w * h > 24000000) { status.textContent = 'Image exceeds 24 MP mobile limit.'; status.className = 'status err'; return; }
+          run.disabled = true;
           try {
-            const c = document.createElement('canvas');
-            c.width = w;
-            c.height = h;
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
             const ctx = c.getContext('2d', { willReadFrequently: true });
-            ctx.filter = `brightness(${sliders.bright.el.value}%) contrast(${sliders.contrast.el.value}%) saturate(${sliders.sat.el.value}%)`;
-            ctx.drawImage(source, 0, 0);
-            ctx.filter = 'none';
-            const radius = Number(sliders.sharp.el.value);
-            if (radius) {
-              const src = ctx.getImageData(0, 0, w, h);
-              const out = ctx.createImageData(w, h);
-              const a = src.data, b = out.data, amount = radius * 0.28;
-              for (let y = 0; y < h; y++) {
-                for (let x = 0; x < w; x++) {
-                  const i = (y * w + x) * 4;
-                  for (let k = 0; k < 3; k++) {
-                    const center = a[i + k];
-                    const left = a[(y * w + Math.max(0, x - 1)) * 4 + k];
-                    const right = a[(y * w + Math.min(w - 1, x + 1)) * 4 + k];
-                    const up = a[(Math.max(0, y - 1) * w + x) * 4 + k];
-                    const down = a[(Math.min(h - 1, y + 1) * w + x) * 4 + k];
-                    b[i + k] = Math.max(0, Math.min(255, center + amount * (4 * center - left - right - up - down)));
-                  }
-                  b[i + 3] = a[i + 3];
+            ctx.filter = `brightness(${s.bright[0].value}%) contrast(${s.contrast[0].value}%) saturate(${s.sat[0].value}%)`;
+            ctx.drawImage(source, 0, 0); ctx.filter = 'none';
+            const r = Number(s.sharp[0].value);
+            if (r) {
+              const src = ctx.getImageData(0, 0, w, h), out = ctx.createImageData(w, h), a = src.data, b = out.data, amt = r * 0.28;
+              for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+                const i = (y * w + x) * 4;
+                for (let k = 0; k < 3; k++) {
+                  const ctr = a[i + k];
+                  b[i + k] = Math.max(0, Math.min(255, ctr + amt * (4 * ctr - a[(y * w + Math.max(0, x - 1)) * 4 + k] - a[(y * w + Math.min(w - 1, x + 1)) * 4 + k] - a[(Math.max(0, y - 1) * w + x) * 4 + k] - a[(Math.min(h - 1, y + 1) * w + x) * 4 + k])));
                 }
+                b[i + 3] = a[i + 3];
               }
               ctx.putImageData(out, 0, 0);
             }
-            const type = document.getElementById('enhFormat').value;
-            const q = Number(sliders.quality.el.value) / 100;
-            const blob = await canvasBlob(c, type, q);
-            if (!blob) throw new Error('Could not export the enhanced image.');
-            const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[type];
-            download(blob, 'scorpio-enhanced-photo.' + ext);
-            status.textContent = `Exported ${w} × ${h} px · ${fileSize(blob.size)}`;
-            status.className = 'status-line ok';
-            showToast('Enhanced photo downloaded.', 'success');
-          } catch (e) {
-            status.textContent = e.message;
-            status.className = 'status-line err';
-          } finally {
-            runBtn.disabled = false;
-          }
-        });
+            const t = document.getElementById('enhFormat').value;
+            const blob = await canvasBlob(c, t, Number(s.quality[0].value) / 100);
+            download(blob, 'scorpio-enhanced.' + ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[t]));
+            status.textContent = `Downloaded: ${w} × ${h} px · ${fileSize(blob.size)}`;
+            status.className = 'status ok';
+          } catch (e) { status.textContent = e.message; status.className = 'status err'; }
+          finally { run.disabled = false; }
+        };
       }
 
-      // ---------- COMPRESS ----------
       if (n === 'compress') {
-        const drop = document.getElementById('compDrop');
-        const input = document.getElementById('compFile');
-        const preview = document.getElementById('compPreview');
-        const stage = document.getElementById('compStage');
-        const stats = document.getElementById('compStats');
-        const q = document.getElementById('quality');
-        const mwInput = document.getElementById('maxWidth');
-        const btn = document.getElementById('compressRun');
-        const status = document.getElementById('compStatus');
-        let currentFile = null, currentImg = null;
-
-        q.addEventListener('input', () => {
-          document.getElementById('qualityLabel').textContent = q.value + '%';
+        const drop = document.getElementById('compDrop'), input = document.getElementById('compFile');
+        const box = document.getElementById('compBox'), img = document.getElementById('compPreview');
+        const info = document.getElementById('compInfo'), btn = document.getElementById('compressRun');
+        const status = document.getElementById('compStatus'), q = document.getElementById('quality');
+        const mw = document.getElementById('maxWidth');
+        let file = null, loaded = null;
+        q.oninput = () => document.getElementById('qualityLabel').textContent = q.value + '%';
+        document.querySelectorAll('[data-width]').forEach(p => p.onclick = () => {
+          document.querySelectorAll('[data-width]').forEach(b => b.classList.remove('active'));
+          p.classList.add('active'); mw.value = p.dataset.width;
         });
-
-        document.querySelectorAll('[data-width]').forEach(p => {
-          p.addEventListener('click', () => {
-            document.querySelectorAll('[data-width]').forEach(b => b.classList.remove('active'));
-            p.classList.add('active');
-            mwInput.value = p.dataset.width;
-          });
+        document.getElementById('compChange').onclick = () => input.click();
+        bindDrop(drop, input, async files => {
+          const f = files[0]; if (!f) return;
+          loaded = await loadImage(f); file = f;
+          img.src = URL.createObjectURL(f);
+          info.textContent = `${loaded.naturalWidth} × ${loaded.naturalHeight} px · ${fileSize(f.size)}`;
+          drop.hidden = true; box.hidden = false; btn.disabled = false; status.textContent = '';
         });
-
-        bindDropzone(drop, input, async files => {
-          const file = files[0];
-          if (!file) return;
-          try {
-            currentImg = await loadImage(file);
-            currentFile = file;
-            preview.src = URL.createObjectURL(file);
-            preview.hidden = false;
-            stage.querySelector('.preview-empty').hidden = true;
-            stats.hidden = false;
-            stats.innerHTML = `
-              <div class="stat-tile"><small>Original</small><strong>${fileSize(file.size)}</strong></div>
-              <div class="stat-tile"><small>Dimensions</small><strong>${currentImg.naturalWidth} × ${currentImg.naturalHeight}</strong></div>
-            `;
-            btn.disabled = false;
-            status.textContent = 'Ready to compress ' + file.name;
-            status.className = 'status-line';
-          } catch (e) {
-            status.textContent = e.message;
-            status.className = 'status-line err';
-          }
-        });
-
-        btn.addEventListener('click', async () => {
-          if (!currentFile || !currentImg) return;
+        btn.onclick = async () => {
+          if (!file || !loaded) return;
           btn.disabled = true;
           try {
-            const mw = Math.max(100, Math.min(10000, Number(mwInput.value) || 1200));
-            const sc = Math.min(1, mw / currentImg.naturalWidth);
+            const m = Math.max(100, Math.min(10000, Number(mw.value) || 1200));
+            const sc = Math.min(1, m / loaded.naturalWidth);
             const c = document.createElement('canvas');
-            c.width = Math.round(currentImg.naturalWidth * sc);
-            c.height = Math.round(currentImg.naturalHeight * sc);
-            c.getContext('2d').drawImage(currentImg, 0, 0, c.width, c.height);
+            c.width = Math.round(loaded.naturalWidth * sc); c.height = Math.round(loaded.naturalHeight * sc);
+            c.getContext('2d').drawImage(loaded, 0, 0, c.width, c.height);
             const t = document.getElementById('compFormat').value;
             const b = await canvasBlob(c, t, Number(q.value) / 100);
-            if (!b) throw new Error('Could not encode image.');
-            const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[t];
-            download(b, 'scorpio-compressed.' + ext);
-            const pct = Math.round((1 - b.size / currentFile.size) * 100);
-            const savedLabel = pct >= 0 ? `−${pct}% saved` : `+${Math.abs(pct)}% larger`;
-            stats.innerHTML = `
-              <div class="stat-tile"><small>Original</small><strong>${fileSize(currentFile.size)}</strong></div>
-              <div class="stat-tile ${pct >= 0 ? 'good' : 'warn'}"><small>New Size</small><strong>${fileSize(b.size)}</strong></div>
-              <div class="stat-tile ${pct >= 0 ? 'good' : 'warn'}"><small>Change</small><strong>${savedLabel}</strong></div>
-              <div class="stat-tile"><small>Output</small><strong>${c.width} × ${c.height}</strong></div>
-            `;
-            status.textContent = `Done: ${fileSize(currentFile.size)} → ${fileSize(b.size)} (${savedLabel})`;
-            status.className = 'status-line ok';
-            showToast('Compressed image downloaded.', 'success');
-          } catch (e) {
-            status.textContent = e.message;
-            status.className = 'status-line err';
-          } finally {
-            btn.disabled = false;
-          }
-        });
+            download(b, 'scorpio-compressed.' + ({ 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' }[t]));
+            const pct = Math.round((1 - b.size / file.size) * 100);
+            status.textContent = `${fileSize(file.size)} → ${fileSize(b.size)} (${pct >= 0 ? '−' + pct + '% saved' : '+' + Math.abs(pct) + '%'})`;
+            status.className = 'status ok';
+          } catch (e) { status.textContent = e.message; status.className = 'status err'; }
+          finally { btn.disabled = false; }
+        };
       }
 
-      // ---------- PDF MAKER ----------
       if (n === 'maker') {
-        const drop = document.getElementById('pdfDrop');
-        const input = document.getElementById('pdfFiles');
-        const thumbs = document.getElementById('pdfThumbs');
-        const empty = document.getElementById('pdfEmpty');
-        const count = document.getElementById('pdfCount');
-        const makeBtn = document.getElementById('makePdf');
-        const clearBtn = document.getElementById('pdfClear');
-        const progWrap = document.getElementById('pdfProgWrap');
-        const progBar = document.getElementById('pdfProgBar');
-        const status = document.getElementById('pdfStatus');
+        const drop = document.getElementById('pdfDrop'), input = document.getElementById('pdfFiles');
+        const thumbs = document.getElementById('pdfThumbs'), make = document.getElementById('makePdf');
+        const clr = document.getElementById('pdfClear'), progW = document.getElementById('pdfProgWrap');
+        const progB = document.getElementById('pdfProgBar'), status = document.getElementById('pdfStatus');
         let items = [];
-
-        function renderQueue() {
-          thumbs.innerHTML = '';
-          empty.hidden = items.length > 0;
-          count.textContent = items.length + (items.length === 1 ? ' page' : ' pages');
-          makeBtn.disabled = items.length === 0;
-          clearBtn.disabled = items.length === 0;
-
-          items.forEach((item, idx) => {
-            const card = document.createElement('div');
-            card.className = 'thumb-card';
-            card.innerHTML = `
-              <div class="thumb-img-wrap">
-                <img src="${item.url}" alt="Page ${idx + 1}">
-                <span class="thumb-page">#${idx + 1}</span>
-              </div>
-              <div class="thumb-actions">
-                <button type="button" data-move="-1" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move earlier">←</button>
-                <button type="button" data-move="1" data-idx="${idx}" ${idx === items.length - 1 ? 'disabled' : ''} title="Move later">→</button>
-                <button type="button" class="del" data-del="${idx}" title="Remove">×</button>
-              </div>
-            `;
-            thumbs.appendChild(card);
+        const renderQ = () => {
+          thumbs.innerHTML = ''; thumbs.hidden = !items.length; clr.hidden = !items.length; make.disabled = !items.length;
+          items.forEach((it, i) => {
+            const d = document.createElement('div'); d.className = 'thumb-card';
+            d.innerHTML = `<div class="thumb-img"><img src="${it.url}" alt="Page ${i + 1}"><span class="thumb-num">${i + 1}</span></div><div class="thumb-btns"><button type="button" data-m="-1" data-i="${i}" ${i === 0 ? 'disabled' : ''}>←</button><button type="button" data-m="1" data-i="${i}" ${i === items.length - 1 ? 'disabled' : ''}>→</button><button type="button" class="del" data-d="${i}">×</button></div>`;
+            thumbs.appendChild(d);
           });
-
-          thumbs.querySelectorAll('[data-move]').forEach(b => b.addEventListener('click', () => {
-            const i = Number(b.dataset.idx);
-            const d = Number(b.dataset.move);
-            const j = i + d;
+          thumbs.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
+            const i = +b.dataset.i, j = i + +b.dataset.m;
             if (j < 0 || j >= items.length) return;
-            [items[i], items[j]] = [items[j], items[i]];
-            renderQueue();
-          }));
-          thumbs.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
-            const i = Number(b.dataset.del);
-            URL.revokeObjectURL(items[i].url);
-            items.splice(i, 1);
-            renderQueue();
-          }));
-        }
-
-        bindDropzone(drop, input, files => {
-          const valid = files.filter(f => f.type.startsWith('image/'));
-          if (!valid.length) return;
-          valid.forEach(file => items.push({ file, url: URL.createObjectURL(file) }));
-          input.value = '';
-          renderQueue();
+            [items[i], items[j]] = [items[j], items[i]]; renderQ();
+          });
+          thumbs.querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+            const i = +b.dataset.d; URL.revokeObjectURL(items[i].url); items.splice(i, 1); renderQ();
+          });
+        };
+        bindDrop(drop, input, files => {
+          files.filter(f => f.type.startsWith('image/')).forEach(file => items.push({ file, url: URL.createObjectURL(file) }));
+          input.value = ''; renderQ();
         });
-
-        clearBtn.addEventListener('click', () => {
-          items.forEach(it => URL.revokeObjectURL(it.url));
-          items = [];
-          renderQueue();
-          status.textContent = '';
-        });
-
-        makeBtn.addEventListener('click', async () => {
+        clr.onclick = () => { items.forEach(it => URL.revokeObjectURL(it.url)); items = []; renderQ(); status.textContent = ''; };
+        make.onclick = async () => {
           if (!items.length) return;
-          makeBtn.disabled = true;
-          progWrap.hidden = false;
-          progBar.style.width = '5%';
+          make.disabled = true; progW.hidden = false; progB.style.width = '5%';
           try {
-            status.textContent = 'Loading PDF library…';
-            status.className = 'status-line';
             if (!window.jspdf) {
+              status.textContent = 'Loading PDF library…';
               await new Promise((ok, no) => {
                 const x = document.createElement('script');
                 x.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-                x.onload = ok;
-                x.onerror = () => no(new Error('PDF library unavailable. Check internet connection.'));
+                x.onload = ok; x.onerror = () => no(new Error('Check internet connection.'));
                 document.head.appendChild(x);
               });
             }
             const { jsPDF } = window.jspdf;
-            const o = document.getElementById('orientation').value;
-            const z = document.getElementById('pageSize').value;
-            const margin = Number(document.getElementById('pdfMargin').value) || 0;
+            const o = document.getElementById('orientation').value, z = document.getElementById('pageSize').value;
+            const mg = Number(document.getElementById('pdfMargin').value) || 0;
             const d = new jsPDF({ orientation: o, unit: 'mm', format: z });
-
             for (let i = 0; i < items.length; i++) {
-              status.textContent = `Adding page ${i + 1} of ${items.length}…`;
-              progBar.style.width = Math.round(((i + 0.5) / items.length) * 100) + '%';
+              progB.style.width = Math.round(((i + 0.5) / items.length) * 100) + '%';
               if (i) d.addPage(z, o);
-              const im = await loadImage(items[i].file);
-              const c = document.createElement('canvas');
-              c.width = im.naturalWidth;
-              c.height = im.naturalHeight;
-              c.getContext('2d').drawImage(im, 0, 0);
-              const pw = d.internal.pageSize.getWidth() - margin * 2;
-              const ph = d.internal.pageSize.getHeight() - margin * 2;
+              const im = await loadImage(items[i].file), c = document.createElement('canvas');
+              c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+              const pw = d.internal.pageSize.getWidth() - mg * 2, ph = d.internal.pageSize.getHeight() - mg * 2;
               const r = Math.min(pw / im.naturalWidth, ph / im.naturalHeight);
-              const w = im.naturalWidth * r;
-              const h = im.naturalHeight * r;
-              d.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', margin + (pw - w) / 2, margin + (ph - h) / 2, w, h);
+              const w = im.naturalWidth * r, h = im.naturalHeight * r;
+              d.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', mg + (pw - w) / 2, mg + (ph - h) / 2, w, h);
             }
-            progBar.style.width = '100%';
-            d.save('scorpio-document.pdf');
-            status.textContent = `PDF created with ${items.length} page(s).`;
-            status.className = 'status-line ok';
-            showToast('PDF downloaded successfully.', 'success');
-          } catch (e) {
-            status.textContent = e.message;
-            status.className = 'status-line err';
-          } finally {
-            makeBtn.disabled = false;
-          }
-        });
+            progB.style.width = '100%'; d.save('scorpio-document.pdf');
+            status.textContent = `PDF created (${items.length} page${items.length === 1 ? '' : 's'}).`;
+            status.className = 'status ok';
+          } catch (e) { status.textContent = e.message; status.className = 'status err'; }
+          finally { make.disabled = false; }
+        };
       }
 
-      // ---------- PDF UNLOCK ----------
       if (n === 'unlock') {
-        const drop = document.getElementById('unlockDrop');
-        const input = document.getElementById('unlockFile');
-        const chip = document.getElementById('unlockChip');
-        const fn = document.getElementById('unlockFileName');
-        const fm = document.getElementById('unlockFileMeta');
-        const sizeWrap = document.getElementById('unlockSizeWrap');
-        const sizePct = document.getElementById('unlockSizePct');
-        const sizeBar = document.getElementById('unlockSizeBar');
-        const pass = document.getElementById('unlockPass');
-        const btn = document.getElementById('unlockRun');
-        const status = document.getElementById('unlockStatus');
-        let currentFile = null;
+        const drop = document.getElementById('unlockDrop'), input = document.getElementById('unlockFile');
+        const lbl = document.getElementById('unlockLabel'), meta = document.getElementById('unlockMeta');
+        const prog = document.getElementById('unlockProg'), pass = document.getElementById('unlockPass');
+        const btn = document.getElementById('unlockRun'), status = document.getElementById('unlockStatus');
         const LIMIT = 25 * 1024 * 1024;
-
-        document.getElementById('togglePass').addEventListener('click', () => {
-          const isPw = pass.type === 'password';
-          pass.type = isPw ? 'text' : 'password';
-        });
-
-        document.getElementById('unlockClear').addEventListener('click', () => {
-          currentFile = null;
-          input.value = '';
-          chip.hidden = true;
-          sizeWrap.hidden = true;
+        let file = null;
+        document.getElementById('togglePass').onclick = () => { pass.type = pass.type === 'password' ? 'text' : 'password'; };
+        bindDrop(drop, input, files => {
+          const f = files[0]; if (!f) return;
+          file = f; lbl.textContent = f.name;
+          meta.textContent = fileSize(f.size) + (f.size > LIMIT ? ' · Over 25 MB limit' : '');
+          prog.hidden = false; prog.classList.toggle('over', f.size > LIMIT);
+          prog.firstElementChild.style.width = Math.min(100, Math.round(f.size / LIMIT * 100)) + '%';
           status.textContent = '';
         });
-
-        bindDropzone(drop, input, files => {
-          const file = files[0];
-          if (!file) return;
-          currentFile = file;
-          chip.hidden = false;
-          fn.textContent = file.name;
-          const pct = Math.min(100, Math.round((file.size / LIMIT) * 100));
-          fm.textContent = fileSize(file.size) + (file.size > LIMIT ? ' · Exceeds 25 MB limit' : ' · Within 25 MB limit');
-          sizeWrap.hidden = false;
-          sizePct.textContent = Math.round((file.size / LIMIT) * 100) + '% of 25 MB';
-          sizeBar.classList.toggle('over', file.size > LIMIT);
-          sizeBar.firstElementChild.style.width = pct + '%';
-          status.textContent = '';
-        });
-
-        btn.addEventListener('click', async () => {
+        btn.onclick = async () => {
           try {
-            const password = pass.value;
-            if (!currentFile) throw new Error('Please select a PDF first.');
-            if (currentFile.type !== 'application/pdf' && !currentFile.name.toLowerCase().endsWith('.pdf')) {
-              throw new Error('Please choose a valid PDF file.');
-            }
-            if (currentFile.size > LIMIT) throw new Error('This PDF exceeds the 25 MB mobile safety limit.');
-            if (!password) throw new Error('Enter the known PDF password.');
-            btn.disabled = true;
-            btn.textContent = 'Loading qpdf engine…';
-            status.textContent = 'Loading qpdf WebAssembly. Keep this tab open.';
-            status.className = 'status-line';
-
+            if (!file) throw new Error('Choose a PDF first.');
+            if (file.size > LIMIT) throw new Error('PDF exceeds 25 MB limit.');
+            if (!pass.value) throw new Error('Enter the PDF password.');
+            btn.disabled = true; btn.textContent = 'Unlocking…'; status.textContent = 'Loading qpdf engine…'; status.className = 'status';
             const mod = await import('https://esm.sh/@melandlabs/qpdf-wasm@0.1.0');
-            if (typeof mod.decryptPdf !== 'function') {
-              throw new Error('PDF engine could not be loaded. Check your connection.');
-            }
-            const buf = new Uint8Array(await currentFile.arrayBuffer());
-            status.textContent = 'Checking password and decrypting locally…';
-            btn.textContent = 'Unlocking…';
-            const wasmOptions = {
-              locateFile: path => path.endsWith('.wasm') ? 'https://cdn.jsdelivr.net/npm/@melandlabs/qpdf-wasm@0.1.0/qpdf.wasm' : path
-            };
-            const result = await mod.decryptPdf(buf, password, wasmOptions);
-            if (result.needsPassword) throw new Error('Incorrect PDF password. Please check it and try again.');
-            if (!result.encrypted) {
-              download(new Blob([buf], { type: 'application/pdf' }), currentFile.name.replace(/\.pdf$/i, '') + '-unlocked.pdf');
-              status.textContent = 'This PDF was not encrypted. A copy has been downloaded.';
-              status.className = 'status-line ok';
-              return;
-            }
-            if (!result.bytes || !result.bytes.length) {
-              throw new Error('The PDF engine did not return an unlocked file.');
-            }
-            download(new Blob([result.bytes], { type: 'application/pdf' }), currentFile.name.replace(/\.pdf$/i, '') + '-unlocked.pdf');
-            status.textContent = 'Success! Your unlocked PDF has been downloaded locally.';
-            status.className = 'status-line ok';
-            showToast('Unlocked PDF downloaded.', 'success');
-          } catch (e) {
-            status.textContent = e?.message || 'Could not unlock this PDF.';
-            status.className = 'status-line err';
-          } finally {
-            btn.disabled = false;
-            btn.textContent = 'Unlock PDF & download';
-          }
-        });
+            const buf = new Uint8Array(await file.arrayBuffer());
+            const res = await mod.decryptPdf(buf, pass.value, {
+              locateFile: p => p.endsWith('.wasm') ? 'https://cdn.jsdelivr.net/npm/@melandlabs/qpdf-wasm@0.1.0/qpdf.wasm' : p
+            });
+            if (res.needsPassword) throw new Error('Incorrect password.');
+            const out = res.encrypted ? res.bytes : buf;
+            download(new Blob([out], { type: 'application/pdf' }), file.name.replace(/\.pdf$/i, '') + '-unlocked.pdf');
+            status.textContent = res.encrypted ? 'Unlocked PDF downloaded.' : 'PDF was not encrypted. Copy downloaded.';
+            status.className = 'status ok';
+          } catch (e) { status.textContent = e.message || 'Unlock failed.'; status.className = 'status err'; }
+          finally { btn.disabled = false; btn.textContent = 'Unlock & Download'; }
+        };
       }
 
-      // ---------- FINGERPRINT ----------
       if (n === 'fingerprint') {
-        const drop = document.getElementById('fpDrop');
-        const input = document.getElementById('fpFile');
-        const input2 = document.getElementById('fpFile2');
-        const cmpOut = document.getElementById('fpCompareOut');
-        const empty = document.getElementById('fpEmpty');
-        const output = document.getElementById('fpOutput');
-        const preview = document.getElementById('fpPreview');
-        const shaVal = document.getElementById('shaVal');
-        const ahVal = document.getElementById('ahVal');
-        const grid = document.getElementById('ahashGrid');
+        const drop = document.getElementById('fpDrop'), input = document.getElementById('fpFile');
+        const out = document.getElementById('fpOut'), img = document.getElementById('fpPreview');
+        const grid = document.getElementById('ahashGrid'), sha = document.getElementById('shaVal'), ah = document.getElementById('ahVal');
+        const f2 = document.getElementById('fpFile2'), cmp = document.getElementById('fpCmp');
         let primary = null;
-
-        async function copyText(text, btn) {
-          try {
-            await navigator.clipboard.writeText(text);
-            const old = btn.textContent;
-            btn.textContent = 'Copied!';
-            setTimeout(() => btn.textContent = old, 1400);
-          } catch (e) {
-            showToast('Copy failed — please select and copy manually.', 'error');
-          }
-        }
-
-        document.getElementById('copySha').addEventListener('click', e => {
-          if (primary) copyText(primary.sha, e.currentTarget);
+        const copy = async (txt, b) => {
+          await navigator.clipboard.writeText(txt);
+          const o = b.textContent; b.textContent = 'Copied'; setTimeout(() => b.textContent = o, 1200);
+        };
+        document.getElementById('copySha').onclick = e => primary && copy(primary.sha, e.currentTarget);
+        document.getElementById('copyAh').onclick = e => primary && copy(primary.ah, e.currentTarget);
+        bindDrop(drop, input, async files => {
+          const f = files[0]; if (!f) return;
+          primary = await computeHashes(f);
+          img.src = URL.createObjectURL(f);
+          sha.textContent = primary.sha; ah.textContent = primary.ah;
+          grid.innerHTML = [...primary.bits].map(b => `<div class="ahash-cell${b === '1' ? ' on' : ''}"></div>`).join('');
+          out.hidden = false; cmp.textContent = '';
         });
-        document.getElementById('copyAh').addEventListener('click', e => {
-          if (primary) copyText(primary.ah, e.currentTarget);
-        });
-
-        bindDropzone(drop, input, async files => {
-          const file = files[0];
-          if (!file) return;
-          try {
-            primary = await computeHashes(file);
-            preview.src = URL.createObjectURL(file);
-            shaVal.textContent = primary.sha;
-            ahVal.textContent = primary.ah;
-            grid.innerHTML = [...primary.bits].map(b => `<div class="ahash-cell${b === '1' ? ' on' : ''}"></div>`).join('');
-            empty.hidden = true;
-            output.hidden = false;
-            cmpOut.textContent = '';
-            showToast('Fingerprint generated locally.', 'success');
-          } catch (e) {
-            showToast(e.message, 'error');
-          }
-        });
-
-        input2.addEventListener('change', async () => {
-          const f2 = input2.files?.[0];
-          if (!f2 || !primary) {
-            if (!primary && f2) cmpOut.textContent = 'Select a primary image first.';
-            return;
-          }
-          try {
-            const sec = await computeHashes(f2);
-            const exact = sec.sha === primary.sha;
-            const dist = hamming(primary.bits, sec.bits);
-            const sim = Math.round(((64 - dist) / 64) * 1000) / 10;
-            cmpOut.textContent = exact
-              ? 'Exact byte match (identical SHA-256).'
-              : `Visual similarity: ${sim}% (Hamming distance: ${dist}/64 bits).`;
-            cmpOut.className = 'status-line ' + (sim >= 85 ? 'ok' : '');
-          } catch (e) {
-            cmpOut.textContent = e.message;
-            cmpOut.className = 'status-line err';
-          }
-        });
+        f2.onchange = async () => {
+          const file2 = f2.files?.[0]; if (!file2 || !primary) return;
+          const sec = await computeHashes(file2);
+          const dist = hamming(primary.bits, sec.bits);
+          const sim = Math.round(((64 - dist) / 64) * 1000) / 10;
+          cmp.textContent = sec.sha === primary.sha ? 'Exact file match.' : `Similarity: ${sim}% (${dist}/64 bits differ)`;
+          cmp.className = 'status ' + (sim >= 85 ? 'ok' : '');
+        };
       }
 
-      // ---------- WATERMARK ----------
       if (n === 'watermark') {
-        const frame = document.getElementById('wmFrame');
-        frame.addEventListener('load', syncIframeTheme);
+        document.getElementById('wmFrame')?.addEventListener('load', syncIframeTheme);
       }
     }
 
-    // Theme toggle
-    const themeBtn = document.querySelector('[data-theme-toggle]');
-    function applyTheme(theme) {
-      document.documentElement.classList.toggle('light-theme', theme === 'light');
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8fa' : '#080c11');
-      try { localStorage.setItem('scorpio_theme', theme); } catch (e) {}
+    document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+      const light = !document.documentElement.classList.contains('light-theme');
+      document.documentElement.classList.toggle('light-theme', light);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f6f8fa' : '#080c11');
+      try { localStorage.setItem('scorpio_theme', light ? 'light' : 'dark'); } catch (e) {}
       syncIframeTheme();
-    }
-    themeBtn?.addEventListener('click', () => {
-      const next = document.documentElement.classList.contains('light-theme') ? 'dark' : 'light';
-      applyTheme(next);
     });
 
-    // Boot from URL hash
     const first = location.hash.slice(1);
     render(templates[first] ? first : 'metadata');
   </script>
