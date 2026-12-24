@@ -721,11 +721,129 @@
       }
     }
 
+    /* Industry-standard full-canvas editor layout */
+    .app-single {
+      display: flex !important;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .editor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .bar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bar-group .btn {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+    }
+
+    .app-single .stage {
+      flex: 1;
+      min-height: 320px;
+      height: auto;
+      order: 0;
+    }
+
+    .editor-dock {
+      background: var(--panel);
+      border-top: 1px solid var(--line);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .dock-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dock-row .seg {
+      flex: 0 0 auto;
+      min-width: 220px;
+    }
+
+    .dock-row .seg button {
+      min-height: 38px;
+      padding: 5px 10px;
+      flex-direction: row;
+      gap: 4px;
+    }
+
+    .dock-row .seg kbd {
+      display: none;
+    }
+
+    .dock-slider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 160px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dock-slider output {
+      font: 500 11.5px var(--f-mono);
+      color: var(--ink);
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .dock-slider input[type="range"] {
+      flex: 1;
+      accent-color: var(--ruby);
+      cursor: pointer;
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dock-actions .btn.primary {
+      width: auto;
+      min-width: 170px;
+      padding: 9px 18px;
+      font-size: 13.5px;
+    }
+
+    .dock-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 auto 0 0;
+    }
+
+    .dock-status.err { color: var(--err); }
+
     .adv-details {
       border: 1px solid var(--line);
       border-radius: var(--r);
       background: var(--paper);
-      padding: 10px 12px;
+      padding: 8px 12px;
     }
     .adv-details summary {
       cursor: pointer;
@@ -739,8 +857,27 @@
     .adv-details summary::-webkit-details-marker { display: none; }
     .adv-details summary::after { content: "＋"; font-family: var(--f-mono); }
     .adv-details[open] summary::after { content: "−"; color: var(--ruby); }
-    .adv-details[open] summary { margin-bottom: 12px; color: var(--ink); }
-    .adv-body { display: flex; flex-direction: column; gap: 12px; }
+    .adv-details[open] summary { margin-bottom: 10px; color: var(--ink); }
+    .adv-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .editor-bar { padding: 8px 10px; gap: 6px; }
+      .bar-group .btn { min-height: 38px; padding: 6px 10px; }
+      .app-single .stage { min-height: 280px; height: 48dvh; flex: none; }
+      .dock-row .seg { width: 100%; min-width: 0; }
+      .dock-row .seg button { min-height: 44px; justify-content: center; }
+      .dock-slider { width: 100%; flex: 1 1 100%; }
+      .dock-actions { flex-direction: column; align-items: stretch; }
+      .dock-actions .btn.primary { width: 100%; min-height: 46px; }
+      .dock-export { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+      .dock-export .btn { min-height: 42px; }
+      .fab { display: none !important; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -768,45 +905,76 @@
     </nav>
   </header>
 
-  <main class="app" id="viewSingle">
-    <aside class="side">
-      <section class="group">
-        <h2>1. Open image</h2>
-        <div class="row">
-          <button class="btn" id="btnOpen" style="flex:1">Open image…</button>
-          <button class="btn" id="btnSample">Sample</button>
-          <button class="btn" id="btnRevert" disabled title="Back to the image as opened">Revert</button>
-        </div>
-      </section>
+  <main class="app-single" id="viewSingle">
+    <!-- Top Bar: File (left) | History (right) -->
+    <div class="editor-bar">
+      <div class="bar-group">
+        <button class="btn" id="btnOpen">Open image</button>
+        <button class="btn" id="btnSample">Sample</button>
+        <button class="btn" id="btnRevert" disabled title="Back to original image">Revert</button>
+      </div>
+      <div class="bar-group">
+        <button class="btn" id="btnUndo" disabled title="Undo (Ctrl+Z)">↩ Undo</button>
+        <button class="btn" id="btnRedo" disabled title="Redo (Ctrl+Shift+Z)">↪ Redo</button>
+      </div>
+    </div>
 
-      <section class="group">
-        <h2>2. Mark watermark</h2>
+    <!-- Center Canvas -->
+    <section class="stage" id="stage" data-tool="brush" aria-label="Image canvas">
+      <div class="board" id="board">
+        <canvas id="imageCanvas"></canvas>
+        <canvas id="beforeCanvas" hidden></canvas>
+        <canvas id="maskCanvas"></canvas>
+      </div>
+      <div class="split" id="split" hidden><span class="l">Before</span><span class="r">After</span></div>
+      <div class="cursor" id="cursor"></div>
+      <div class="marquee" id="marquee"></div>
+      <div class="dims" id="dims"></div>
+      <div class="hud">
+        <button id="zoomOut" aria-label="Zoom out">−</button>
+        <output id="zoomOut2">100%</output>
+        <button id="zoomIn" aria-label="Zoom in">+</button>
+        <button id="zoomFit">Fit</button>
+        <button id="zoom100">1:1</button>
+      </div>
+      <button class="fab" id="fabRemove" hidden>Remove watermark</button>
+      <button class="fab-undo" id="stageUndo" type="button" disabled title="Undo last selection (Ctrl+Z)" aria-label="Undo last selection">↩ Undo</button>
+      <div class="drop-hint">Drop image to open</div>
+      <div class="busy-veil" id="veil">
+        <div class="busy-card">
+          <strong id="veilTitle">Working…</strong>
+          <div class="bar"><div id="veilBar"></div></div>
+          <span class="note" id="veilLabel"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Tool & Action Dock -->
+    <div class="editor-dock">
+      <div class="dock-row">
         <div class="seg" role="toolbar" aria-label="Tools">
           <button data-tool="brush" aria-pressed="true">Brush<kbd>B</kbd></button>
           <button data-tool="erase" aria-pressed="false">Erase<kbd>E</kbd></button>
           <button data-tool="box" aria-pressed="false">Box<kbd>R</kbd></button>
           <button data-tool="hand" aria-pressed="false">Pan<kbd>H</kbd></button>
         </div>
-        <label class="slider">Brush size <output id="sizeOut">32 px</output><input type="range" id="size" min="4" max="200" value="32"></label>
-        <div class="row">
+        <label class="dock-slider">Size <input type="range" id="size" min="4" max="200" value="32"><output id="sizeOut">32 px</output></label>
+        <div class="bar-group">
           <button class="btn" id="btnDetect">Auto-detect</button>
-          <button class="btn" id="btnUndo" disabled title="Ctrl+Z">Undo</button>
-          <button class="btn" id="btnRedo" disabled title="Ctrl+Shift+Z">Redo</button>
           <button class="btn" id="btnClear">Clear</button>
         </div>
-      </section>
+      </div>
 
-      <section class="group">
-        <h2>3. Remove &amp; save</h2>
+      <div class="dock-actions">
         <button class="btn primary" id="btnRemove">Remove watermark</button>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <div class="row">
+        <p class="status dock-status" id="status" role="status" aria-live="polite"></p>
+        <div class="bar-group dock-export">
           <button class="btn" id="btnCompare" disabled title="Hold C">Compare</button>
           <button class="btn" id="btnDownload" disabled>PNG</button>
           <button class="btn" id="btnDownloadJpg" disabled>JPEG</button>
         </div>
-        <button class="linkish" id="btnShowResult" hidden>Download blocked? Open image to save</button>
-      </section>
+        <button class="linkish" id="btnShowResult" hidden>Open image to save</button>
+      </div>
 
       <details class="adv-details">
         <summary>Advanced settings</summary>
@@ -829,36 +997,7 @@
           </div>
         </div>
       </details>
-    </aside>
-
-    <section class="stage" id="stage" data-tool="brush" aria-label="Image canvas">
-      <div class="board" id="board">
-        <canvas id="imageCanvas"></canvas>
-        <canvas id="beforeCanvas" hidden></canvas>
-        <canvas id="maskCanvas"></canvas>
-      </div>
-      <div class="split" id="split" hidden><span class="l">Before</span><span class="r">After</span></div>
-      <div class="cursor" id="cursor"></div>
-      <div class="marquee" id="marquee"></div>
-      <div class="dims" id="dims"></div>
-      <div class="hud">
-        <button id="zoomOut" aria-label="Zoom out">−</button>
-        <output id="zoomOut2">100%</output>
-        <button id="zoomIn" aria-label="Zoom in">+</button>
-        <button id="zoomFit">Fit</button>
-        <button id="zoom100">1:1</button>
-      </div>
-      <button class="fab" id="fabRemove">Remove watermark</button>
-      <button class="fab-undo" id="stageUndo" type="button" disabled title="Undo last selection (Ctrl+Z)" aria-label="Undo last selection">↩ Undo</button>
-      <div class="drop-hint">Drop image to open</div>
-      <div class="busy-veil" id="veil">
-        <div class="busy-card">
-          <strong id="veilTitle">Working…</strong>
-          <div class="bar"><div id="veilBar"></div></div>
-          <span class="note" id="veilLabel"></span>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <main class="app" id="viewBatch" hidden>
