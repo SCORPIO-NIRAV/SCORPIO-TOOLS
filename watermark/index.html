@@ -483,6 +483,35 @@
       cursor: pointer;
     }
 
+    .fab-undo {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      min-height: 40px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: opacity 0.15s, border-color 0.15s, background-color 0.15s;
+    }
+    .fab-undo:hover:not(:disabled) {
+      border-color: var(--ruby);
+      background: var(--panel-elev);
+    }
+    .fab-undo:disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .dims {
       position: absolute;
       left: 12px;
@@ -798,6 +827,7 @@
         <button id="zoom100">1:1</button>
       </div>
       <button class="fab" id="fabRemove">Remove watermark</button>
+      <button class="fab-undo" id="stageUndo" type="button" disabled title="Undo last selection (Ctrl+Z)" aria-label="Undo last selection">↩ Undo</button>
       <div class="drop-hint">Drop image to open</div>
       <div class="busy-veil" id="veil">
         <div class="busy-card">
