@@ -1267,11 +1267,66 @@
 
         stopBtn.onclick = () => { stopCam(); status.textContent = 'Camera stopped.'; status.className = 'status'; };
 
+        const tryNativeDetector = async (source) => {
+          if (!('BarcodeDetector' in window)) return null;
+          try {
+            const det = new window.BarcodeDetector({ formats: ['qr_code'] });
+            const hits = await det.detect(source);
+            return hits?.[0]?.rawValue || null;
+          } catch (e) {
+            return null;
+          }
+        };
+
+        const tryJsQrPass = (im, maxSide, filter) => {
+          if (typeof window.jsQR !== 'function') return null;
+          let w = im.naturalWidth || im.videoWidth || im.width;
+          let h = im.naturalHeight || im.videoHeight || im.height;
+          if (!w || !h) return null;
+          if (maxSide && Math.max(w, h) > maxSide) {
+            const sc = maxSide / Math.max(w, h);
+            w = Math.round(w * sc);
+            h = Math.round(h * sc);
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          if (filter) ctx.filter = filter;
+          ctx.drawImage(im, 0, 0, w, h);
+          const data = ctx.getImageData(0, 0, w, h);
+          const code = window.jsQR(data.data, data.width, data.height, { inversionAttempts: 'attemptBoth' });
+          return code?.data || null;
+        };
+
+        const tryZxing = async (file) => {
+          try {
+            await loadScript('https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js');
+            const Z = window.ZXing;
+            if (!Z) return null;
+            const hints = new Map();
+            hints.set(Z.DecodeHintType.TRY_HARDER, true);
+            hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.QR_CODE]);
+            const reader = new Z.BrowserMultiFormatReader(hints);
+            const url = URL.createObjectURL(file);
+            try {
+              const res = await reader.decodeFromImageUrl(url);
+              return res?.getText ? res.getText() : null;
+            } finally {
+              URL.revokeObjectURL(url);
+            }
+          } catch (e) {
+            return null;
+          }
+        };
+
         camBtn.onclick = async () => {
           try {
-            status.textContent = 'Loading scanner & opening camera…';
+            status.textContent = 'Opening camera…';
             status.className = 'status';
-            await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
+            const hasNative = 'BarcodeDetector' in window;
+            if (!hasNative) {
+              await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
+            }
             if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera is not supported on this browser.');
             const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
             activeQrStream = stream;
@@ -1282,17 +1337,23 @@
             status.textContent = 'Point camera at a QR code…';
             const off = document.createElement('canvas');
             const ctx = off.getContext('2d', { willReadFrequently: true });
-            const tick = () => {
+            let busy = false;
+            const tick = async () => {
               if (!activeQrStream) return;
-              if (video.readyState === video.HAVE_ENOUGH_DATA) {
-                off.width = video.videoWidth;
-                off.height = video.videoHeight;
-                ctx.drawImage(video, 0, 0, off.width, off.height);
-                const imgData = ctx.getImageData(0, 0, off.width, off.height);
-                const code = window.jsQR(imgData.data, imgData.width, imgData.height);
-                if (code?.data) {
+              if (!busy && video.readyState === video.HAVE_ENOUGH_DATA) {
+                busy = true;
+                let found = await tryNativeDetector(video);
+                if (!found && typeof window.jsQR === 'function') {
+                  off.width = video.videoWidth;
+                  off.height = video.videoHeight;
+                  ctx.drawImage(video, 0, 0, off.width, off.height);
+                  const imgData = ctx.getImageData(0, 0, off.width, off.height);
+                  found = window.jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' })?.data || null;
+                }
+                busy = false;
+                if (found) {
                   stopCam();
-                  showResult(code.data);
+                  showResult(found);
                   showToast('QR code scanned!', 'success');
                   return;
                 }
@@ -1313,21 +1374,36 @@
           try {
             status.textContent = 'Scanning image…';
             status.className = 'status';
-            await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
             const im = await loadImage(f);
-            const c = document.createElement('canvas');
-            c.width = im.naturalWidth; c.height = im.naturalHeight;
-            const ctx = c.getContext('2d', { willReadFrequently: true });
-            ctx.drawImage(im, 0, 0);
-            const imgData = ctx.getImageData(0, 0, c.width, c.height);
-            const code = window.jsQR(imgData.data, imgData.width, imgData.height);
-            if (!code?.data) {
+
+            // 1) Native BarcodeDetector (best on dense/smudged/tilted printed QRs in Chrome/Android)
+            let decoded = await tryNativeDetector(im);
+
+            // 2) Multi-pass jsQR fallback (original, resized, contrast-boosted)
+            if (!decoded) {
+              try { await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'); } catch (e) {}
+              decoded =
+                tryJsQrPass(im, 0, null) ||
+                tryJsQrPass(im, 1400, null) ||
+                tryJsQrPass(im, 900, null) ||
+                tryJsQrPass(im, 1400, 'grayscale(1) contrast(1.8) brightness(1.05)') ||
+                tryJsQrPass(im, 0, 'grayscale(1) contrast(1.8)');
+            }
+
+            // 3) ZXing TRY_HARDER fallback for very dense or slightly damaged codes
+            if (!decoded) {
+              status.textContent = 'Running deep QR scan…';
+              decoded = await tryZxing(f);
+            }
+
+            if (!decoded) {
               resBox.hidden = true;
-              status.textContent = 'No QR code found in this image.';
+              status.textContent = 'No QR code found. Try cropping closer to the QR with good lighting.';
               status.className = 'status err';
               return;
             }
-            showResult(code.data);
+            showResult(decoded);
+            showToast('QR code decoded!', 'success');
           } catch (e) {
             status.textContent = e.message || 'Failed to read image.';
             status.className = 'status err';
