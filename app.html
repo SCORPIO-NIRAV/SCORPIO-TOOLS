@@ -387,6 +387,8 @@
         <button class="tab-btn" type="button" data-tool="unlock">PDF Unlock</button>
         <button class="tab-btn" type="button" data-tool="fingerprint">Fingerprint</button>
         <button class="tab-btn" type="button" data-tool="watermark">Watermark</button>
+        <button class="tab-btn" type="button" data-tool="qrmaker">QR Maker</button>
+        <button class="tab-btn" type="button" data-tool="qrreader">QR Reader</button>
       </nav>
     </div>
   </div>
@@ -696,6 +698,81 @@
         </div>
         <iframe id="wmFrame" class="wm-frame" title="SCORPIO AI Watermark Studio" src="watermark/index.html?v=20261224-simple" loading="lazy"></iframe>
         <p class="note" style="margin-top:10px;">First AI use downloads ~208 MB and caches locally. Does not remove hidden C2PA/SynthID signals.</p>
+      `,
+
+      qrmaker: `
+        <div class="ws-title">
+          <h1>QR Code Maker</h1>
+          <p>Create and download clean QR codes for links, text, Wi-Fi, or contacts.</p>
+        </div>
+        <div class="stack">
+          <div class="field">
+            <label class="field-label" for="qrText">Text or URL</label>
+            <input class="input" id="qrText" type="text" placeholder="https://example.com or any text" autocomplete="off">
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="qrSize">Size</label>
+              <select class="select" id="qrSize">
+                <option value="256">Small (256 × 256)</option>
+                <option value="512" selected>Medium (512 × 512)</option>
+                <option value="1024">High-Res (1024 × 1024)</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="qrFg">Color</label>
+                <input class="input" id="qrFg" type="color" value="#0f172a" style="padding:4px; cursor:pointer;">
+              </div>
+              <div class="field">
+                <label class="field-label" for="qrBg">Background</label>
+                <input class="input" id="qrBg" type="color" value="#ffffff" style="padding:4px; cursor:pointer;">
+              </div>
+            </div>
+          </div>
+          <div class="preview-box" id="qrBox" hidden style="padding:24px;">
+            <canvas id="qrCanvas" style="max-width:280px; width:100%; height:auto; border-radius:10px; background:#fff;"></canvas>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary btn-lg" id="qrGenBtn" type="button">Generate QR</button>
+            <button class="btn btn-lg" id="qrDownloadBtn" type="button" disabled>Download PNG</button>
+          </div>
+          <div class="status" id="qrStatus" aria-live="polite"></div>
+          <p class="note">Generated directly in your browser. Requires internet once to load the QR library.</p>
+        </div>
+      `,
+
+      qrreader: `
+        <div class="ws-title">
+          <h1>QR Code Reader</h1>
+          <p>Scan a QR code from an image or using your device camera.</p>
+        </div>
+        <div class="stack">
+          <div class="actions">
+            <button class="btn btn-primary btn-lg" id="qrCamBtn" type="button">Scan with camera</button>
+          </div>
+          <div class="preview-box" id="qrCamBox" hidden>
+            <video id="qrVideo" playsinline muted style="width:100%; max-height:360px; border-radius:10px; background:#000; object-fit:cover;"></video>
+            <button class="btn btn-sm" id="qrCamStop" type="button">Stop camera</button>
+          </div>
+          <label class="dropzone" id="qrDrop">
+            <input id="qrFile" type="file" accept="image/*">
+            <strong>Or choose a QR image</strong>
+            <span>PNG, JPG, WebP, or screenshot</span>
+          </label>
+          <div class="hash-box" id="qrResultBox" hidden>
+            <div class="hash-top">
+              <span>Decoded result</span>
+              <button class="btn btn-sm btn-ghost" type="button" id="qrCopyBtn">Copy</button>
+            </div>
+            <div class="hash-val" id="qrResultText" style="font-size:14px;"></div>
+            <div class="actions" style="margin-top:12px;">
+              <a class="btn btn-primary btn-sm" id="qrOpenLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open link ↗</a>
+            </div>
+          </div>
+          <div class="status" id="qrReadStatus" aria-live="polite"></div>
+          <p class="note">Scanning runs locally in your browser. Nothing is uploaded.</p>
+        </div>
       `
     };
 
@@ -706,7 +783,27 @@
       try { f.contentWindow.postMessage({ type: 'scorpio-theme', theme }, '*'); } catch (e) {}
     }
 
+    let activeQrStream = null;
+    function stopActiveQrCamera() {
+      if (activeQrStream) {
+        activeQrStream.getTracks().forEach(t => t.stop());
+        activeQrStream = null;
+      }
+    }
+
+    function loadScript(src) {
+      return new Promise((ok, no) => {
+        if (document.querySelector(`script[src="${src}"]`)) return ok();
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = ok;
+        s.onerror = () => no(new Error('Could not load library. Check internet connection.'));
+        document.head.appendChild(s);
+      });
+    }
+
     function render(name) {
+      stopActiveQrCamera();
       if (!templates[name]) name = 'metadata';
       document.querySelectorAll('.tab-btn').forEach(b => {
         const active = b.dataset.tool === name;
@@ -996,6 +1093,163 @@
 
       if (n === 'watermark') {
         document.getElementById('wmFrame')?.addEventListener('load', syncIframeTheme);
+      }
+
+      if (n === 'qrmaker') {
+        const textEl = document.getElementById('qrText');
+        const sizeEl = document.getElementById('qrSize');
+        const fgEl = document.getElementById('qrFg');
+        const bgEl = document.getElementById('qrBg');
+        const box = document.getElementById('qrBox');
+        const canvas = document.getElementById('qrCanvas');
+        const genBtn = document.getElementById('qrGenBtn');
+        const dlBtn = document.getElementById('qrDownloadBtn');
+        const status = document.getElementById('qrStatus');
+
+        const generate = async () => {
+          const val = (textEl.value || '').trim();
+          if (!val) {
+            status.textContent = 'Enter text or a URL first.';
+            status.className = 'status err';
+            return;
+          }
+          genBtn.disabled = true;
+          try {
+            status.textContent = 'Generating QR code…';
+            status.className = 'status';
+            await loadScript('https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js');
+            if (!window.QRCode?.toCanvas) throw new Error('QR library failed to load.');
+            await window.QRCode.toCanvas(canvas, val, {
+              width: Number(sizeEl.value) || 512,
+              margin: 2,
+              color: { dark: fgEl.value || '#0f172a', light: bgEl.value || '#ffffff' }
+            });
+            box.hidden = false;
+            dlBtn.disabled = false;
+            status.textContent = 'QR code ready.';
+            status.className = 'status ok';
+          } catch (e) {
+            status.textContent = e.message || 'Could not generate QR code.';
+            status.className = 'status err';
+          } finally {
+            genBtn.disabled = false;
+          }
+        };
+
+        genBtn.onclick = generate;
+        textEl.addEventListener('keydown', e => { if (e.key === 'Enter') generate(); });
+        [sizeEl, fgEl, bgEl].forEach(el => el.addEventListener('change', () => { if (!box.hidden && textEl.value.trim()) generate(); }));
+        dlBtn.onclick = () => {
+          canvas.toBlob(b => {
+            if (b) { download(b, 'scorpio-qr.png'); showToast('QR code downloaded.', 'success'); }
+          }, 'image/png');
+        };
+      }
+
+      if (n === 'qrreader') {
+        const camBtn = document.getElementById('qrCamBtn');
+        const camBox = document.getElementById('qrCamBox');
+        const video = document.getElementById('qrVideo');
+        const stopBtn = document.getElementById('qrCamStop');
+        const drop = document.getElementById('qrDrop');
+        const input = document.getElementById('qrFile');
+        const resBox = document.getElementById('qrResultBox');
+        const resText = document.getElementById('qrResultText');
+        const copyBtn = document.getElementById('qrCopyBtn');
+        const openLink = document.getElementById('qrOpenLink');
+        const status = document.getElementById('qrReadStatus');
+        let rafId = null;
+
+        const stopCam = () => {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          stopActiveQrCamera();
+          camBox.hidden = true;
+          camBtn.hidden = false;
+        };
+
+        const showResult = (data) => {
+          resText.textContent = data;
+          resBox.hidden = false;
+          const isUrl = /^https?:\/\//i.test(data.trim());
+          openLink.hidden = !isUrl;
+          if (isUrl) openLink.href = data.trim();
+          status.textContent = 'QR code decoded!';
+          status.className = 'status ok';
+        };
+
+        copyBtn.onclick = async () => {
+          await navigator.clipboard.writeText(resText.textContent || '');
+          const o = copyBtn.textContent; copyBtn.textContent = 'Copied'; setTimeout(() => copyBtn.textContent = o, 1200);
+        };
+
+        stopBtn.onclick = () => { stopCam(); status.textContent = 'Camera stopped.'; status.className = 'status'; };
+
+        camBtn.onclick = async () => {
+          try {
+            status.textContent = 'Loading scanner & opening camera…';
+            status.className = 'status';
+            await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
+            if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera is not supported on this browser.');
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+            activeQrStream = stream;
+            video.srcObject = stream;
+            await video.play();
+            camBtn.hidden = true;
+            camBox.hidden = false;
+            status.textContent = 'Point camera at a QR code…';
+            const off = document.createElement('canvas');
+            const ctx = off.getContext('2d', { willReadFrequently: true });
+            const tick = () => {
+              if (!activeQrStream) return;
+              if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                off.width = video.videoWidth;
+                off.height = video.videoHeight;
+                ctx.drawImage(video, 0, 0, off.width, off.height);
+                const imgData = ctx.getImageData(0, 0, off.width, off.height);
+                const code = window.jsQR(imgData.data, imgData.width, imgData.height);
+                if (code?.data) {
+                  stopCam();
+                  showResult(code.data);
+                  showToast('QR code scanned!', 'success');
+                  return;
+                }
+              }
+              rafId = requestAnimationFrame(tick);
+            };
+            rafId = requestAnimationFrame(tick);
+          } catch (e) {
+            stopCam();
+            status.textContent = e.message || 'Could not access camera.';
+            status.className = 'status err';
+          }
+        };
+
+        bindDrop(drop, input, async files => {
+          const f = files[0]; if (!f) return;
+          stopCam();
+          try {
+            status.textContent = 'Scanning image…';
+            status.className = 'status';
+            await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
+            const im = await loadImage(f);
+            const c = document.createElement('canvas');
+            c.width = im.naturalWidth; c.height = im.naturalHeight;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(im, 0, 0);
+            const imgData = ctx.getImageData(0, 0, c.width, c.height);
+            const code = window.jsQR(imgData.data, imgData.width, imgData.height);
+            if (!code?.data) {
+              resBox.hidden = true;
+              status.textContent = 'No QR code found in this image.';
+              status.className = 'status err';
+              return;
+            }
+            showResult(code.data);
+          } catch (e) {
+            status.textContent = e.message || 'Failed to read image.';
+            status.className = 'status err';
+          }
+        });
       }
     }
 
