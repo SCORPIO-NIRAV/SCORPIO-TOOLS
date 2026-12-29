@@ -389,6 +389,7 @@
         <button class="tab-btn" type="button" data-tool="watermark">Watermark</button>
         <button class="tab-btn" type="button" data-tool="qrmaker">QR Maker</button>
         <button class="tab-btn" type="button" data-tool="qrreader">QR Reader</button>
+        <button class="tab-btn" type="button" data-tool="videocompress">Video Compress</button>
       </nav>
     </div>
   </div>
@@ -773,6 +774,62 @@
           <div class="status" id="qrReadStatus" aria-live="polite"></div>
           <p class="note">Scanning runs locally in your browser. Nothing is uploaded.</p>
         </div>
+      `,
+
+      videocompress: `
+        <div class="ws-title">
+          <h1>Video Size Reduction</h1>
+          <p>Compress a video locally by lowering bitrate and resolution—same video, smaller file.</p>
+        </div>
+        <div class="stack">
+          <label class="dropzone" id="vcDrop">
+            <input id="vcFile" type="file" accept="video/*">
+            <strong>Choose a video file</strong>
+            <span>MP4, WebM, MOV, or M4V</span>
+          </label>
+          <div class="preview-box" id="vcBox" hidden>
+            <video id="vcPreview" controls playsinline style="width:100%; max-height:320px; border-radius:8px; background:#000;"></video>
+            <div class="preview-bar">
+              <span id="vcInfo"></span>
+              <button class="btn btn-sm" type="button" id="vcChange">Change</button>
+            </div>
+          </div>
+          <div class="preset-row">
+            <button class="chip-btn active" type="button" data-vc-preset="balanced">Balanced</button>
+            <button class="chip-btn" type="button" data-vc-preset="smaller">Smaller (720p)</button>
+            <button class="chip-btn" type="button" data-vc-preset="compact">Compact (480p)</button>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="vcRes">Max resolution</label>
+              <select class="select" id="vcRes">
+                <option value="0">Keep original</option>
+                <option value="1080">1080p</option>
+                <option value="720" selected>720p</option>
+                <option value="480">480p</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="vcBitrate"><span>Video bitrate</span><output id="vcBitrateLabel">1.5 Mbps</output></label>
+              <input id="vcBitrate" type="range" min="0.4" max="6" step="0.1" value="1.5">
+            </div>
+          </div>
+          <div class="status" id="vcEstimate" style="font-size:13px;"></div>
+          <div class="actions">
+            <button class="btn btn-primary btn-lg" id="vcRun" type="button" disabled>Compress &amp; Download</button>
+            <button class="btn btn-lg" id="vcCancel" type="button" hidden>Cancel</button>
+          </div>
+          <div class="prog" id="vcProg" hidden><span></span></div>
+          <div class="preview-box" id="vcOutBox" hidden>
+            <video id="vcOutVideo" controls playsinline style="width:100%; max-height:320px; border-radius:8px; background:#000;"></video>
+            <div class="preview-bar">
+              <span id="vcOutInfo"></span>
+              <button class="btn btn-primary btn-sm" type="button" id="vcDownload">Download</button>
+            </div>
+          </div>
+          <div class="status" id="vcStatus" aria-live="polite"></div>
+          <p class="note">Runs 100% locally in your browser at ~1× playback speed (keep this tab open while compressing). Output is MP4 where supported or WebM.</p>
+        </div>
       `
     };
 
@@ -784,10 +841,15 @@
     }
 
     let activeQrStream = null;
+    let activeVideoCancel = null;
     function stopActiveQrCamera() {
       if (activeQrStream) {
         activeQrStream.getTracks().forEach(t => t.stop());
         activeQrStream = null;
+      }
+      if (activeVideoCancel) {
+        activeVideoCancel();
+        activeVideoCancel = null;
       }
     }
 
@@ -1271,6 +1333,249 @@
             status.className = 'status err';
           }
         });
+      }
+
+      if (n === 'videocompress') {
+        const drop = document.getElementById('vcDrop');
+        const input = document.getElementById('vcFile');
+        const box = document.getElementById('vcBox');
+        const preview = document.getElementById('vcPreview');
+        const info = document.getElementById('vcInfo');
+        const changeBtn = document.getElementById('vcChange');
+        const resEl = document.getElementById('vcRes');
+        const brEl = document.getElementById('vcBitrate');
+        const brLabel = document.getElementById('vcBitrateLabel');
+        const estEl = document.getElementById('vcEstimate');
+        const runBtn = document.getElementById('vcRun');
+        const cancelBtn = document.getElementById('vcCancel');
+        const prog = document.getElementById('vcProg');
+        const outBox = document.getElementById('vcOutBox');
+        const outVideo = document.getElementById('vcOutVideo');
+        const outInfo = document.getElementById('vcOutInfo');
+        const dlBtn = document.getElementById('vcDownload');
+        const status = document.getElementById('vcStatus');
+
+        let file = null, duration = 0, srcW = 0, srcH = 0, outBlob = null, outExt = 'webm', outUrl = null;
+        let cancelled = false;
+
+        const fmtDur = sec => {
+          if (!isFinite(sec)) return '—';
+          const m = Math.floor(sec / 60), s = Math.round(sec % 60);
+          return `${m}:${String(s).padStart(2, '0')}`;
+        };
+
+        const updateEstimate = () => {
+          const mbps = Number(brEl.value) || 1.5;
+          brLabel.textContent = mbps.toFixed(1) + ' Mbps';
+          if (!duration || !file) { estEl.textContent = ''; return; }
+          const estBytes = duration * (mbps * 1e6 + 128000) / 8;
+          estEl.textContent = `Estimated size: ~${fileSize(estBytes)} (original: ${fileSize(file.size)})`;
+        };
+
+        const presets = {
+          balanced: { res: '720', br: '1.5' },
+          smaller: { res: '720', br: '1.0' },
+          compact: { res: '480', br: '0.5' }
+        };
+
+        document.querySelectorAll('[data-vc-preset]').forEach(btn => {
+          btn.onclick = () => {
+            document.querySelectorAll('[data-vc-preset]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const p = presets[btn.dataset.vcPreset];
+            if (p) { resEl.value = p.res; brEl.value = p.br; updateEstimate(); }
+          };
+        });
+        brEl.oninput = () => {
+          document.querySelectorAll('[data-vc-preset]').forEach(b => b.classList.remove('active'));
+          updateEstimate();
+        };
+        resEl.onchange = () => {
+          document.querySelectorAll('[data-vc-preset]').forEach(b => b.classList.remove('active'));
+        };
+        changeBtn.onclick = () => input.click();
+
+        const pickMime = () => {
+          const cands = [
+            ['video/mp4;codecs=avc1,mp4a.40.2', 'mp4'],
+            ['video/mp4', 'mp4'],
+            ['video/webm;codecs=vp9,opus', 'webm'],
+            ['video/webm;codecs=vp8,opus', 'webm'],
+            ['video/webm', 'webm']
+          ];
+          for (const [mime, ext] of cands) {
+            if (window.MediaRecorder && MediaRecorder.isTypeSupported(mime)) return { mime, ext };
+          }
+          return { mime: '', ext: 'webm' };
+        };
+
+        bindDrop(drop, input, files => {
+          const f = files[0];
+          if (!f) return;
+          if (!f.type.startsWith('video/')) { showToast('Choose a video file.', 'error'); return; }
+          if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+          outBox.hidden = true;
+          file = f;
+          const url = URL.createObjectURL(f);
+          preview.src = url;
+          preview.onloadedmetadata = () => {
+            duration = preview.duration || 0;
+            srcW = preview.videoWidth || 1280;
+            srcH = preview.videoHeight || 720;
+            info.textContent = `${srcW} × ${srcH} · ${fmtDur(duration)} · ${fileSize(f.size)}`;
+            drop.hidden = true;
+            box.hidden = false;
+            runBtn.disabled = false;
+            status.textContent = '';
+            updateEstimate();
+          };
+        });
+
+        dlBtn.onclick = () => {
+          if (!outBlob) return;
+          const base = (file?.name || 'video').replace(/\.[^.]+$/, '');
+          download(outBlob, `${base}-reduced.${outExt}`);
+          showToast('Reduced video downloaded.', 'success');
+        };
+
+        runBtn.onclick = async () => {
+          if (!file || !window.MediaRecorder) {
+            status.textContent = 'Your browser does not support local video compression (MediaRecorder missing).';
+            status.className = 'status err';
+            return;
+          }
+          cancelled = false;
+          runBtn.disabled = true;
+          cancelBtn.hidden = false;
+          outBox.hidden = true;
+          prog.hidden = false;
+          prog.firstElementChild.style.width = '0%';
+          status.textContent = 'Preparing video…';
+          status.className = 'status';
+
+          let rec = null, workVideo = null, audioCtx = null, rafId = null;
+          const cleanup = () => {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            if (workVideo) { workVideo.pause(); URL.revokeObjectURL(workVideo.src); workVideo = null; }
+            if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
+            activeVideoCancel = null;
+          };
+
+          cancelBtn.onclick = () => {
+            cancelled = true;
+            if (rec && rec.state !== 'inactive') rec.stop();
+            cleanup();
+            status.textContent = 'Compression cancelled.';
+            status.className = 'status';
+            cancelBtn.hidden = true;
+            runBtn.disabled = false;
+          };
+          activeVideoCancel = () => { cancelled = true; if (rec && rec.state !== 'inactive') rec.stop(); cleanup(); };
+
+          try {
+            workVideo = document.createElement('video');
+            workVideo.src = URL.createObjectURL(file);
+            workVideo.playsInline = true;
+            workVideo.crossOrigin = 'anonymous';
+            await new Promise((ok, no) => {
+              workVideo.onloadedmetadata = ok;
+              workVideo.onerror = () => no(new Error('Could not decode video.'));
+            });
+
+            const maxShort = Number(resEl.value) || 0;
+            let w = workVideo.videoWidth || srcW;
+            let h = workVideo.videoHeight || srcH;
+            if (maxShort > 0) {
+              const shortSide = Math.min(w, h);
+              if (shortSide > maxShort) {
+                const scale = maxShort / shortSide;
+                w = Math.round(w * scale);
+                h = Math.round(h * scale);
+              }
+            }
+            // Ensure even dimensions for hardware encoders
+            w = Math.max(2, w - (w % 2));
+            h = Math.max(2, h - (h % 2));
+
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            const canvasStream = c.captureStream(30);
+
+            // Preserve audio track if possible without playing through speakers
+            try {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (AC) {
+                audioCtx = new AC();
+                const srcNode = audioCtx.createMediaElementSource(workVideo);
+                const dest = audioCtx.createMediaStreamDestination();
+                srcNode.connect(dest);
+                dest.stream.getAudioTracks().forEach(t => canvasStream.addTrack(t));
+                if (audioCtx.state === 'suspended') await audioCtx.resume();
+              }
+            } catch (e) {
+              workVideo.muted = true;
+            }
+
+            const { mime, ext } = pickMime();
+            outExt = ext;
+            const bitrate = Math.round((Number(brEl.value) || 1.5) * 1e6);
+            const recOpts = { videoBitsPerSecond: bitrate, audioBitsPerSecond: 128000 };
+            if (mime) recOpts.mimeType = mime;
+
+            const chunks = [];
+            rec = new MediaRecorder(canvasStream, recOpts);
+            rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+            const done = new Promise((ok, no) => {
+              rec.onstop = () => ok(new Blob(chunks, { type: mime || 'video/webm' }));
+              rec.onerror = e => no(e.error || new Error('Recording error'));
+            });
+
+            const drawLoop = () => {
+              if (cancelled || !workVideo) return;
+              ctx.drawImage(workVideo, 0, 0, w, h);
+              if (workVideo.duration > 0) {
+                const pct = Math.min(99, Math.round((workVideo.currentTime / workVideo.duration) * 100));
+                prog.firstElementChild.style.width = pct + '%';
+                status.textContent = `Compressing… ${pct}% (${fmtDur(workVideo.currentTime)} / ${fmtDur(workVideo.duration)})`;
+              }
+              if (!workVideo.ended) rafId = requestAnimationFrame(drawLoop);
+            };
+
+            rec.start(250);
+            workVideo.onended = () => { if (rec && rec.state !== 'inactive') rec.stop(); };
+            await workVideo.play();
+            rafId = requestAnimationFrame(drawLoop);
+
+            const blob = await done;
+            cleanup();
+            if (cancelled) return;
+
+            outBlob = blob;
+            if (outUrl) URL.revokeObjectURL(outUrl);
+            outUrl = URL.createObjectURL(blob);
+            outVideo.src = outUrl;
+            const pctSaved = Math.round((1 - blob.size / file.size) * 100);
+            const deltaText = pctSaved >= 0 ? `−${pctSaved}% saved` : `+${Math.abs(pctSaved)}% larger`;
+            outInfo.textContent = `${fileSize(file.size)} → ${fileSize(blob.size)} (${deltaText}) · ${w}×${h} ${ext.toUpperCase()}`;
+            outBox.hidden = false;
+            prog.firstElementChild.style.width = '100%';
+            status.textContent = `Done! ${fileSize(file.size)} → ${fileSize(blob.size)} (${deltaText})`;
+            status.className = 'status ok';
+            showToast('Video compressed!', 'success');
+          } catch (e) {
+            cleanup();
+            if (!cancelled) {
+              status.textContent = e.message || 'Video compression failed.';
+              status.className = 'status err';
+            }
+          } finally {
+            cancelBtn.hidden = true;
+            runBtn.disabled = false;
+          }
+        };
       }
     }
 
