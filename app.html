@@ -393,13 +393,14 @@
     /* QR Maker Mode Switch & Label Builder */
     .qr-mode {
       display: inline-grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, auto);
       gap: 4px;
       padding: 4px;
       border-radius: var(--radius-pill);
       background: var(--surface);
       border: 1px solid var(--border);
       margin-bottom: 18px;
+      max-width: 100%;
     }
     .qr-mode button {
       border: 0;
@@ -475,8 +476,8 @@
     .lbl-details[open] summary::after { content: '−'; color: var(--accent); }
     .lbl-details[open] summary { margin-bottom: 14px; color: var(--text); }
     @media (max-width: 560px) {
-      .qr-mode { display: grid; width: 100%; }
-      .qr-mode button { min-height: 40px; }
+      .qr-mode { display: grid; width: 100%; grid-template-columns: repeat(3, 1fr); }
+      .qr-mode button { min-height: 40px; padding: 6px 6px; font-size: 12px; }
       .lbl-row { grid-template-columns: 1fr 1.25fr 38px; gap: 6px; }
     }
   </style>
@@ -847,6 +848,7 @@
 
         <div class="qr-mode" role="tablist" aria-label="QR maker mode">
           <button type="button" class="active" data-qr-mode="simple" role="tab" aria-selected="true">Simple QR</button>
+          <button type="button" data-qr-mode="clone" role="tab" aria-selected="false">Clone Pattern</button>
           <button type="button" data-qr-mode="label" role="tab" aria-selected="false">Label Sticker</button>
         </div>
 
@@ -971,6 +973,63 @@
 
           <div class="status" id="lblStatus" aria-live="polite"></div>
           <p class="note">Only use your own brand logo or authorized compliance marks. Labels render locally at 1000 × 620 px.</p>
+        </div>
+
+        <!-- Mode 3: Clone Pattern from Reference QR Image -->
+        <div class="stack" id="qrClonePane" hidden>
+          <label class="dropzone" id="clDrop">
+            <input id="clFile" type="file" accept="image/*">
+            <strong id="clDropTitle">Upload a reference QR image</strong>
+            <span>Auto-detects pattern (XML, JSON, Key:Value, URL, text) &amp; colors</span>
+          </label>
+
+          <div class="status" id="clStatus" aria-live="polite"></div>
+
+          <div class="stack" id="clEditor" hidden>
+            <div class="preview-box" style="padding:20px;">
+              <canvas id="clCanvas" style="max-width:260px; width:100%; height:auto; border-radius:10px; background:#fff;"></canvas>
+              <div class="preview-bar" style="justify-content:center;">
+                <span id="clFormatBadge" style="font-family:var(--font-mono); font-size:12px; color:var(--accent);"></span>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-primary btn-lg" id="clDownloadBtn" type="button">Download New QR PNG</button>
+              <button class="btn btn-lg" id="clToLabelBtn" type="button">Send to Label Sticker →</button>
+            </div>
+
+            <div class="field" id="clFieldsWrap" hidden>
+              <div class="field-label"><span>Detected pattern fields (edit values below)</span></div>
+              <div class="lbl-fields" id="clFields"></div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="clRaw">Full QR data (same pattern, live rebuilt)</label>
+              <textarea class="input" id="clRaw" rows="5" style="height:auto; padding:10px 12px; font-family:var(--font-mono); font-size:12.5px; resize:vertical;"></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label class="field-label" for="clSize">Output size</label>
+                <select class="select" id="clSize">
+                  <option value="256">Small (256 px)</option>
+                  <option value="512" selected>Medium (512 px)</option>
+                  <option value="1024">High-Res (1024 px)</option>
+                </select>
+              </div>
+              <div class="color-row">
+                <div class="field">
+                  <label class="field-label" for="clFg">QR Color</label>
+                  <input class="input" id="clFg" type="color" value="#0a0d12" style="padding:4px; cursor:pointer;">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="clBg">Background</label>
+                  <input class="input" id="clBg" type="color" value="#ffffff" style="padding:4px; cursor:pointer;">
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="note">Upload your own QR pattern to clone its structure with updated values. Everything runs locally in your browser.</p>
         </div>
       `,
 
@@ -1459,21 +1518,23 @@
           }, 'image/png');
         };
 
-        // --- Mode Switch: Simple QR vs Label Sticker ---
+        // --- Mode Switch: Simple QR vs Clone Pattern vs Label Sticker ---
         const simplePane = document.getElementById('qrSimplePane');
+        const clonePane = document.getElementById('qrClonePane');
         const labelPane = document.getElementById('qrLabelPane');
+        const switchQrMode = (mode) => {
+          document.querySelectorAll('[data-qr-mode]').forEach(b => {
+            const active = b.dataset.qrMode === mode;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          simplePane.hidden = mode !== 'simple';
+          clonePane.hidden = mode !== 'clone';
+          labelPane.hidden = mode !== 'label';
+          if (mode === 'label') scheduleLabelDraw();
+        };
         document.querySelectorAll('[data-qr-mode]').forEach(btn => {
-          btn.onclick = () => {
-            const isLabel = btn.dataset.qrMode === 'label';
-            document.querySelectorAll('[data-qr-mode]').forEach(b => {
-              const active = b === btn;
-              b.classList.toggle('active', active);
-              b.setAttribute('aria-selected', String(active));
-            });
-            simplePane.hidden = isLabel;
-            labelPane.hidden = !isLabel;
-            if (isLabel) scheduleLabelDraw();
-          };
+          btn.onclick = () => switchQrMode(btn.dataset.qrMode);
         });
 
         // --- Editable Label Sticker Builder ---
@@ -1742,6 +1803,286 @@
         };
 
         renderFieldRows();
+
+        // --- Mode 3: Clone Pattern from Reference QR Image ---
+        const clDrop = document.getElementById('clDrop');
+        const clFile = document.getElementById('clFile');
+        const clDropTitle = document.getElementById('clDropTitle');
+        const clStatus = document.getElementById('clStatus');
+        const clEditor = document.getElementById('clEditor');
+        const clCanvas = document.getElementById('clCanvas');
+        const clFormatBadge = document.getElementById('clFormatBadge');
+        const clFieldsWrap = document.getElementById('clFieldsWrap');
+        const clFieldsEl = document.getElementById('clFields');
+        const clRaw = document.getElementById('clRaw');
+        const clSize = document.getElementById('clSize');
+        const clFg = document.getElementById('clFg');
+        const clBg = document.getElementById('clBg');
+        const clDownloadBtn = document.getElementById('clDownloadBtn');
+        const clToLabelBtn = document.getElementById('clToLabelBtn');
+
+        let cloneParsed = null; // { type, fields: [{key, val}], rebuild() }
+
+        const decodeQrFromImg = async (im) => {
+          // 1) Native BarcodeDetector
+          if ('BarcodeDetector' in window) {
+            try {
+              const det = new window.BarcodeDetector({ formats: ['qr_code'] });
+              const hits = await det.detect(im);
+              if (hits?.[0]?.rawValue) return hits[0].rawValue;
+            } catch (e) {}
+          }
+          // 2) ZXing-cpp WASM multi-binarizer (best on dense/dusty printed labels)
+          try {
+            await loadScript('https://cdn.jsdelivr.net/npm/zxing-wasm@2.2.0/dist/iife/reader/index.js');
+            const Z = window.ZXingWASM;
+            if (Z?.readBarcodesFromImageData) {
+              Z.setZXingModuleOverrides({
+                locateFile: (path, prefix) => path.endsWith('.wasm')
+                  ? 'https://cdn.jsdelivr.net/npm/zxing-wasm@2.2.0/dist/reader/' + path
+                  : prefix + path
+              });
+              const c = document.createElement('canvas');
+              let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+              if (Math.max(w, h) > 1800) { const s = 1800 / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+              c.width = w; c.height = h;
+              const ctx = c.getContext('2d', { willReadFrequently: true });
+              ctx.drawImage(im, 0, 0, w, h);
+              const imgData = ctx.getImageData(0, 0, w, h);
+              for (const opts of [
+                { binarizer: 'LocalAverage', tryDenoise: true },
+                { binarizer: 'GlobalHistogram', tryDenoise: false },
+                { binarizer: 'FixedThreshold', tryDenoise: true },
+                { binarizer: 'LocalAverage', tryDenoise: false }
+              ]) {
+                const res = await Z.readBarcodesFromImageData(imgData, {
+                  tryHarder: true, tryRotate: true, tryInvert: true, tryDownscale: true,
+                  formats: ['QRCode', 'MicroQRCode', 'RMQRCode'], ...opts
+                });
+                if (res?.length && res[0].text) return res[0].text;
+              }
+            }
+          } catch (e) {}
+          // 3) jsQR fallback
+          try {
+            await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js');
+            if (typeof window.jsQR === 'function') {
+              const c = document.createElement('canvas');
+              let w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+              if (Math.max(w, h) > 1400) { const s = 1400 / Math.max(w, h); w = Math.round(w * s); h = Math.round(h * s); }
+              c.width = w; c.height = h;
+              const ctx = c.getContext('2d', { willReadFrequently: true });
+              ctx.drawImage(im, 0, 0, w, h);
+              const d = ctx.getImageData(0, 0, w, h);
+              const hit = window.jsQR(d.data, d.width, d.height, { inversionAttempts: 'attemptBoth' });
+              if (hit?.data) return hit.data;
+            }
+          } catch (e) {}
+          return null;
+        };
+
+        // Parse XML / JSON / URL params / Key:Value pattern while preserving structure
+        const parsePattern = (text) => {
+          const t = text || '';
+          // A) XML leaf tags (<TAG>value</TAG>) — preserves headers, comments, line breaks
+          const xmlRe = /<([A-Za-z_][\w.-]*)>([^<>]*)<\/\1>/g;
+          const xmlMatches = [...t.matchAll(xmlRe)];
+          if (xmlMatches.length >= 1 && t.includes('<') && t.includes('>')) {
+            const fields = xmlMatches.map((m, i) => ({
+              key: m[1], val: m[2], start: m.index, end: m.index + m[0].length, tag: m[1], idx: i
+            }));
+            return {
+              type: 'XML Pattern',
+              fields,
+              rebuild() {
+                let out = '';
+                let cursor = 0;
+                for (const f of fields) {
+                  out += t.slice(cursor, f.start) + `<${f.tag}>${f.val}</${f.tag}>`;
+                  cursor = f.end;
+                }
+                out += t.slice(cursor);
+                return out;
+              }
+            };
+          }
+          // B) JSON object
+          const trimmed = t.trim();
+          if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+            try {
+              const obj = JSON.parse(trimmed);
+              if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+                const keys = Object.keys(obj);
+                if (keys.length) {
+                  const fields = keys.map(k => ({ key: k, val: typeof obj[k] === 'object' ? JSON.stringify(obj[k]) : String(obj[k]) }));
+                  const pretty = trimmed.includes('\n');
+                  return {
+                    type: 'JSON Pattern',
+                    fields,
+                    rebuild() {
+                      const next = {};
+                      fields.forEach(f => { next[f.key] = f.val; });
+                      return JSON.stringify(next, null, pretty ? 2 : 0);
+                    }
+                  };
+                }
+              }
+            } catch (e) {}
+          }
+          // C) URL with query params
+          if (/^https?:\/\//i.test(trimmed) && trimmed.includes('?')) {
+            try {
+              const u = new URL(trimmed);
+              const entries = [...u.searchParams.entries()];
+              if (entries.length) {
+                const fields = entries.map(([k, v]) => ({ key: k, val: v }));
+                return {
+                  type: 'URL Parameters',
+                  fields,
+                  rebuild() {
+                    const next = new URL(trimmed);
+                    next.search = '';
+                    fields.forEach(f => next.searchParams.append(f.key, f.val));
+                    return next.toString();
+                  }
+                };
+              }
+            } catch (e) {}
+          }
+          // D) Key: Value or Key=Value lines
+          const lines = t.split(/\r?\n/);
+          const kv = [];
+          lines.forEach((line, li) => {
+            const m = line.match(/^([^:=]{1,32})([:=])(.+)$/);
+            if (m && !/^https?$/i.test(m[1].trim())) {
+              kv.push({ key: m[1].trim(), sep: m[2], val: m[3].trim(), li });
+            }
+          });
+          if (kv.length >= 2) {
+            return {
+              type: 'Key-Value Lines',
+              fields: kv,
+              rebuild() {
+                const out = [...lines];
+                kv.forEach(f => { out[f.li] = `${f.key}${f.sep} ${f.val}`; });
+                return out.join('\n');
+              }
+            };
+          }
+          return { type: 'Raw Text', fields: [], rebuild: () => clRaw.value };
+        };
+
+        const drawCloneQr = async () => {
+          const val = clRaw.value || '';
+          if (!val) return;
+          try {
+            await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js');
+            if (typeof window.qrcode !== 'function') return;
+            const utf8 = unescape(encodeURIComponent(val));
+            const qr = window.qrcode(0, 'M');
+            qr.addData(utf8, 'Byte');
+            qr.make();
+            const cnt = qr.getModuleCount();
+            const quiet = 2;
+            const total = cnt + quiet * 2;
+            const target = Number(clSize.value) || 512;
+            const scale = Math.max(2, Math.floor(target / total));
+            const outSize = total * scale;
+            clCanvas.width = outSize;
+            clCanvas.height = outSize;
+            const ctx = clCanvas.getContext('2d');
+            ctx.fillStyle = clBg.value || '#ffffff';
+            ctx.fillRect(0, 0, outSize, outSize);
+            ctx.fillStyle = clFg.value || '#0a0d12';
+            for (let r = 0; r < cnt; r++) {
+              for (let c = 0; c < cnt; c++) {
+                if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+              }
+            }
+            clStatus.textContent = `New QR ready (${cnt}×${cnt} modules) — scan or download.`;
+            clStatus.className = 'status ok';
+          } catch (e) {
+            clStatus.textContent = 'Data is too long for a QR code. Shorten a value.';
+            clStatus.className = 'status err';
+          }
+        };
+
+        const renderCloneFields = () => {
+          clFieldsEl.innerHTML = '';
+          if (!cloneParsed || !cloneParsed.fields.length) {
+            clFieldsWrap.hidden = true;
+            return;
+          }
+          clFieldsWrap.hidden = false;
+          cloneParsed.fields.forEach(f => {
+            const row = document.createElement('div');
+            row.className = 'lbl-row';
+            row.style.gridTemplateColumns = 'minmax(95px, 0.85fr) minmax(0, 1.5fr)';
+            const label = document.createElement('div');
+            label.style.cssText = 'font-family:var(--font-mono);font-size:12px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+            label.textContent = f.key;
+            label.title = f.key;
+            const input = document.createElement('input');
+            input.className = 'input';
+            input.type = 'text';
+            input.value = f.val;
+            input.oninput = () => {
+              f.val = input.value;
+              clRaw.value = cloneParsed.rebuild();
+              drawCloneQr();
+            };
+            row.appendChild(label);
+            row.appendChild(input);
+            clFieldsEl.appendChild(row);
+          });
+        };
+
+        bindDrop(clDrop, clFile, async files => {
+          const f = files[0]; if (!f) return;
+          clStatus.textContent = 'Reading QR pattern…';
+          clStatus.className = 'status';
+          try {
+            const im = await loadImage(f);
+            const text = await decodeQrFromImg(im);
+            clFile.value = '';
+            if (!text) {
+              clEditor.hidden = true;
+              clStatus.textContent = 'No QR code found in this image. Try a clearer photo.';
+              clStatus.className = 'status err';
+              return;
+            }
+            clDropTitle.textContent = 'Pattern loaded: ' + f.name;
+            cloneParsed = parsePattern(text);
+            clFormatBadge.textContent = cloneParsed.type + (cloneParsed.fields.length ? ` · ${cloneParsed.fields.length} editable fields` : '');
+            clRaw.value = text;
+            renderCloneFields();
+            clEditor.hidden = false;
+            await drawCloneQr();
+            showToast('QR pattern cloned! Edit values below.', 'success');
+          } catch (e) {
+            clStatus.textContent = e.message || 'Could not read QR pattern.';
+            clStatus.className = 'status err';
+          }
+        });
+
+        clRaw.addEventListener('input', () => drawCloneQr());
+        [clSize, clFg, clBg].forEach(el => el.addEventListener('change', () => drawCloneQr()));
+
+        clDownloadBtn.onclick = () => {
+          clCanvas.toBlob(b => {
+            if (b) { download(b, 'scorpio-cloned-qr.png'); showToast('Cloned QR downloaded!', 'success'); }
+          }, 'image/png');
+        };
+
+        clToLabelBtn.onclick = () => {
+          if (cloneParsed?.fields?.length) {
+            lblFields = cloneParsed.fields.slice(0, 8).map(f => ({ key: f.key, val: f.val }));
+            renderFieldRows();
+          }
+          lblQrData.value = clRaw.value;
+          switchQrMode('label');
+          showToast('Loaded into Label Sticker builder!', 'success');
+        };
       }
 
       if (n === 'qrreader') {
