@@ -1298,6 +1298,54 @@
           return code?.data || null;
         };
 
+        const tryZxingWasm = async (im) => {
+          try {
+            await loadScript('https://cdn.jsdelivr.net/npm/zxing-wasm@2.2.0/dist/iife/reader/index.js');
+            const Z = window.ZXingWASM;
+            if (!Z?.readBarcodesFromImageData) return null;
+            Z.setZXingModuleOverrides({
+              locateFile: (path, prefix) => path.endsWith('.wasm')
+                ? 'https://cdn.jsdelivr.net/npm/zxing-wasm@2.2.0/dist/reader/' + path
+                : prefix + path
+            });
+            const c = document.createElement('canvas');
+            let w = im.naturalWidth || im.width;
+            let h = im.naturalHeight || im.height;
+            const maxDim = 1800;
+            if (Math.max(w, h) > maxDim) {
+              const sc = maxDim / Math.max(w, h);
+              w = Math.round(w * sc);
+              h = Math.round(h * sc);
+            }
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(im, 0, 0, w, h);
+            const imageData = ctx.getImageData(0, 0, w, h);
+
+            const attempts = [
+              { binarizer: 'LocalAverage', tryDenoise: true },
+              { binarizer: 'GlobalHistogram', tryDenoise: false },
+              { binarizer: 'GlobalHistogram', tryDenoise: true },
+              { binarizer: 'FixedThreshold', tryDenoise: true },
+              { binarizer: 'LocalAverage', tryDenoise: false }
+            ];
+            for (const opts of attempts) {
+              const res = await Z.readBarcodesFromImageData(imageData, {
+                tryHarder: true,
+                tryRotate: true,
+                tryInvert: true,
+                tryDownscale: true,
+                formats: ['QRCode', 'MicroQRCode', 'RMQRCode'],
+                ...opts
+              });
+              if (res?.length && res[0].text) return res[0].text;
+            }
+            return null;
+          } catch (e) {
+            return null;
+          }
+        };
+
         const tryZxing = async (file) => {
           try {
             await loadScript('https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js');
@@ -1376,10 +1424,16 @@
             status.className = 'status';
             const im = await loadImage(f);
 
-            // 1) Native BarcodeDetector (best on dense/smudged/tilted printed QRs in Chrome/Android)
+            // 1) Native BarcodeDetector (instant on Chrome/Android when supported)
             let decoded = await tryNativeDetector(im);
 
-            // 2) Multi-pass jsQR fallback (original, resized, contrast-boosted)
+            // 2) ZXing-cpp WebAssembly multi-binarizer (handles dense, dusty, smudged printed QRs)
+            if (!decoded) {
+              status.textContent = 'Running deep QR scan (WASM)…';
+              decoded = await tryZxingWasm(im);
+            }
+
+            // 3) Multi-pass jsQR fallback
             if (!decoded) {
               try { await loadScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'); } catch (e) {}
               decoded =
@@ -1390,12 +1444,12 @@
                 tryJsQrPass(im, 0, 'grayscale(1) contrast(1.8)');
             }
 
-            // 3) ZXing TRY_HARDER fallback for very dense or slightly damaged codes
+            // 4) Legacy ZXing JS fallback
             if (!decoded) {
-              status.textContent = 'Running deep QR scan…';
               decoded = await tryZxing(f);
             }
 
+            input.value = '';
             if (!decoded) {
               resBox.hidden = true;
               status.textContent = 'No QR code found. Try cropping closer to the QR with good lighting.';
