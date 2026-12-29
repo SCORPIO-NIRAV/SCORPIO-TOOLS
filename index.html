@@ -420,6 +420,43 @@
       .pro-card { flex-direction: column; align-items: stretch; }
       .pro-card .btn { width: 100%; }
     }
+    /* Quick Search Modal */
+    .qs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 12px;
+      max-height: 52vh;
+      overflow-y: auto;
+    }
+    .qs-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .qs-item:hover,
+    .qs-item:focus-visible {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+    .qs-item b { font-size: 14px; font-weight: 600; }
+    .qs-item small { font-size: 12px; color: var(--text-muted); }
+    .qs-empty {
+      padding: 20px 10px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
@@ -440,6 +477,9 @@
       </nav>
 
       <div class="header-actions">
+        <button class="theme-toggle" type="button" id="openHomeSearch" aria-label="Search tools" title="Search tools">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -484,13 +524,7 @@
     <!-- Tools -->
     <section class="section" id="tools">
       <div class="container">
-        <div class="tools-head">
-          <h2 class="section-title">Choose a tool</h2>
-          <div class="search-wrap">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input class="input" id="toolSearch" type="search" placeholder="Search tools…" aria-label="Search tools" autocomplete="off">
-          </div>
-        </div>
+        <h2 class="section-title">Choose a tool</h2>
         <div class="tool-grid" id="toolGrid">
           <a class="tool-card" href="app.html#metadata" data-keywords="metadata exif gps camera clean strip remover">
             <div class="tool-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
@@ -613,6 +647,16 @@
         <button class="btn btn-primary" type="button" id="proVerifyOtp" style="display:none;">Verify</button>
       </div>
       <div class="modal-status" id="proLoginStatus" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Quick Tool Search Modal -->
+  <div class="modal-backdrop" id="homeSearchModal" role="dialog" aria-modal="true" aria-label="Search tools">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close">×</button>
+      <h3>Search tools</h3>
+      <input class="input" id="homeSearchInput" type="search" placeholder="Type tool name or keyword…" autocomplete="off">
+      <div class="qs-list" id="homeSearchList"></div>
     </div>
   </div>
 
@@ -758,42 +802,38 @@
         s.className = 'modal-status err';
       }
     });
-    // Live tool search
-    const toolSearch = document.getElementById('toolSearch');
-    const toolGrid = document.getElementById('toolGrid');
-    const toolCards = [...(toolGrid?.querySelectorAll('.tool-card') || [])];
-    const runSearch = () => {
-      const q = (toolSearch.value || '').trim().toLowerCase();
-      let shown = 0;
-      toolCards.forEach(card => {
-        const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
-        const match = !q || hay.includes(q);
-        card.hidden = !match;
-        if (match) shown++;
-      });
-      let empty = document.getElementById('searchEmpty');
-      if (!shown) {
-        if (!empty) {
-          empty = document.createElement('div');
-          empty.id = 'searchEmpty';
-          empty.className = 'search-empty';
-          empty.innerHTML = 'No tools match your search. <button type="button" class="link-btn" id="clearSearch">Clear</button>';
-          toolGrid.appendChild(empty);
-          empty.querySelector('#clearSearch').onclick = () => { toolSearch.value = ''; runSearch(); toolSearch.focus(); };
-        }
-      } else if (empty) {
-        empty.remove();
+    // Header Search Icon -> Quick Tool Search Modal
+    const homeCards = [...document.querySelectorAll('#toolGrid .tool-card')].map(card => ({
+      href: card.getAttribute('href'),
+      title: card.querySelector('h3')?.textContent || '',
+      desc: card.querySelector('p')?.textContent || '',
+      kw: (card.dataset.keywords || '').toLowerCase()
+    }));
+    const hsModal = document.getElementById('homeSearchModal');
+    const hsInput = document.getElementById('homeSearchInput');
+    const hsList = document.getElementById('homeSearchList');
+    const renderHs = () => {
+      const q = (hsInput.value || '').trim().toLowerCase();
+      const hits = homeCards.filter(t => !q || (t.title + ' ' + t.desc + ' ' + t.kw).toLowerCase().includes(q));
+      if (!hits.length) {
+        hsList.innerHTML = '<div class="qs-empty">No tools match your search.</div>';
+        return;
       }
+      hsList.innerHTML = hits.map(t => `<a class="qs-item" href="${t.href}"><b>${t.title}</b><small>${t.desc}</small></a>`).join('');
     };
-    toolSearch?.addEventListener('input', runSearch);
+    const openHs = () => {
+      hsInput.value = '';
+      renderHs();
+      openModal('homeSearchModal');
+      setTimeout(() => hsInput.focus(), 50);
+    };
+    document.getElementById('openHomeSearch')?.addEventListener('click', openHs);
+    hsInput?.addEventListener('input', renderHs);
     document.addEventListener('keydown', e => {
-      if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      const tag = document.activeElement?.tagName;
+      if ((e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
         e.preventDefault();
-        toolSearch?.focus();
-      } else if (e.key === 'Escape' && document.activeElement === toolSearch) {
-        toolSearch.value = '';
-        runSearch();
-        toolSearch.blur();
+        openHs();
       }
     });
   </script>
