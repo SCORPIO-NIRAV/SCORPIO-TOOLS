@@ -390,6 +390,95 @@
       font-size: 13px;
       color: var(--text-muted);
     }
+    /* QR Maker Mode Switch & Label Builder */
+    .qr-mode {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .qr-mode button {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s var(--ease);
+    }
+    .qr-mode button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .lbl-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lbl-row {
+      display: grid;
+      grid-template-columns: minmax(90px, 0.85fr) minmax(0, 1.35fr) 36px;
+      gap: 8px;
+      align-items: center;
+    }
+    .lbl-row .input {
+      height: 40px;
+      font-size: 13.5px;
+    }
+    .lbl-del {
+      width: 36px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .lbl-del:hover {
+      border-color: var(--danger-border);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+    .lbl-details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      padding: 12px 14px;
+    }
+    .lbl-details summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .lbl-details summary::-webkit-details-marker { display: none; }
+    .lbl-details summary::after { content: '+'; font-family: var(--font-mono); }
+    .lbl-details[open] summary::after { content: '−'; color: var(--accent); }
+    .lbl-details[open] summary { margin-bottom: 14px; color: var(--text); }
+    @media (max-width: 560px) {
+      .qr-mode { display: grid; width: 100%; }
+      .qr-mode button { min-height: 40px; }
+      .lbl-row { grid-template-columns: 1fr 1.25fr 38px; gap: 6px; }
+    }
   </style>
 </head>
 <body>
@@ -753,12 +842,19 @@
       qrmaker: `
         <div class="ws-title">
           <h1>QR Code Maker</h1>
-          <p>Create and download clean QR codes for links, text, Wi-Fi, or contacts.</p>
+          <p>Create simple QR codes or design fully editable product &amp; inventory label stickers.</p>
         </div>
-        <div class="stack">
+
+        <div class="qr-mode" role="tablist" aria-label="QR maker mode">
+          <button type="button" class="active" data-qr-mode="simple" role="tab" aria-selected="true">Simple QR</button>
+          <button type="button" data-qr-mode="label" role="tab" aria-selected="false">Label Sticker</button>
+        </div>
+
+        <!-- Mode 1: Simple QR -->
+        <div class="stack" id="qrSimplePane">
           <div class="field">
             <label class="field-label" for="qrText">Text or URL</label>
-            <input class="input" id="qrText" type="text" placeholder="https://example.com or any text" autocomplete="off">
+            <textarea class="input" id="qrText" rows="2" placeholder="https://example.com or any text" style="height:auto; padding:10px 12px; resize:vertical;"></textarea>
           </div>
           <div class="grid-2">
             <div class="field">
@@ -769,7 +865,7 @@
                 <option value="1024">High-Res (1024 × 1024)</option>
               </select>
             </div>
-            <div class="grid-2">
+            <div class="color-row">
               <div class="field">
                 <label class="field-label" for="qrFg">Color</label>
                 <input class="input" id="qrFg" type="color" value="#0f172a" style="padding:4px; cursor:pointer;">
@@ -788,7 +884,93 @@
             <button class="btn btn-lg" id="qrDownloadBtn" type="button" disabled>Download PNG</button>
           </div>
           <div class="status" id="qrStatus" aria-live="polite"></div>
-          <p class="note">Generated directly in your browser. Requires internet once to load the QR library.</p>
+          <p class="note">Generated directly in your browser. Nothing is uploaded.</p>
+        </div>
+
+        <!-- Mode 2: Editable Label Sticker Builder -->
+        <div class="stack" id="qrLabelPane" hidden>
+          <div class="preview-box" style="padding:14px; background:var(--bg-subtle);">
+            <canvas id="lblCanvas" width="1000" height="620" style="width:100%; height:auto; border-radius:10px; display:block;"></canvas>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary btn-lg" id="lblDownloadBtn" type="button">Download Label PNG</button>
+            <button class="btn btn-lg" id="lblPrintBtn" type="button">Print</button>
+          </div>
+
+          <div class="field">
+            <div class="field-label">
+              <span>Label text fields</span>
+              <button class="btn btn-sm" id="lblAddField" type="button">+ Add field</button>
+            </div>
+            <div class="lbl-fields" id="lblFields"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-label">
+              <label for="lblQrData">QR code content</label>
+              <button class="btn btn-sm btn-ghost" id="lblAutoQr" type="button">Auto-fill from fields</button>
+            </div>
+            <textarea class="input" id="lblQrData" rows="2" placeholder="Leave blank to auto-generate from fields, or paste XML / URL / text" style="height:auto; padding:10px 12px; resize:vertical;"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="lblBarcodeVal">Barcode value (Code 128)</label>
+              <input class="input" id="lblBarcodeVal" type="text" value="8908017042124" placeholder="Leave empty to hide barcode">
+            </div>
+            <div class="field">
+              <label class="field-label" for="lblFooterLeft">Bottom-left line</label>
+              <input class="input" id="lblFooterLeft" type="text" value="Made in India" placeholder="e.g. Made in India">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="lblNote1">Right note line 1</label>
+              <input class="input" id="lblNote1" type="text" value="Scan for product info" placeholder="Optional note">
+            </div>
+            <div class="field">
+              <label class="field-label" for="lblNote2">Right note line 2</label>
+              <input class="input" id="lblNote2" type="text" value="www.example.com" placeholder="Website or ID">
+            </div>
+          </div>
+
+          <details class="lbl-details">
+            <summary>Style, border &amp; logo</summary>
+            <div class="stack" style="gap:12px;">
+              <div class="color-row">
+                <div class="field">
+                  <label class="field-label" for="lblBg">Background</label>
+                  <input class="input" id="lblBg" type="color" value="#ffffff" style="padding:4px; cursor:pointer;">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lblFg">Text / Border / QR</label>
+                  <input class="input" id="lblFg" type="color" value="#0a0d12" style="padding:4px; cursor:pointer;">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="field-label" for="lblBorderW"><span>Border width</span><output id="lblBorderWOut">5 px</output></label>
+                  <input id="lblBorderW" type="range" min="0" max="12" value="5">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="lblRadius"><span>Corner radius</span><output id="lblRadiusOut">36 px</output></label>
+                  <input id="lblRadius" type="range" min="0" max="70" value="36">
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="lblLogo">Optional custom logo (your own authorized mark)</label>
+                <div class="actions">
+                  <input class="input" id="lblLogo" type="file" accept="image/*" style="height:auto; padding:8px; flex:1;">
+                  <button class="btn btn-sm" id="lblLogoClear" type="button" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="status" id="lblStatus" aria-live="polite"></div>
+          <p class="note">Only use your own brand logo or authorized compliance marks. Labels render locally at 1000 × 620 px.</p>
         </div>
       `,
 
@@ -1276,6 +1458,290 @@
             if (b) { download(b, 'scorpio-qr.png'); showToast('QR code downloaded.', 'success'); }
           }, 'image/png');
         };
+
+        // --- Mode Switch: Simple QR vs Label Sticker ---
+        const simplePane = document.getElementById('qrSimplePane');
+        const labelPane = document.getElementById('qrLabelPane');
+        document.querySelectorAll('[data-qr-mode]').forEach(btn => {
+          btn.onclick = () => {
+            const isLabel = btn.dataset.qrMode === 'label';
+            document.querySelectorAll('[data-qr-mode]').forEach(b => {
+              const active = b === btn;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', String(active));
+            });
+            simplePane.hidden = isLabel;
+            labelPane.hidden = !isLabel;
+            if (isLabel) scheduleLabelDraw();
+          };
+        });
+
+        // --- Editable Label Sticker Builder ---
+        const lblCanvas = document.getElementById('lblCanvas');
+        const lblFieldsEl = document.getElementById('lblFields');
+        const lblAddField = document.getElementById('lblAddField');
+        const lblQrData = document.getElementById('lblQrData');
+        const lblAutoQr = document.getElementById('lblAutoQr');
+        const lblBarcodeVal = document.getElementById('lblBarcodeVal');
+        const lblFooterLeft = document.getElementById('lblFooterLeft');
+        const lblNote1 = document.getElementById('lblNote1');
+        const lblNote2 = document.getElementById('lblNote2');
+        const lblBg = document.getElementById('lblBg');
+        const lblFg = document.getElementById('lblFg');
+        const lblBorderW = document.getElementById('lblBorderW');
+        const lblBorderWOut = document.getElementById('lblBorderWOut');
+        const lblRadius = document.getElementById('lblRadius');
+        const lblRadiusOut = document.getElementById('lblRadiusOut');
+        const lblLogoInput = document.getElementById('lblLogo');
+        const lblLogoClear = document.getElementById('lblLogoClear');
+        const lblStatus = document.getElementById('lblStatus');
+        const lblDownloadBtn = document.getElementById('lblDownloadBtn');
+        const lblPrintBtn = document.getElementById('lblPrintBtn');
+
+        let customLogoImg = null;
+        let lblFields = [
+          { key: 'Commodity', val: 'Smart Device Pro' },
+          { key: 'Model', val: 'SDP-200A' },
+          { key: 'Rated Input', val: '12V ⎓ 1.5A' },
+          { key: 'EAN', val: '8908017042124' },
+          { key: 'Serial No', val: 'SN-2026-000123' },
+          { key: 'Batch / ID', val: 'BATCH-09A' }
+        ];
+
+        const buildAutoQrText = () => {
+          const lines = lblFields
+            .filter(f => (f.key || '').trim() || (f.val || '').trim())
+            .map(f => `${f.key.trim()}: ${f.val.trim()}`);
+          if (lblBarcodeVal.value.trim()) lines.push('Barcode: ' + lblBarcodeVal.value.trim());
+          return lines.join('\n') || 'SCORPIO TOOLS';
+        };
+
+        const renderFieldRows = () => {
+          lblFieldsEl.innerHTML = '';
+          lblFields.forEach((f, idx) => {
+            const row = document.createElement('div');
+            row.className = 'lbl-row';
+            row.innerHTML = `
+              <input class="input" type="text" placeholder="Label" value="${f.key.replace(/"/g, '&quot;')}">
+              <input class="input" type="text" placeholder="Value" value="${f.val.replace(/"/g, '&quot;')}">
+              <button class="lbl-del" type="button" title="Remove field" aria-label="Remove field">×</button>
+            `;
+            const [kIn, vIn] = row.querySelectorAll('input');
+            kIn.oninput = () => { lblFields[idx].key = kIn.value; scheduleLabelDraw(); };
+            vIn.oninput = () => { lblFields[idx].val = vIn.value; scheduleLabelDraw(); };
+            row.querySelector('.lbl-del').onclick = () => {
+              lblFields.splice(idx, 1);
+              renderFieldRows();
+              scheduleLabelDraw();
+            };
+            lblFieldsEl.appendChild(row);
+          });
+        };
+
+        lblAddField.onclick = () => {
+          lblFields.push({ key: 'Field', val: '' });
+          renderFieldRows();
+          scheduleLabelDraw();
+        };
+
+        lblAutoQr.onclick = () => {
+          lblQrData.value = buildAutoQrText();
+          scheduleLabelDraw();
+          showToast('QR data updated from fields.', 'success');
+        };
+
+        lblLogoInput.onchange = async () => {
+          const f = lblLogoInput.files?.[0];
+          if (!f) return;
+          try {
+            customLogoImg = await loadImage(f);
+            lblLogoClear.hidden = false;
+            scheduleLabelDraw();
+          } catch (e) {
+            showToast('Could not load logo image.', 'error');
+          }
+        };
+
+        lblLogoClear.onclick = () => {
+          customLogoImg = null;
+          lblLogoInput.value = '';
+          lblLogoClear.hidden = true;
+          scheduleLabelDraw();
+        };
+
+        let drawTimer = null;
+        const scheduleLabelDraw = () => {
+          lblBorderWOut.textContent = lblBorderW.value + ' px';
+          lblRadiusOut.textContent = lblRadius.value + ' px';
+          clearTimeout(drawTimer);
+          drawTimer = setTimeout(drawLabel, 90);
+        };
+
+        const roundRectPath = (ctx, x, y, w, h, r) => {
+          const rad = Math.min(r, w / 2, h / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + rad, y);
+          ctx.arcTo(x + w, y, x + w, y + h, rad);
+          ctx.arcTo(x + w, y + h, x, y + h, rad);
+          ctx.arcTo(x, y + h, x, y, rad);
+          ctx.arcTo(x, y, x + w, y, rad);
+          ctx.closePath();
+        };
+
+        const drawLabel = async () => {
+          const W = 1000, H = 620;
+          const ctx = lblCanvas.getContext('2d');
+          const bg = lblBg.value || '#ffffff';
+          const fg = lblFg.value || '#0a0d12';
+          const bw = Number(lblBorderW.value) || 0;
+          const rad = Number(lblRadius.value) || 0;
+
+          ctx.clearRect(0, 0, W, H);
+          const inset = Math.max(4, bw / 2 + 2);
+          roundRectPath(ctx, inset, inset, W - inset * 2, H - inset * 2, rad);
+          ctx.fillStyle = bg;
+          ctx.fill();
+          if (bw > 0) {
+            ctx.lineWidth = bw;
+            ctx.strokeStyle = fg;
+            ctx.stroke();
+          }
+
+          // Left column: editable key-value rows
+          const leftX = 48;
+          const leftMaxW = 550;
+          const activeFields = lblFields.filter(f => (f.key || '').trim() || (f.val || '').trim());
+          const hasBarcode = !!(lblBarcodeVal.value || '').trim();
+          const availH = hasBarcode ? 340 : 460;
+          const fontSize = Math.min(30, Math.max(19, Math.floor(availH / Math.max(1, activeFields.length) * 0.64)));
+          const lineStep = Math.min(54, Math.max(29, Math.floor(availH / Math.max(1, activeFields.length))));
+          let y = 78;
+
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillStyle = fg;
+          activeFields.forEach(f => {
+            if (y > 490) return;
+            const kTxt = f.key.trim() ? f.key.trim() + ': ' : '';
+            ctx.font = `700 ${fontSize}px Inter, system-ui, Arial, sans-serif`;
+            const kw = ctx.measureText(kTxt).width;
+            ctx.fillText(kTxt, leftX, y);
+            ctx.font = `500 ${fontSize}px Inter, system-ui, Arial, sans-serif`;
+            const maxValW = Math.max(80, leftMaxW - kw);
+            let val = f.val.trim();
+            while (val.length > 3 && ctx.measureText(val).width > maxValW) val = val.slice(0, -1);
+            if (val !== f.val.trim() && val.length > 2) val = val.slice(0, -1) + '…';
+            ctx.fillText(val, leftX + kw, y);
+            y += lineStep;
+          });
+
+          // Bottom-left barcode (Code 128)
+          const bcVal = (lblBarcodeVal.value || '').trim();
+          if (bcVal) {
+            try {
+              await loadScript('https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js');
+              if (typeof window.JsBarcode === 'function') {
+                const bcCanvas = document.createElement('canvas');
+                window.JsBarcode(bcCanvas, bcVal, {
+                  format: 'CODE128',
+                  displayValue: false,
+                  background: bg,
+                  lineColor: fg,
+                  height: 82,
+                  width: 2,
+                  margin: 0
+                });
+                const maxBcW = 470;
+                const drawW = Math.min(maxBcW, bcCanvas.width);
+                const drawH = 84;
+                ctx.drawImage(bcCanvas, leftX, H - 178, drawW, drawH);
+              }
+            } catch (e) {}
+          }
+
+          // Bottom-left footer text
+          const footLeft = (lblFooterLeft.value || '').trim();
+          if (footLeft) {
+            ctx.fillStyle = fg;
+            ctx.font = '600 28px Inter, system-ui, Arial, sans-serif';
+            ctx.fillText(footLeft, leftX, H - 48);
+          }
+
+          // Optional custom logo (bottom-center area)
+          if (customLogoImg) {
+            const maxL = 110;
+            const sc = Math.min(maxL / customLogoImg.naturalWidth, maxL / customLogoImg.naturalHeight);
+            const lw = customLogoImg.naturalWidth * sc;
+            const lh = customLogoImg.naturalHeight * sc;
+            ctx.drawImage(customLogoImg, 540 - lw / 2, H - 62 - lh, lw, lh);
+          }
+
+          // Right column: scannable QR code
+          const qrPayload = (lblQrData.value || '').trim() || buildAutoQrText();
+          const qrSizePx = 288;
+          const qrX = W - 48 - qrSizePx;
+          const qrY = 52;
+          try {
+            await loadScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js');
+            if (typeof window.qrcode === 'function') {
+              const utf8 = unescape(encodeURIComponent(qrPayload));
+              const qr = window.qrcode(0, 'M');
+              qr.addData(utf8, 'Byte');
+              qr.make();
+              const cnt = qr.getModuleCount();
+              const cell = qrSizePx / cnt;
+              ctx.fillStyle = fg;
+              for (let r = 0; r < cnt; r++) {
+                for (let c = 0; c < cnt; c++) {
+                  if (qr.isDark(r, c)) {
+                    ctx.fillRect(qrX + c * cell, qrY + r * cell, Math.ceil(cell), Math.ceil(cell));
+                  }
+                }
+              }
+              lblStatus.textContent = 'Label ready — live preview updated.';
+              lblStatus.className = 'status ok';
+            }
+          } catch (e) {
+            lblStatus.textContent = 'QR payload is too large for a QR code. Shorten the text.';
+            lblStatus.className = 'status err';
+          }
+
+          // Right column notes below QR
+          const noteCenter = qrX + qrSizePx / 2;
+          ctx.fillStyle = fg;
+          ctx.textAlign = 'center';
+          const n1 = (lblNote1.value || '').trim();
+          const n2 = (lblNote2.value || '').trim();
+          if (n1) {
+            ctx.font = '500 22px Inter, system-ui, Arial, sans-serif';
+            ctx.fillText(n1, noteCenter, H - 102, 320);
+          }
+          if (n2) {
+            ctx.font = '600 24px Inter, system-ui, Arial, sans-serif';
+            ctx.fillText(n2, noteCenter, H - 56, 320);
+          }
+          ctx.textAlign = 'left';
+        };
+
+        [lblQrData, lblBarcodeVal, lblFooterLeft, lblNote1, lblNote2, lblBg, lblFg, lblBorderW, lblRadius].forEach(el => {
+          el.addEventListener('input', scheduleLabelDraw);
+          el.addEventListener('change', scheduleLabelDraw);
+        });
+
+        lblDownloadBtn.onclick = () => {
+          lblCanvas.toBlob(b => {
+            if (b) { download(b, 'scorpio-label-sticker.png'); showToast('Label PNG downloaded!', 'success'); }
+          }, 'image/png');
+        };
+
+        lblPrintBtn.onclick = () => {
+          const dataUrl = lblCanvas.toDataURL('image/png');
+          const win = window.open('', '_blank');
+          if (!win) { showToast('Popup blocked — download PNG to print.', 'error'); return; }
+          win.document.write(`<!doctype html><html><head><title>Print Label</title><style>body{margin:0;display:grid;place-items:center;min-height:100vh}img{max-width:92vw;height:auto}@media print{img{width:100%;max-width:100%}}</style></head><body><img src="${dataUrl}" onload="window.print()"></body></html>`);
+          win.document.close();
+        };
+
+        renderFieldRows();
       }
 
       if (n === 'qrreader') {
